@@ -1,0 +1,265 @@
+{
+  "manifest_version": "1.0",
+  "project": "SIH26236",
+  "path_base": "All 'file' paths are relative to the directory containing this manifest (05_REFERENCES/).",
+  "description": "Reference archive for the SIH26236 intelligent packaging recommendation system. Hashes computed 2026-09-25. Verified by re-computation after the archive was restored; see verification block at the end.",
+  "provenance_policy": "../02_ENGINEERING/PROVENANCE_POLICY.md",
+  "grade_definitions": {
+    "A": "Peer-reviewed or official standard/statistical publication, test method and conditions stated, primary data reported. Usable as record-of-truth.",
+    "B": "Authoritative technical report or peer-reviewed work reporting data at second hand, conditions stated. Usable as cross-check.",
+    "C": "Vendor datasheet or commercial compilation. Display only; excluded from constraint evaluation.",
+    "D": "Inventories and approximations with no method. Not used as property values."
+  },
+  "archived": [
+    {
+      "id": "P01",
+      "file": "papers/P01_Sanyang_Sapuan_2015_ExpertSystem_Biobased_Polymer_Selection.pdf",
+      "sha256": "11a6023db1adf3d6f57011253d5b0abe6b8dc3d5c69c8d65044bd70f0ab5c248",
+      "bytes": 2130170,
+      "pages": 10,
+      "citation": "Sanyang, M.L. & Sapuan, S.M. (2015). Development of expert system for biobased polymer material selection: food packaging application. Journal of Food Science and Technology 52(10):6445-6454. doi 10.1007/s13197-015-1759-6.",
+      "grade": "A",
+      "grade_scope": "The grading scale, criteria definitions and scoring equations",
+      "retrieved_at": "2026-09-25",
+      "retrieved_by": "team",
+      "retrieval_route": "local file in team Downloads folder; copied into the archive unmodified",
+      "provides": [
+        "If-Then rule-based selection with a normalized cumulative score",
+        "Five-point qualitative grading scale: Excellent=5, Very good=4, Good=3, Fair=2, Poor=1",
+        "Criteria groups: mechanical, thermal, gas barrier, water vapour barrier, compostability",
+        "Result: PLA ranks first for fruit (4.5395), dry food (4.0395), dairy (3.7564), food service wares (3.7564)"
+      ],
+      "cannot_establish": [
+        "Measured permeabilities - its barrier properties are qualitative ratings",
+        "Any conventional polymer; the candidate set is biobased polymers only"
+      ],
+      "validation_targets": ["V-9"]
+    },
+    {
+      "id": "P02",
+      "file": "papers/P02_Mangaraj_2014_MAP_Guava_Baruipur.pdf",
+      "sha256": "c0eb08928a8ff41d9b7be9836fd5efc5960e37f5bd560b527054cf5d564e6ce6",
+      "bytes": 1329765,
+      "pages": 22,
+      "citation": "Mangaraj, S., Goswami, T.K., Giri, S.K. & Joshy, C.G. (2014). Design and development of modified atmosphere packaging system for guava (cv. Baruipur). Journal of Food Science and Technology 51(11):2925-2946. Revised 2012-09-07, accepted 2012-09-13, published online 2012-09-26.",
+      "grade": "A",
+      "grade_scope": "Film properties, MAP design tables, model equations, measured equilibrium values",
+      "retrieved_at": "2026-09-25",
+      "retrieved_by": "team",
+      "retrieval_route": "local file in team Downloads folder; copied into the archive unmodified",
+      "citation_note": "Frequently cited as 2012 from its acceptance date. The imprint is 2014. This project cites 2014.",
+      "provides": [
+        "Table 3: full property set for BOPP 45um, PVC 25um, LDPE 40um with ASTM method named per property",
+        "Equations 1-19: respiration measurement and Michaelis-Menten model, GTR Arrhenius dependence, MAP mass balance, OTR/CTR/ratio requirements, equilibrium composition, perforation area",
+        "Tables 1-2: LFR-3 and LFR-4 laminate design parameters at four temperatures and five fill weights",
+        "Table 4: predicted versus measured equilibrium composition and equilibrium time",
+        "Shelf-life extension 128-200% over unpacked fruit; unpacked baseline 2-3 days at 25C"
+      ],
+      "cannot_establish": [
+        "Film properties for any polymer other than BOPP, PVC and LDPE",
+        "Respiration parameters for any commodity other than guava cv. Baruipur",
+        "Humidity dependence of OTR",
+        "Behaviour outside 10-25 C"
+      ],
+      "recorded_defect_in_source": "The seal-temperature column is labelled ASTM F88, which is a seal-strength method, while the values are seal temperatures. Reproduced verbatim; the mismatch is recorded in 04_RESEARCH/FILM_PROPERTIES.md section 1.",
+      "validation_targets": ["V-4", "V-4b", "V-5", "V-6"]
+    },
+    {
+      "id": "P03",
+      "file": "papers/P03_Mahajan_2023_MCDM_Biodegradable_Polymer.pdf",
+      "sha256": "b68c6ec176a1d4b71e210e906b5b001cd6ff0940d0c3def5d11d3f31130e1c24",
+      "bytes": 2551775,
+      "pages": 22,
+      "citation": "Mahajan, A., Singh, I. & Arora, N. (2023). An integrated multi-criteria decision-making framework for the selection of sustainable biodegradable polymer for food packaging applications. Environment, Development and Sustainability. doi 10.1007/s10668-023-03052-z. Received 2022-09-28, accepted 2023-02-15.",
+      "grade": "A",
+      "grade_scope": "Criteria hierarchy, MCDM method definitions, published rankings, sensitivity analysis",
+      "retrieved_at": "2026-09-25",
+      "retrieved_by": "team",
+      "retrieval_route": "local file in team Downloads folder; copied into the archive unmodified",
+      "provides": [
+        "Table 1: primary and secondary criteria with units and beneficial/non-beneficial direction",
+        "Table 2: per-technique normalization methods (transcription pending - see OPEN_QUESTIONS Q-05)",
+        "Equations 1-23: weighting schemes, WSM, WPM, WASPAS, TOPSIS, DoM aggregation, most-critical-criterion analysis",
+        "Table 5: per-method scores and ranks for PLA, PBS, PBAT, PCL, PHB",
+        "Result: PLA first under WSM, WPM, WASPAS; PHB first under TOPSIS; PLA first after DoM aggregation",
+        "Table 9 and section 4.3: WVPR is the most critical criterion; a 14.1% weight reduction flips the top pick to PHB; SCC order WVPR > cost > EB > TS > OPR > MT > TM"
+      ],
+      "cannot_establish": [
+        "Measured film properties; its decision matrix is literature-derived within the study",
+        "Market costs; cost is presented as a study input",
+        "Any conventional polymer; the candidate set is biodegradable polymers only"
+      ],
+      "validation_targets": ["V-7", "V-8"]
+    },
+    {
+      "id": "P06",
+      "file": "papers/P06_AMETEK_MOCON_2025_TN-PPS-5010_OTR_ShelfLife.pdf",
+      "sha256": "d2828f2b96b73dbb376892f4e07554f47a50f72b7d5ea1e7edb4e0c5a26e04ae",
+      "bytes": 474816,
+      "pages": 2,
+      "citation": "AMETEK MOCON (2025). Simplified correlation between OTR data and food shelf life. Technical note TN-PPS-5010, revision 1.1.",
+      "grade": "A",
+      "grade_scope": "A for the method and the arithmetic; the 75 mg/kg oxygen tolerance is a LABELLED ASSUMPTION, not a measured property",
+      "retrieved_at": "2026-09-25",
+      "retrieved_by": "team",
+      "retrieval_route": "local file in team Downloads folder; copied into the archive unmodified",
+      "provides": [
+        "Assumption set: 30 g product, 75 mg/kg maximum oxygen tolerance, 437 cm2 permeable area, 2-side pouch 15 cm x 15 cm minus seals",
+        "Assumption that permeation is the only oxygen ingress route and the driving force is therefore constant",
+        "Three worked examples: 86 days; required film OTR 0.96 cm3/(m2.day); 186 days"
+      ],
+      "cannot_establish": [
+        "Any commodity's actual oxygen tolerance",
+        "Behaviour where oxygen accumulates instead of being consumed immediately"
+      ],
+      "source_states": "The maximum oxygen tolerance value is different for each food product and should be decided by food scientists via sensory studies.",
+      "validation_targets": ["V-1"]
+    },
+    {
+      "id": "R04",
+      "file": "papers/R04_PNNL-26070_Keller_2017_WaterVaporPermeationPlastics.pdf",
+      "sha256": "9b859f0d32a8351d052cb8901e405891493bf79538807cf6cecbccc20742f888",
+      "bytes": 3436092,
+      "pages": 37,
+      "citation": "Keller, P.E. & Kouzes, R.T. (2017). Water Vapor Permeation in Plastics. Pacific Northwest National Laboratory report PNNL-26070, revision 1, January 2017. Prepared for the U.S. Department of Homeland Security under DOE contract DE-AC05-76RL01830.",
+      "grade": "B",
+      "grade_scope": "Units discipline, cross-check permeability table, pinhole observation",
+      "retrieved_at": "2026-09-25",
+      "retrieved_by": "agent",
+      "retrieval_route": "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-26070.pdf (requires a browser user agent; the initial request returned HTTP 403). Retrieved in two parts due to a transfer timeout; final file verified complete at 3436092 bytes and 37 pages.",
+      "provides": [
+        "MVTR relationship: MVTR = P(p2-p1)/x = P0(p2-p1)/x exp(-EA/RT)",
+        "Statement that an MVTR given as mass per area per time carries no reference to the pressure difference",
+        "Unit conversions including the 15.5x factor between per-m2 and per-100-in2",
+        "Table 4.3: water vapour permeability coefficients for 13 polymers at 25 C",
+        "Recorded internal inconsistency: Tables 4.2 and 4.3 differ by about 2x for PVC, attributed to temperature and material variation",
+        "Pinhole note: a leak equivalent to 1 ppm water vapour gives 0.01 g/(m2.day)"
+      ],
+      "cannot_establish": [
+        "Food-packaging-specific values",
+        "Anything at food-relevant temperatures"
+      ],
+      "validation_targets": ["V-4b"]
+    },
+    {
+      "id": "R05",
+      "file": "papers/R05_USDA_ARS_2016_Agriculture_Handbook_66_Commercial_Storage.pdf",
+      "sha256": "98fe86ba0a133c7dfdd0edc17ebad2f2c035a833a3be37bc5e378022dcd94ab7",
+      "bytes": 3762512,
+      "pages": 585,
+      "citation": "USDA Agricultural Research Service (2016). The Commercial Storage of Fruits, Vegetables, and Florist and Nursery Stocks. Agriculture Handbook 66. Gross, K.C., Wang, C.Y. & Saltveit, M.E. (eds).",
+      "grade": "A",
+      "grade_scope": "Commodity storage requirements and postharvest behaviour",
+      "retrieved_at": "2026-09-25",
+      "retrieved_by": "agent",
+      "retrieval_route": "https://www.ars.usda.gov/ARSUserFiles/oc/np/CommercialStorage/CommercialStorage.pdf",
+      "provides": [
+        "17 chapters and 138 commodity summaries",
+        "Per-commodity storage temperature and relative humidity",
+        "Respiration and postharvest behaviour by commodity",
+        "Ethylene sensitivity and compatibility (not required by the problem statement; recorded as available)"
+      ],
+      "cannot_establish": [
+        "Film or packaging properties"
+      ],
+      "note": "This is the intended route to close OPEN_QUESTIONS Q-02, the commodity respiration table. Extraction is pending.",
+      "licence_position": "U.S. Government work; public domain in the United States."
+    },
+    {
+      "id": "R06",
+      "file": "papers/R06_NIN_ICMR_2017_IFCT2017_IndianFoodCompositionTables.pdf",
+      "sha256": "7fc5a5112a57240d25bf695dca82cccd8d93ed54e8c39530e42b5ad1820d0e8c",
+      "bytes": 12401190,
+      "pages": 585,
+      "citation": "Longvah, T., Ananthan, R., Bhaskarachary, K. & Venkaiah, K. (2017). Indian Food Composition Tables 2017. National Institute of Nutrition, Indian Council of Medical Research, Hyderabad.",
+      "grade": "A",
+      "grade_scope": "Composition of Indian foods",
+      "retrieved_at": "2026-09-25",
+      "retrieved_by": "agent",
+      "retrieval_route": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "provides": [
+        "151 discrete food components for 528 key foods, all data generated within India",
+        "Moisture, fat/oil and protein columns feeding inputs I-02 and I-03",
+        "Food-name basis for commodity local-name mapping"
+      ],
+      "cannot_establish": [
+        "pH - not tabulated in IFCT (OPEN_QUESTIONS Q-08)",
+        "Critical moisture content",
+        "Anything about packaging"
+      ],
+      "licence_position": "Indian government institute publication. Terms of reuse not established from this environment."
+    }
+  ],
+  "read_not_archived": [
+    {
+      "id": "R03",
+      "citation": "Gichau, A.W., Okoth, J.K. & Makokha, A. (2020). Moisture sorption isotherm and shelf life prediction of complementary food based on amaranth-sorghum grains. Journal of Food Science and Technology 57(3):962-970. doi 10.1007/s13197-019-04129-2. PMCID PMC7026356, PMID 32123417.",
+      "grade": "A",
+      "access_status": "OPEN_ACCESS_READ_NOT_ARCHIVED",
+      "retrieval_route": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7026356/ - full HTML read; the reader tool does not return PDF content, so no file was archived",
+      "action_required": "Retrieve the PDF from the open-access route and update this manifest",
+      "provides": [
+        "Critical moisture content 7.5% at a_w 0.6",
+        "Sorption isotherms measured at 25/30/35 C over a_w 0.11-0.97; six models fitted with parameters and fit statistics",
+        "Applicability ranges per sorption model (BET < 0.43, GAB < 0.95, Oswin < 0.98, Smith > 0.6, Kuhn < 0.75, Caurie < 0.98)",
+        "WVTR of kraft paper, kraft+PE and aluminium pouch by ASTM F1249",
+        "Heiss-Eichner model with full variable definitions",
+        "Reference result: 1423 days at 25 C; 2-3x shorter at 35 C",
+        "Water activity thresholds: 0.6 microbiological, 0.7 slowed, 0.3 or below for dried foods"
+      ],
+      "cannot_establish": [
+        "Anything beyond one product",
+        "The exact printed grouping of the Heiss-Eichner denominator (OPEN_QUESTIONS Q-01)"
+      ],
+      "validation_targets": ["V-3"]
+    }
+  ],
+  "located_not_archived": [
+    {
+      "id": "S-09",
+      "description": "Commercial film comparison article giving OTR and WVTR ranges for PET, BOPP, LDPE, PVC, PA, EVOH and aluminium-foil laminates",
+      "grade": "C",
+      "use": "Cross-check and plausibility ranges only. Excluded from constraint evaluation (NFR-06).",
+      "role": "Source of the independent BOPP range 1500-2000 cc/(m2.day) used in validation target V-4b"
+    },
+    {
+      "id": "S-10",
+      "description": "Test methods: ASTM D3985, F1249, E96, D1434, F88, D1003, D2457, D374 and ISO 15105",
+      "grade": "A by reference",
+      "access_status": "NOT_HELD_PAYWALLED",
+      "note": "Cited as the method a value was measured by, as reported by the source that publishes the value. This project does not claim to have applied these standards, and does not hold the standards."
+    },
+    {
+      "id": "S-11",
+      "description": "Frontiers in Sustainable Food Systems (2026): reinforcement learning applied to packaging material selection as state transitions, evaluated on a synthetic state-transition function",
+      "grade": "B",
+      "use": "State-of-the-art comparison point in 04_RESEARCH/STATE_OF_THE_ART_AND_NOVELTY.md section 3"
+    },
+    {
+      "id": "S-12",
+      "description": "Packaging-science methodology references: the Cooksey method for moisture-limited shelf life via Abbott, Practical Coatings Science; Robertson, Food Packaging: Principles and Practice",
+      "grade": "B",
+      "access_status": "LOCATED_PRIMARY_CITATION_PENDING",
+      "note": "The primary Cooksey citation remains to be secured. Tracked as OPEN_QUESTIONS Q-01."
+    }
+  ],
+  "not_obtained": [
+    { "description": "myengineeringtools - WVTR requirement derivation", "outcome": "blocked: host resolved to a private or reserved address" },
+    { "description": "polyprint - film properties table", "outcome": "blocked: host resolved to a private or reserved address" },
+    { "description": "labthink - barrier properties and shelf life", "outcome": "blocked: host resolved to a private or reserved address" },
+    { "description": "NASA NTRS 20080010625 - comparative packaging study", "outcome": "blocked: host resolved to a private or reserved address" },
+    { "description": "NC State CES - postharvest engineering", "outcome": "blocked: host resolved to a private or reserved address" },
+    { "description": "postharvest.net.au - physiology summary tables", "outcome": "blocked: host resolved to a private or reserved address" },
+    { "description": "IOP conference series 1613 012014", "outcome": "blocked: host resolved to a private or reserved address" },
+    { "description": "AFSJ 2024 Indian food packaging review", "outcome": "blocked: host resolved to a private or reserved address" },
+    { "description": "osti.gov copy of PNNL-26070", "outcome": "connection could not be established" },
+    { "description": "SIH26236 official problem-statement text", "outcome": "not reachable from this environment; the text used is team-supplied and PROVISIONAL (OPEN_QUESTIONS Q-09)" }
+  ],
+  "verification": {
+    "method": "shasum -a 256 recomputed over every file in papers/ after the archive was restored from an external copy",
+    "files_verified": 7,
+    "mismatches": 0,
+    "verified_at": "2026-09-25",
+    "note": "All seven hashes matched the values recorded when each file was first archived, including the two-part PNNL download."
+  }
+}
