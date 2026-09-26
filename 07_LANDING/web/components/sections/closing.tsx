@@ -28,11 +28,11 @@ export function Closing() {
         </Reveal>
 
         <Reveal delay={0.15} className="mt-9">
-          <div className="flex flex-wrap gap-3">
-            <Button href="#example" size="lg" showArrow>
+          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            <Button href="#example" size="lg" showArrow className="w-full sm:w-auto">
               {closing.primary}
             </Button>
-            <Button href="#refusal" size="lg" variant="outline" hover="draw">
+            <Button href="#refusal" size="lg" variant="outline" hover="draw" className="w-full sm:w-auto">
               {closing.secondary}
             </Button>
           </div>

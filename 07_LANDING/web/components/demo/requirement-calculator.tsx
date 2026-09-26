@@ -137,36 +137,36 @@ export function RequirementCalculator() {
   return (
     <div className="relative overflow-hidden rounded-3xl border border-line bg-surface">
       {/* Header and Commodity Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-2 px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-2 px-4 sm:px-5 py-3">
         <div className="flex items-center gap-2">
           <span className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
             Requirement Calculator
           </span>
         </div>
-        <div className="flex items-center gap-1.5 rounded-lg border border-line bg-surface p-1">
+        <div className="grid grid-cols-2 w-full sm:w-auto items-center gap-1.5 rounded-lg border border-line bg-surface p-1">
           <button
             type="button"
             onClick={() => setCommodity("strawberries")}
             className={cn(
-              "px-3 py-1 text-xs font-semibold rounded-md transition-colors",
+              "px-2.5 sm:px-3 py-1.5 sm:py-1 text-center text-xs font-semibold rounded-md transition-colors",
               commodity === "strawberries"
                 ? "bg-accent text-accent-fg"
                 : "text-fg-muted hover:text-fg",
             )}
           >
-            🍓 Strawberries (Respiration)
+            🍓 Strawberries <span className="hidden sm:inline">(Respiration)</span>
           </button>
           <button
             type="button"
             onClick={() => setCommodity("biscuits")}
             className={cn(
-              "px-3 py-1 text-xs font-semibold rounded-md transition-colors",
+              "px-2.5 sm:px-3 py-1.5 sm:py-1 text-center text-xs font-semibold rounded-md transition-colors",
               commodity === "biscuits"
                 ? "bg-accent text-accent-fg"
                 : "text-fg-muted hover:text-fg",
             )}
           >
-            🍪 Biscuits (Moisture)
+            🍪 Biscuits <span className="hidden sm:inline">(Moisture)</span>
           </button>
         </div>
       </div>
@@ -358,15 +358,15 @@ export function RequirementCalculator() {
                   <li
                     key={film.name}
                     className={cn(
-                      "flex items-center justify-between gap-3 px-3.5 py-2.5 transition-colors duration-300",
+                      "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3 px-3.5 py-2.5 transition-colors duration-300",
                       !passes && "bg-error-soft/40",
                     )}
                   >
-                    <span className="flex items-center gap-2">
+                    <span className="flex items-start sm:items-center gap-2 min-w-0">
                       <span
                         aria-hidden
                         className={cn(
-                          "num grid size-5 place-items-center rounded-full border text-[10px]",
+                          "num mt-0.5 sm:mt-0 shrink-0 grid size-5 place-items-center rounded-full border text-[10px]",
                           passes
                             ? "border-ok/40 bg-ok-soft text-ok"
                             : "border-error/40 bg-error-soft text-error",
@@ -374,16 +374,16 @@ export function RequirementCalculator() {
                       >
                         {passes ? "✓" : "×"}
                       </span>
-                      <span className="num text-[13px] font-medium text-fg">{film.name}</span>
+                      <span className="num text-[12.5px] sm:text-[13px] font-medium text-fg">{film.name}</span>
                       {film.note ? (
-                        <span className="hidden sm:inline text-[11px] text-fg-subtle">
+                        <span className="hidden sm:inline text-[11px] text-fg-subtle shrink-0">
                           ({film.note})
                         </span>
                       ) : null}
                     </span>
-                    <span className="num text-right text-[11px] text-fg-muted">
-                      {film.value.toLocaleString()} {commodity === "strawberries" ? "OTR" : "WVTR"}
-                      <span className={cn("ml-2 font-medium", passes ? "text-ok" : "text-error")}>
+                    <span className="num flex items-center justify-between sm:justify-end gap-2 text-right text-[11px] text-fg-muted pl-7 sm:pl-0 shrink-0">
+                      <span>{film.value.toLocaleString()} {commodity === "strawberries" ? "OTR" : "WVTR"}</span>
+                      <span className={cn("font-medium", passes ? "text-ok" : "text-error")}>
                         {passes ? "passes" : "fails"}
                       </span>
                     </span>

@@ -141,7 +141,7 @@ export function MorphingScrollNavbar({
               <span>GitHub</span>
             </a>
             <a
-              className="msn-button"
+              className="msn-button msn-demo"
               href={isLoginPage ? "/#calculator" : "#calculator"}
             >
               <span>Try Demo</span>
@@ -155,7 +155,7 @@ export function MorphingScrollNavbar({
               </a>
             ) : (
               <a
-                className="msn-button bg-accent text-white hover:bg-accent/90 border-transparent shadow-sm"
+                className="msn-button msn-signin bg-accent text-white hover:bg-accent/90 border-transparent shadow-sm"
                 href="/login"
               >
                 <span>Sign In</span>
@@ -178,6 +178,24 @@ const STYLES = `
 .msn-links{display:flex;gap:26px;max-width:640px;overflow:hidden;opacity:1;transition:max-width .45s cubic-bezier(.34,1.2,.5,1),opacity .28s ease,transform .3s ease,gap .35s ease}.msn-nav.is-compact .msn-links{max-width:0;gap:0;opacity:0;transform:translateY(-8px);pointer-events:none}.msn-links a{position:relative;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;transition:color .15s ease}.msn-links a:after{content:"";position:absolute;right:0;bottom:-5px;left:0;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .28s cubic-bezier(.2,.7,.2,1)}.msn-links a:hover,.msn-links a[aria-current="location"]{color:var(--ink)}.msn-links a:hover:after,.msn-links a[aria-current="location"]:after{transform:scaleX(1)}
 .msn-actions{display:flex;flex:none;align-items:center;gap:10px}.msn-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;transition:height .38s ease,font-size .38s ease,padding .38s ease,background-color .18s ease,transform .18s ease,box-shadow .22s ease}.msn-button svg{width:16px;height:16px}.msn-button:hover{background:color-mix(in srgb,var(--surface) 80%,var(--paper));transform:translateY(-2px);box-shadow:0 10px 22px -17px color-mix(in srgb,var(--ink) 45%,transparent)}.msn-button:active{transform:translateY(0) scale(.97)}.msn-icon-button{width:40px;padding:0}.msn-nav.is-compact .msn-button{height:36px;padding:0 14px;font-size:12.5px}.msn-nav.is-compact .msn-icon-button{width:36px;padding:0}
 @media(max-width:900px){.msn-links{display:none}.msn-nav.is-floating .msn-shell{max-width:680px}.msn-nav.is-compact .msn-shell{max-width:520px}}
-@media(max-width:560px){.msn-nav{padding:0 12px}.msn-shell,.msn-nav.is-floating .msn-shell,.msn-nav.is-compact .msn-shell{gap:12px;height:60px;padding:0 4px 0 10px}.msn-nav.is-floating .msn-shell,.msn-nav.is-compact .msn-shell{height:52px}.msn-brand,.msn-nav.is-compact .msn-brand{font-size:21px}.msn-actions{gap:7px}.msn-button,.msn-nav.is-compact .msn-button{height:38px;padding:0 12px;font-size:12.5px}.msn-nav.is-floating .msn-button,.msn-nav.is-compact .msn-button{height:36px}.msn-icon-button,.msn-nav.is-compact .msn-icon-button{width:38px;padding:0}.msn-nav.is-floating .msn-icon-button,.msn-nav.is-compact .msn-icon-button{width:36px}.msn-github span{display:none}.msn-github{width:38px;padding:0}.msn-nav.is-floating .msn-github,.msn-nav.is-compact .msn-github{width:36px;padding:0}}
+@media(max-width:560px){
+  .msn-nav{padding:0 12px}
+  .msn-shell,.msn-nav.is-floating .msn-shell,.msn-nav.is-compact .msn-shell{gap:10px;height:56px;padding:0 6px 0 14px}
+  .msn-nav.is-floating .msn-shell,.msn-nav.is-compact .msn-shell{height:50px}
+  .msn-brand,.msn-nav.is-compact .msn-brand{font-size:20px}
+  .msn-actions{gap:6px}
+  .msn-button,.msn-nav.is-compact .msn-button{height:36px;padding:0 11px;font-size:12px}
+  .msn-nav.is-floating .msn-button,.msn-nav.is-compact .msn-button{height:34px}
+  .msn-github{display:none}
+}
+@media(max-width:440px){
+  .msn-nav{padding:0 8px}
+  .msn-shell,.msn-nav.is-floating .msn-shell,.msn-nav.is-compact .msn-shell{gap:8px;padding:0 4px 0 12px;height:52px}
+  .msn-nav.is-floating .msn-shell,.msn-nav.is-compact .msn-shell{height:48px}
+  .msn-brand,.msn-nav.is-compact .msn-brand{font-size:18px}
+  .msn-demo{display:none}
+  .msn-actions{gap:5px}
+  .msn-button,.msn-nav.is-compact .msn-button{height:34px;padding:0 10px;font-size:11.5px}
+}
 @media(prefers-reduced-motion:reduce){.msn-nav *,.msn-shell,.msn-progress{transition-duration:.01ms!important}}
 `;

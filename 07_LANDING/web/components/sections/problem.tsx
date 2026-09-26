@@ -23,17 +23,17 @@ export function Problem() {
         <div className="mx-auto max-w-3xl">
           <div className="relative rounded-2xl border border-line bg-surface p-1.5 sm:p-2.5 shadow-xl">
             {/* Subtle floating labels for before / after */}
-            <div className="pointer-events-none absolute top-4 left-4 z-30">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-black/80 px-2.5 py-0.5 text-[11px] font-medium text-red-300 backdrop-blur-md">
+            <div className="pointer-events-none absolute top-2.5 left-2.5 sm:top-4 sm:left-4 z-30">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-black/85 px-2 sm:px-2.5 py-0.5 text-[10.5px] sm:text-[11px] font-medium text-red-300 backdrop-blur-md shadow-sm">
                 <span className="size-1.5 rounded-full bg-red-400" />
-                Standard 25µ LDPE · Day 4
+                <span><span className="hidden xs:inline sm:inline">Standard </span>25µ LDPE · Day 4</span>
               </span>
             </div>
 
-            <div className="pointer-events-none absolute top-4 right-4 z-30">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-black/80 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 backdrop-blur-md">
+            <div className="pointer-events-none absolute bottom-2.5 right-2.5 sm:bottom-auto sm:top-4 sm:right-4 z-30">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-black/85 px-2 sm:px-2.5 py-0.5 text-[10.5px] sm:text-[11px] font-medium text-emerald-300 backdrop-blur-md shadow-sm">
                 <span className="size-1.5 rounded-full bg-emerald-400" />
-                Engineered Bio-Barrier · Day 28
+                <span><span className="hidden xs:inline sm:inline">Engineered </span>Bio-Barrier · Day 28</span>
               </span>
             </div>
 

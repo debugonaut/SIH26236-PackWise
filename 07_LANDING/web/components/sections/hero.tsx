@@ -235,12 +235,12 @@ export function Hero() {
             </div>
           </Drift>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:contents">
-            <div className="flex flex-wrap items-center justify-center gap-3 lg:absolute lg:bottom-[7%] lg:left-1/2 lg:-translate-x-1/2 lg:z-30">
-              <Button href="/login" size="lg" showArrow>
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 w-full lg:contents">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto lg:absolute lg:bottom-[7%] lg:left-1/2 lg:-translate-x-1/2 lg:z-30">
+              <Button href="/login" size="lg" showArrow className="w-full sm:w-auto">
                 Launch Platform
               </Button>
-              <Button href="#calculator" variant="secondary" size="lg">
+              <Button href="#calculator" variant="secondary" size="lg" className="w-full sm:w-auto">
                 Try Live Demo
               </Button>
             </div>

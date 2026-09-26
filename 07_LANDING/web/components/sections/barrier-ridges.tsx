@@ -195,7 +195,7 @@ export function BarrierRidges() {
 
         <div
           ref={frameRef}
-          className="relative h-[64svh] min-h-[420px] overflow-hidden rounded-frame border border-line bg-bg"
+          className="relative h-[64svh] min-h-[470px] sm:min-h-[420px] overflow-hidden rounded-frame border border-line bg-bg"
         >
           {/* Sky */}
           <div

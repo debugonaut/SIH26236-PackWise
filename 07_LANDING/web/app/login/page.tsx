@@ -107,7 +107,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="w-full h-screen h-[100dvh] max-h-[100dvh] bg-bg text-fg font-sans grid grid-cols-1 lg:grid-cols-2 overflow-hidden select-none">
+    <div className="w-full min-h-screen min-h-[100dvh] lg:h-screen lg:h-[100dvh] lg:max-h-[100dvh] bg-bg text-fg font-sans grid grid-cols-1 lg:grid-cols-2 overflow-y-auto lg:overflow-hidden select-none">
       
       {/* -------------------------------------------------------------------- */}
       {/* LEFT HALF: High Quality Full-Bleed Carousel (No Text On Images)       */}
@@ -161,9 +161,9 @@ export default function LoginPage() {
       </div>
 
       {/* -------------------------------------------------------------------- */}
-      {/* RIGHT HALF: Dedicated Auth Form (Strict 1 Viewport Height)           */}
+      {/* RIGHT HALF: Dedicated Auth Form (Strict 1 Viewport Height On Desktop) */}
       {/* -------------------------------------------------------------------- */}
-      <div className="h-full max-h-screen bg-surface flex flex-col justify-between px-6 sm:px-10 lg:px-14 py-4 sm:py-6 relative border-l border-line order-1 lg:order-2 overflow-hidden select-text">
+      <div className="min-h-screen min-h-[100dvh] lg:h-full lg:max-h-screen bg-surface flex flex-col justify-between px-5 sm:px-10 lg:px-14 py-4 sm:py-6 relative border-l border-line order-1 lg:order-2 overflow-y-auto lg:overflow-hidden select-text">
         
         {/* Top Bar: Brand Logo + ThemeToggle */}
         <div className="flex items-center justify-between shrink-0">
@@ -178,7 +178,7 @@ export default function LoginPage() {
         </div>
 
         {/* Center Container: Auth Form (Tightened to fit every screen height) */}
-        <div className="w-full max-w-[400px] mx-auto my-auto shrink-0 py-2">
+        <div className="w-full max-w-[400px] mx-auto my-auto shrink-0 py-4 sm:py-2">
           {/* Header */}
           <div className="mb-4 sm:mb-5">
             <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-fg leading-snug">
