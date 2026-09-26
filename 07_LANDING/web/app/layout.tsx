@@ -1,29 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 import { ThemeProvider, themeScript } from "@/components/theme/theme-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { NoiseOverlay, ScrollProgress } from "@/components/effects/backdrop";
-import { PageFrame } from "@/components/layout/frame";
-import { Navbar } from "@/components/nav/navbar";
+import { MorphingScrollNavbar } from "@/components/ui/morphing-scroll-navbar";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { project } from "@/lib/content";
 
 /**
- * Geist, per the design guidance this environment ships with: Geist, Manrope and
- * Geist Mono are the approved faces, and Inter, Roboto, Arial and Open Sans are
- * explicitly ruled out. Numbers use the mono face so every value on the page is
- * unambiguous.
+ * Google Sans loaded locally from public/fonts, matching the Freebuff interface
+ * typography with full variable weights (400-700) and JetBrains Mono for numerals.
  */
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
+const googleSans = localFont({
+  src: [
+    {
+      path: "../public/fonts/google-sans.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/google-sans-italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+const jetbrainsMono = localFont({
+  src: "../public/fonts/jetbrains-mono.woff2",
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -61,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${googleSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         {/* Runs before paint so the page never flashes the wrong theme. */}
@@ -77,12 +86,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             >
               Skip to content
             </a>
-            <PageFrame>
-              <Navbar />
-              <main id="main" className="relative">
-                {children}
-              </main>
-            </PageFrame>
+            <MorphingScrollNavbar
+              brand={
+                <>
+                  Packaging<span>Advisor</span>
+                </>
+              }
+              actionSlot={<ThemeToggle />}
+            />
+            <div className="relative mx-auto w-full max-w-[1680px] px-0 pb-0 sm:px-3 lg:px-5 lg:pb-5">
+              <div className="relative bg-bg sm:rounded-frame sm:border sm:border-line">
+                <main id="main" className="relative">
+                  {children}
+                </main>
+              </div>
+            </div>
           </SmoothScroll>
           <NoiseOverlay />
         </ThemeProvider>

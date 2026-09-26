@@ -2,65 +2,37 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { Spin } from "@theme-toggles/react";
+import "@theme-toggles/react/styles/spin.css";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/theme/theme-provider";
-import { Check, Moon, Sun } from "@/components/ui/icon";
+import { Check } from "@/components/ui/icon";
 
 const SPRING = { type: "spring" as const, stiffness: 420, damping: 32 };
 
 /**
- * hover.dev toggle family: a sliding thumb that travels between two labelled
- * positions. Both options stay visible, which matters when the audience is not
- * technical — nothing is hidden behind a state the user has to remember.
+ * Animated theme toggle component powered by toggles.dev/toggles/spin.
+ * Transitions smoothly between sun and moon states with an animated spin.
  */
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = theme === "dark";
 
   return (
-    <div
-      role="group"
-      aria-label="Colour theme"
-      className={cn(
-        "relative inline-flex items-center gap-0.5 rounded-lg border border-line bg-surface-2 p-0.5",
-        className,
-      )}
-    >
-      {(
-        [
-          { mode: "light", Icon: Sun, label: "Light" },
-          { mode: "dark", Icon: Moon, label: "Dark" },
-        ] as const
-      ).map(({ mode, Icon, label }) => {
-        const active = theme === mode;
-        return (
-          <button
-            key={mode}
-            type="button"
-            onClick={() => setTheme(mode)}
-            aria-pressed={active}
-            aria-label={`${label} theme`}
-            title={`${label} theme`}
-            className="group/tog relative grid size-7 place-items-center rounded-md"
-          >
-            {active && (
-              <motion.span
-                layoutId="theme-thumb"
-                transition={SPRING}
-                className="absolute inset-0 rounded-md border border-accent/30 bg-accent-soft"
-              />
-            )}
-            <span
-              className={cn(
-                "relative z-10 grid place-items-center transition-[color,transform] duration-300 ease-enter",
-                active ? "text-accent" : "text-fg-subtle group-hover/tog:text-fg",
-                active ? "rotate-0 scale-100" : "-rotate-45 scale-90",
-              )}
-            >
-              <Icon size={15} strokeWidth={1.6} />
-            </span>
-          </button>
-        );
-      })}
+    <div className={cn("inline-flex items-center", className)}>
+      <Spin
+        toggled={mounted ? isDark : false}
+        onClick={() => setTheme(isDark ? "light" : "dark")}
+        title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+        aria-label="Toggle theme"
+        className="group/spin relative grid size-9 place-items-center rounded-lg border border-line bg-surface text-fg hover:border-line-strong hover:bg-surface-2 hover:text-accent transition-[color,border-color,background-color] duration-200 cursor-pointer text-xl"
+      />
     </div>
   );
 }

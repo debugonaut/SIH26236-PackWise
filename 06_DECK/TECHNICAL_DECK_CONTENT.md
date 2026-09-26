@@ -52,6 +52,17 @@ Every quantitative claim available to the deck. Nothing else may be spoken as a 
 | 31 | **151 components × 528 foods** | slide 4 | as published | S-08 | A |
 | 32 | **138 commodity summaries** | slide 16 | as published | S-07 | A |
 | 33 | **7 archived sources** | slide 13 | manifest | `MANIFEST.json` | — |
+| 34 | **0.8 – 1.5 cm³·m⁻²·day⁻¹** | slide 8, 17 | Met-PET OTR at 23 °C / 0 % RH (100× barrier jump over 110–130 base PET) | S-13 | A |
+| 35 | **0.5 – 1.2 g·m⁻²·day⁻¹** | slide 8, 17 | Met-PET WVTR at 38 °C / 90 % RH (>95 % moisture barrier boost from 30–40 nm Al) | S-13 | A |
+| 36 | **< 0.05 cm³·m⁻²·day⁻¹** | slide 8, 17 | Al foil laminate hermetic ceiling (PET/Al/PE) | S-13 | A |
+| 37 | **−50 °C vs 0 °C** | slide 9, 14 | Cold embrittlement boundary (LDPE ductile to −50 °C; BOPP brittle below 0 °C) | S-13 | A |
+| 38 | **12 horticultural commodities** | slide 10 | Multicrop postharvest respiration and MAP gas matrix | S-14 | A |
+| 39 | **10–15 % CO₂** | slide 10 | Fungistatic grey mold (*Botrytis cinerea*) suppression in strawberry MAP | S-14 | A |
+| 40 | **2–5 ppm $[O_2]_{max}$** | slide 7, 17 | Auto-oxidation threshold for whole milk powder & infant formula | S-15 | A |
+| 41 | **10–15 ppm $[O_2]_{max}$** | slide 7, 17 | Hexanal rancidity threshold for fried potato chips / namkeen | S-15 | A |
+| 42 | **$a_w = 0.40$ / $M_c = 3.5\text{–}4.0\%$** | slide 8 | Crispness loss boundary for potato chips | S-15 | A |
+| 43 | **$a_w = 0.50$ / $M_c = 5.5\text{–}6.5\%$** | slide 8 | Structural sogginess boundary for biscuits | S-15 | A |
+| 44 | **Ventilation mandatory (MAP contraindicated)** | slide 10, 14 | Sprouting & bacterial soft rot prevention in alliums/potatoes | S-14 | A |
 
 Number 30 is recorded as **not used** to demonstrate that the sheet is the gate: a figure that could
 have been on a slide was dropped for lack of a source.

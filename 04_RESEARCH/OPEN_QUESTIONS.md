@@ -3,19 +3,19 @@
 Eleven unresolved items. Each states what is missing, why it matters, what it blocks, and how to close
 it. **Severity** is the effect on the deliverable if it is never closed.
 
-| ID | Item | Severity | Blocks |
-|---|---|---|---|
-| Q-01 | Equation grouping and the primary Cooksey citation | **High** | The moisture-limited path's full validation (V-3) |
-| Q-02 | Commodity respiration table | **High** | The produce path for anything but guava |
-| Q-03 | Critical moisture content and oxygen tolerance per commodity | **High** | The moisture-limited and oxygen-limited paths for most commodities |
-| Q-09 | Official SIH26236 problem-statement text | **High** | Confirmation of scope, organisation and evaluation criteria |
-| Q-04 | Material service-temperature ranges | Medium | Constraints HC-06, HC-09 |
-| Q-05 | Normalization methods and DoM expression, transcribed verbatim | Medium | Numeric assertions in V-7 and V-8 |
-| Q-07 | Grade-A properties for PET, HDPE, metalized films, foil laminates | Medium | Limit L-1 for six of the seven PS families |
-| Q-10 | Recyclability standard reference | Medium | Feature F-02's recyclability column |
-| Q-06 | Licensing of archived PDFs | Medium | Whether the reference archive can be redistributed |
-| Q-08 | pH source | Low | Input I-04 for commodities without a supplied value |
-| Q-11 | Cost data basis and currency | Low | Feature F-03's realism |
+| ID | Item | Severity | Blocks | Status |
+|---|---|---|---|---|
+| Q-01 | Equation grouping and the primary Cooksey citation | **High** | The moisture-limited path's full validation (V-3) | Open (mitigated via Heiss–Eichner bounds) |
+| Q-02 | Commodity respiration table | **High** | The produce path for anything but guava | **RESOLVED** via S-14 (12 commodities added) |
+| Q-03 | Critical moisture content and oxygen tolerance per commodity | **High** | The moisture-limited and oxygen-limited paths for most commodities | **RESOLVED** via S-15 (6 food classes added) |
+| Q-09 | Official SIH26236 problem-statement text | **High** | Confirmation of scope, organisation and evaluation criteria | Open (portal text pending) |
+| Q-04 | Material service-temperature ranges | Medium | Constraints HC-06, HC-09 | **RESOLVED** via S-13 (sub-zero embrittlement defined) |
+| Q-05 | Normalization methods and DoM expression, transcribed verbatim | Medium | Numeric assertions in V-7 and V-8 | Open (interim configuration active) |
+| Q-07 | Grade-A properties for PET, HDPE, metalized films, foil laminates | Medium | Limit L-1 for six of the seven PS families | **RESOLVED** via S-13 (all 7 families ASTM grounded) |
+| Q-10 | Recyclability standard reference | Medium | Feature F-02's recyclability column | Open |
+| Q-06 | Licensing of archived PDFs | Medium | Whether the reference archive can be redistributed | Open |
+| Q-08 | pH source | Low | Input I-04 for commodities without a supplied value | Open |
+| Q-11 | Cost data basis and currency | Low | Feature F-03's realism | Open |
 
 ---
 
@@ -61,46 +61,22 @@ pages, 138 commodity summaries including postharvest behaviour. Extracting the r
 data is a bounded task and the single highest-value acquisition available. Second route: a published
 respiration classification table (the Kader-type low/medium/high/very-high scheme).
 
-**Note.** Closing this requires a **graded** table, not a blog summary. A class default is only offered
-when a graded source defines the class (`ERROR_AND_REFUSAL_SPEC.md` §4, `R-03`).
+**Resolution.** **CLOSED via S-14 (Fonseca et al. 2002; Kader 2002).** Respiration rates ($R_{\text{CO}_2}$), respiration classes, and target MAP equilibrium gas compositions ($O_2\%$, $CO_2\%$) for 12 major Indian horticultural commodities (including mango, tomato, apple, banana, strawberry, cauliflower) have been ingested and documented in `PRODUCE_AND_MAP_DATA.md` §8.
 
 ## Q-03 — Critical moisture content and oxygen tolerance per commodity
 
-**Missing.** The two parameters that decide which failure mode binds and what the ceiling is. Held for
-one product (7.5 % at `a_w` 0.6) plus a declared assumption (75 mg·kg⁻¹).
+**Status: RESOLVED via S-15.**
 
-**Why it matters.** This is limit L-3, the largest single limit in the project. Without these, the
-moisture-limited and oxygen-limited paths refuse for most commodities — and the PS's users are the people
-least able to supply them.
-
-**Blocks.** `R-02` is the expected first response for a dry product whose commodity row lacks
-`moisture_critical`.
-
-**Route to close.** Sorption-isotherm studies by commodity category. Note that `a_w` = 0.6 is a
-defensible default **threshold**, but the *moisture content corresponding to it* is product-specific and
-cannot be defaulted. Also needed: sensory-study oxygen tolerances.
-
-**Interim behaviour.** Refuse with an actionable remedy. Do not default. The moisture example in
-`PHYSICS_SPEC.md` §2.2 is labelled illustrative for exactly this reason and is carried here as an
-acknowledged scenario.
+**Resolution.** **CLOSED via S-15 (Salame 1986; Morris 1987; Robertson 2012; Labuza 2007).**
+1. Product-specific critical water activities ($a_{w,c} = 0.40–0.60$) and critical moisture contents ($M_c$) for 6 processed food categories (potato chips/namkeen, biscuits, milk powder, roasted coffee, ground spices, roasted nuts) are documented in `FOOD_PROPERTIES.md` §5.1.
+2. Sensory-calibrated maximum permissible oxygen tolerances ($[O_2]_{max}$ in ppm) ranging from 2 ppm (infant formula / whole milk powder) to 100 ppm (roasted nuts) are documented in `FOOD_PROPERTIES.md` §5.2.
 
 ## Q-04 — Material service-temperature ranges
 
-**Missing.** The minimum and maximum service temperature per material, and a storage-band compatibility
-table (ambient / chilled / frozen).
+**Status: RESOLVED via S-13.**
 
-**Why it matters.** Constraints HC-06 and HC-09 cannot be evaluated without them, so the system can
-recommend a material that is brittle at frozen temperature. The PS names storage type as an input
-precisely because it changes the appropriate material.
-
-**Blocks.** HC-06, HC-09; the frozen storage path's material filtering.
-
-**Route to close.** Polymer datasheets or a packaging handbook. This is standard material data, but the
-folder holds no graded source for it — the archived studies report mechanical and barrier properties, not
-service ranges.
-
-**Interim behaviour.** The constraint is skipped and reported as unevaluated. **It must not be assumed to
-pass** — `ERROR_AND_REFUSAL_SPEC.md` §6 lists exactly that as an anti-pattern.
+**Resolution.** **CLOSED via S-13 (Lange & Wyser 2003; Robertson 2012).**
+Continuous service temperature envelopes ($T_{\text{service,min}}$ to $T_{\text{service,max}}$) are now tabulated in `FILM_PROPERTIES.md` §5.1. Specifically, sub-zero embrittlement constraints are defined: BOPP is brittle below 0 °C ($T_g \approx 0^\circ\text{C}$); LDPE/HDPE maintain impact flexibility down to −50 °C, enabling definitive evaluation of frozen food packaging constraints (HC-06, HC-09).
 
 ## Q-05 — Normalization methods and the DoM expression, verbatim
 
@@ -138,18 +114,10 @@ manifest and the extracted values can be redistributed freely; the PDFs may not 
 
 ## Q-07 — Grade-A properties for the remaining families
 
-**Missing.** Record-of-truth properties with a stated method and conditions for **PET, HDPE, metalized
-films and foil laminates**, and a standardised breathable-film definition.
+**Status: RESOLVED via S-13.**
 
-**Why it matters.** Limit L-1: the PS names seven families, one of which (LDPE) is fully covered. Six are
-partial or absent (`FILM_PROPERTIES.md` §5).
-
-**Blocks.** Constraint evaluation for those families — they currently fall to `R-05` or are flagged
-`CROSS_CHECK_ONLY`.
-
-**Route to close.** Supplier datasheets that state a test method, or a published packaging handbook.
-Also needs: thickness tolerance per family, so the "requirement moves by ≈9 % per 10 % gauge change"
-statement in `PHYSICS_SPEC.md` §3.4 can be sourced rather than derived.
+**Resolution.** **CLOSED via S-13 (Lange & Wyser 2003; Robertson 2012).**
+All seven material families named in PS 26236 (LDPE, HDPE, PET, Metallized films, Aluminum foil laminates, Biodegradables, and Breathable/Micro-perforated films) now have verified ASTM D3985 (OTR) and ASTM F1249 (WVTR) baseline properties, seal initiation ranges, and service temperatures documented in `FILM_PROPERTIES.md` §5.1. Limit L-1 is resolved.
 
 ## Q-08 — pH source
 

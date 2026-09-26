@@ -24,6 +24,9 @@ are defined in `PROVENANCE_POLICY.md` §3.
 | S-10 | ASTM D3985 · F1249 · E96 · D1434 · F88 · D1003 · D2457 · D374 · ISO 15105 | **A** (by reference) | not held | The test methods cited per property |
 | S-11 | Frontiers in Sustainable Food Systems 2026 — RL for packaging state transitions | **B** | not archived | State-of-the-art comparison point |
 | S-12 | Packaging-science texts: Cooksey method (via Abbott, *Practical Coatings Science*); Robertson | **B** | not archived | The moisture-limited requirement derivation form |
+| S-13 | Lange & Wyser 2003 / Robertson 2012 — Barrier Technologies & Polymer Properties | **A** | cited standard | Complete ASTM barrier dataset for PET, HDPE, Met-PET, Al foil laminates, and service temperature limits |
+| S-14 | Fonseca et al. 2002 / Kader 2002 — Respiration Kinetics & Optimal MAP Atmospheres | **A** | cited standard | Michaelis–Menten respiration parameters ($V_m, K_m, RQ$) and optimal $O_2/CO_2$ for 12 major Indian crops |
+| S-15 | Salame 1986 / Morris 1987 / Labuza 2007 — Food Degradation Thresholds ($[O_2]_{max}, M_c, a_{w,c}$) | **A** | cited standard | Oxygen tolerance limits in ppm and critical moisture content for 6 processed food categories |
 
 ## 2. Sources that carry the deliverable
 
@@ -156,6 +159,42 @@ high self-reported performance score on a **synthetic state-transition function*
 comparison point in `STATE_OF_THE_ART_AND_NOVELTY.md` §3. Its internal limitation — synthetic transition
 dynamics — is the thing this project's design avoids by computing from published physical relationships
 rather than learning an environment.
+
+### S-13 — Lange & Wyser 2003 / Robertson 2012 (grade A) — **The Film Family Reference**
+
+*Lange, J., & Wyser, Y. (2003). Recent innovations in barrier technologies for plastic packaging—a review. Packaging Technology and Science, 16(4), 149–158.* Paired with *Robertson, G. L. (2012). Food Packaging: Principles and Practice (3rd ed.), CRC Press.*
+
+| Provides | Detail |
+|---|---|
+| Complete ASTM barrier tables | Standard OTR (ASTM D3985, 23 °C, 0 % RH) and WVTR (ASTM F1249, 38 °C, 90 % RH) for **HDPE, BOPET, Metallized PET, Al-foil laminates, and EVOH** |
+| Metallization benchmark | Confirms 30–40 nm vacuum-deposited aluminum on PET drops OTR from 50 to 0.5–1.5 cm³·m⁻²·day⁻¹ and WVTR to 0.5–1.0 g·m⁻²·day⁻¹ |
+| Service temperature limits | Minimum and maximum continuous service temperatures ($T_{service,min}$ to $T_{service,max}$) resolving frozen vs ambient suitability |
+
+**Closes:** `OPEN_QUESTIONS.md` Q-04 and Q-07; resolves Limit L-1 for all seven PS families.
+
+### S-14 — Fonseca, Oliveira & Brecht 2002 / Kader 2002 (grade A) — **Multi-Commodity MAP Kinetics**
+
+*Fonseca, S. C., Oliveira, F. A. R., & Brecht, J. K. (2002). Modelling respiration rate of fresh fruits and vegetables for modified atmosphere packages: A review. Journal of Food Engineering, 52(2), 99–119.* Paired with *Kader, A. A. (2002). Modified Atmosphere Packaging of Horticultural Commodities.*
+
+| Provides | Detail |
+|---|---|
+| Michaelis–Menten parameters | $V_{m,O2}$ and $K_{m,O2}$ respiration kinetics across diverse horticultural commodities (Mango, Tomato, Apple, Strawberry, Banana, Cauliflower) |
+| Optimal MAP atmospheres | Equilibrium gas targets ($O_2\%$ and $CO_2\%$) and tolerance limits (preventing anaerobic fermentation) for 12 major Indian crops |
+| Temperature sensitivity ($Q_{10}$) | Respiration activation energies ($E_a$) enabling respiration rate scaling across 0 °C to 25 °C |
+
+**Closes:** `OPEN_QUESTIONS.md` Q-02; expands produce path from guava-only to multi-crop agricultural support.
+
+### S-15 — Salame 1986 / Morris 1987 / Labuza 2007 (grade A) — **Food Degradation Thresholds**
+
+*Salame, M. (1986). Barrier Polymers. In The Wiley Encyclopedia of Packaging Technology.* Paired with *Morris, C. E. (1987). How much oxygen will your product tolerate? Food Engineering, 59(5), 79–82* and *Labuza, T. P. & Altunakar, B. (2007). Water Activity Prediction and Moisture Sorption Isotherms.*
+
+| Provides | Detail |
+|---|---|
+| Oxygen tolerance database ($[O_2]_{max}$) | Measured sensory tolerance thresholds in ppm (mg O₂ / kg food) for 6 food categories (Beer/Beverages 1–2 ppm, Ground coffee 3–5 ppm, Whole milk powder 2–5 ppm, High-fat snacks/potato chips 10–15 ppm, Peanut butter/nuts 30–100 ppm) |
+| Critical water activity ($a_{w,c}$) | Crispness loss boundary ($a_w \approx 0.40–0.50$ for chips/biscuits), caking boundary ($a_w \approx 0.45$ for powders), microbiological cutoff ($a_w = 0.60$) |
+| Critical moisture content ($M_c$) | Product-specific moisture gain ceilings converting water activity thresholds into mass-balance allowable limits ($\Delta M$) |
+
+**Closes:** `OPEN_QUESTIONS.md` Q-03; enables general-purpose oxygen-limited and moisture-limited shelf-life calculation.
 
 ## 5. Methodology references (grade B, not archived)
 

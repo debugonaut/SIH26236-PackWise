@@ -81,20 +81,7 @@ const audiences = [
   { Icon: Layers, label: "Converter" },
 ];
 
-/**
- * The three things the film has to hold back, floated in the studio margins of
- * the photograph rather than on the product.
- *
- * The tray occupies the middle 77 % of the frame and all but its top and bottom
- * tenths, so the only clear ground is the left margin, the strip above the lid,
- * and the strip below the base. One tag goes in each. Each travels at its own
- * rate as the page scrolls, so the marks spread slightly as the pack recedes.
- */
-const ANNOTATIONS = [
-  { label: "Moisture", left: 0, top: 27, distance: 34 },
-  { label: "Oxygen", left: 66, top: 1, distance: 22 },
-  { label: "Respiration", left: 62, top: 88, distance: 44 },
-] as const;
+
 
 /** The right-hand card's thumbnail is a second, tighter look at the same pack. */
 const THUMB_POSITION = "49% 38%";
@@ -136,7 +123,6 @@ export function Hero() {
             distance={10}
             className="w-full lg:absolute lg:top-[4%] lg:left-0 lg:w-[23%]"
           >
-            <p className="tag text-fg-muted">{project.id} — food packaging decision support</p>
             <StackedHeadline />
           </Drift>
 
@@ -167,19 +153,6 @@ export function Hero() {
                   style={{ objectPosition: PACK_POSITION }}
                 />
               </div>
-
-              {ANNOTATIONS.map((item, index) => (
-                <Drift
-                  key={item.label}
-                  progress={progress}
-                  distance={item.distance}
-                  delay={0.75 + index * 0.12}
-                  className="absolute hidden whitespace-nowrap sm:block"
-                  style={{ left: `${item.left}%`, top: `${item.top}%` }}
-                >
-                  <Tag tone="plate">{item.label}</Tag>
-                </Drift>
-              ))}
             </div>
           </Drift>
 

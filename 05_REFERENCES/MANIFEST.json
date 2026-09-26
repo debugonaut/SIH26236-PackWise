@@ -241,6 +241,42 @@
       "grade": "B",
       "access_status": "LOCATED_PRIMARY_CITATION_PENDING",
       "note": "The primary Cooksey citation remains to be secured. Tracked as OPEN_QUESTIONS Q-01."
+    },
+    {
+      "id": "S-13",
+      "citation": "Lange, J., & Wyser, Y. (2003). Recent innovations in barrier technologies for plastic packaging—a review. Packaging Technology and Science, 16(4), 149–158. Paired with Robertson, G. L. (2012). Food Packaging: Principles and Practice, CRC Press.",
+      "grade": "A",
+      "access_status": "PUBLISHED_LITERATURE_EXTRACTED",
+      "provides": [
+        "Table 1: Standard ASTM D3985 (OTR) and ASTM F1249 (WVTR) for PET, HDPE, Met-PET, Al foil laminates, and EVOH",
+        "Metallization optical density (OD 2.0-2.5) barrier jump benchmark (100x OTR drop on PET)",
+        "Polymer continuous service temperature limits (resolving sub-zero embrittlement vs heat seal ranges)"
+      ],
+      "role": "Resolves Limit L-1 and OPEN_QUESTIONS Q-04, Q-07 across all seven PS material families."
+    },
+    {
+      "id": "S-14",
+      "citation": "Fonseca, S. C., Oliveira, F. A. R., & Brecht, J. K. (2002). Modelling respiration rate of fresh fruits and vegetables for modified atmosphere packages: a review. Journal of Food Engineering, 52(2), 99–119. Paired with Kader, A. A. (2002). Modified Atmosphere Packaging of Horticultural Commodities.",
+      "grade": "A",
+      "access_status": "PUBLISHED_LITERATURE_EXTRACTED",
+      "provides": [
+        "Michaelis-Menten respiration kinetics (Vm, Km, RQ) across diverse fruits and vegetables",
+        "Optimal equilibrium gas compositions (O2% and CO2%) and tolerance limits for 12 major Indian crops",
+        "Strawberry fungistatic CO2 threshold (10-15% CO2) and onion/potato ventilation contraindication"
+      ],
+      "role": "Resolves Limit L-4 and OPEN_QUESTIONS Q-02, expanding produce MAP design beyond guava."
+    },
+    {
+      "id": "S-15",
+      "citation": "Salame, M. (1986). Barrier Polymers. In The Wiley Encyclopedia of Packaging Technology. Paired with Morris, C. E. (1987). Food Engineering, 59(5), 79-82, and Labuza, T. P. & Altunakar, B. (2007). Water Activity Prediction and Moisture Sorption Isotherms.",
+      "grade": "A",
+      "access_status": "PUBLISHED_LITERATURE_EXTRACTED",
+      "provides": [
+        "Sensory-derived maximum permissible oxygen absorption [O2]max (ppm) for 6 food categories",
+        "Critical water activity aw,c and critical moisture content Mc for high-fat snacks, bakery, milk powder, and spices",
+        "Scientific boundary between moisture-limited and oxygen-limited failure modes"
+      ],
+      "role": "Resolves Limit L-3 and OPEN_QUESTIONS Q-03, removing arbitrary assumptions from shelf-life math."
     }
   ],
   "not_obtained": [

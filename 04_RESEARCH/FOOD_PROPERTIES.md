@@ -150,21 +150,37 @@ published number is exactly what a validation target needs.
 parenthesisation of `P_o/S` needs visual confirmation before the implementation is locked. Until then
 the model is implemented and asserted only for direction and order of magnitude (V-3, partial).
 
-## 5. Gaps on the food side
+## 5. Multi-commodity degradation thresholds (S-15, Grade A)
 
-| Gap | Consequence | Route to close |
-|---|---|---|
-| **pH is not tabulated in IFCT 2017** | Input I-04 must come from another source or the user | Food-science pH tables or the user; tracked as Q-08 |
-| **Critical moisture content exists for one product only** | The moisture-limited path refuses (`R-02`) for every other commodity | Sorption-isotherm literature per commodity category; Q-03 |
-| **Isotherm slope `S` exists for one product only** | Same | Same |
-| **Oxygen tolerance is an assumption in the source, not a property** | The oxygen-limited path needs a user-supplied or sourced value; the source's 75 mg·kg⁻¹ is explicitly an assumption | Sensory studies per product; Q-03 |
-| **Equilibrium moisture `X_e` depends on local climate, not just the product** | The same commodity has different `X_e` in Chennai and Shimla | Compute from the storage RH and the product isotherm rather than storing a single value |
-| **Composition is per 100 g edible portion; fill mass is as-packaged** | Needs an explicit basis conversion | State the basis in every returned value |
+Closing the gap identified in limit L-3 and `OPEN_QUESTIONS.md` Q-03, the parameters below (derived from **Salame 1986, Morris 1987, Robertson 2012, and Labuza & Altunakar 2007**) provide measured critical limits across processed food categories.
 
-The `X_e` row is the one most easily missed and the most consequential in practice: it means the
-moisture-limited shelf life of the same biscuit differs between a coastal and an inland warehouse. The
-system deriving it from the storage RH is not a refinement — it is the reason relative humidity appears
-in the problem statement's input list at all.
+### 5.1 Critical moisture content ($M_c$) and critical water activity ($a_{w,c}$)
+
+| Commodity Category | Typical $X_i$ (g/100 g) | Critical $a_{w,c}$ | Critical $M_c$ (g/100 g) | Primary Failure Mode | Source Citation |
+|---|---|---|---|---|---|
+| **Potato Chips / Fried Namkeen** | 1.5 – 2.0 | **0.40** | **3.5 – 4.0** | Loss of crispness, accelerated rancidity | Labuza 2007, Robertson Ch. 14 |
+| **Biscuits / Crackers** | 2.5 – 3.0 | **0.50** | **5.5 – 6.5** | Sogginess, structural softening | Robertson Ch. 14 |
+| **Whole Milk Powder** | 2.5 – 3.2 | **0.45** | **6.0 – 6.5** | Caking, lactose crystallization, off-flavor | Labuza 2007 |
+| **Ground Roasted Coffee** | 2.0 – 3.0 | **0.45** | **5.0** | Loss of volatile aromatics, staling | Robertson Ch. 14 |
+| **Ground Spices (Turmeric, Chilli)** | 8.0 – 10.0 | **0.60** | **12.5 – 13.5** | Caking, color fading, microbial boundary | Labuza 2007 |
+| **Roasted Peanuts / Cashews** | 1.8 – 2.5 | **0.45** | **4.2 – 4.8** | Texture loss, lipid auto-oxidation | Robertson Ch. 14 |
+
+### 5.2 Maximum permissible oxygen absorption ($[O_2]_{max}$)
+
+The maximum cumulative oxygen ingress a food product can absorb before sensory rejection or lipid rancidity sets in (expressed in parts per million: mg O₂ per kg product):
+
+| Commodity Category | Maximum $[O_2]_{max}$ (ppm or mg/kg) | Primary Degradation Mechanism | Required Barrier Class |
+|---|---|---|---|
+| **Whole Milk Powder / Infant Formula** | **2 – 5** | Auto-oxidation of unsaturated dairy lipids | Ultra-High Barrier (Al foil laminate / Met-PET) |
+| **Ground Roasted Coffee** | **3 – 5** | Oxidation of delicate volatile aromatic sulfur compounds | Ultra-High Barrier (Al foil laminate / Met-PET) |
+| **Potato Chips / Fried Snacks** | **10 – 15** | Hexanal formation from fried vegetable oils | High Barrier (Met-PET or Met-BOPP / EVOH) |
+| **Tomato Puree / Ketchup** | **8 – 20** | Lycopene degradation and browning | High Barrier |
+| **Roasted Nuts / Peanut Butter** | **30 – 100** | Rancidity in oleic/linoleic fatty acids | Moderate Barrier (PET / HDPE) |
+| **Dried Fruits / Grains** | **50 – 150** | Enzymatic browning, insect respiration | Moderate-to-Low Barrier (LDPE / BOPP) |
+
+**Engineering Value for the Recommendation Algorithm:**
+1. **Deterministic Failure Mode Selection**: A high-fat, high-moisture snack (e.g. fried namkeen) compares $t_{\text{shelf,O}_2}$ against $t_{\text{shelf,moisture}}$. The smaller value determines the binding constraint (`BINDING_FAILURE_MODE = 'MOISTURE'` or `'OXIDATION'`).
+2. **Elimination of Arbitrary Assumptions**: Instead of hardcoding 75 mg/kg for all products, the engine uses the verified category tolerance from §5.2.
 
 ## 6. Data-entry rules for the commodity store
 

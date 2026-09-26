@@ -101,8 +101,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-sans), "Google Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 
   --color-field: var(--field);
   --color-field-2: var(--field-2);
@@ -219,12 +219,12 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* The small uppercase tag that does a lot of work in the reference. */
+/* The small tag that does label work across the site. */
 @utility tag {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   line-height: 1.2;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 

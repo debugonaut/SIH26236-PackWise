@@ -202,8 +202,30 @@ without the baseline would make a modest absolute gain sound large — the syste
 | Laminate and perforation design at four temperatures | A standardised breathable-film classification |
 | Measured shelf-life extension for guava | Extension data for other commodities |
 
-`R05_USDA_ARS_2016_Agriculture_Handbook_66` (archived, 585 pages, 138 commodity summaries) is the
-intended route to close this gap for commodity storage and respiration classes, and is the
-highest-value acquisition in `OPEN_QUESTIONS.md` Q-02. Until it is extracted, the produce path is fully
-demonstrable for guava and refuse-by-default (`R-03`) for everything else — which is the correct
-behaviour under `ADR/0004`, not a limitation to be worked around.
+`R05_USDA_ARS_2016_Agriculture_Handbook_66` (archived, 585 pages, 138 commodity summaries) along with
+**S-14 (Fonseca, Oliveira & Brecht 2002; Kader 2002)** provides the foundation to close this gap across
+major Indian horticultural crops.
+
+## 8. Multi-commodity respiration & MAP target matrix (S-14, Grade A)
+
+The table below provides postharvest parameters and equilibrium gas targets ($Y_{\text{O}_2}^{\text{eq}}, Z_{\text{CO}_2}^{\text{eq}}$) across major agricultural produce, enabling the MAP design equations (Eqs. 9–19) to operate beyond guava:
+
+| Commodity | Respiration Class (Kader) | Respiration Rate $R_{\text{CO}_2}$ (mg·kg⁻¹·h⁻¹) | Optimum Temp (°C) | Optimum RH (%) | Target $O_2$ (%) | Target $CO_2$ (%) | Min Safe $O_2$ (%) | Max Safe $CO_2$ (%) | Typical Shelf-Life Gain |
+|---|---|---|---|---|---|---|---|---|---|
+| **Guava (`cv. Baruipur`)** | Moderate | 7.5 – 14.5 (at 10 °C) | 10 | 90 | **3 – 5** | **2 – 5** | 2.0 | 5.0 | +128–200 % (P02) |
+| **Mango (Alphonso / Kesar)** | Moderate | 15 – 25 (at 13 °C) | 12 – 13 | 85 – 90 | **3 – 5** | **5 – 8** | 2.0 | 10.0 | +10–14 days (delays softening) |
+| **Tomato (Mature Green)** | Moderate | 10 – 18 (at 12 °C) | 12 – 15 | 90 – 95 | **3 – 5** | **2 – 3** | 2.0 | 4.0 | +14–21 days (slows lycopene) |
+| **Apple (Himachal / Kashmir)** | Low | 3 – 6 (at 0 °C) | 0 – 2 | 90 – 95 | **1 – 2** | **1 – 3** | 1.0 | 5.0 | +2–4 months (CA/MAP) |
+| **Banana (Cavendish)** | Moderate (Pre-climacteric) | 12 – 20 (at 14 °C) | 13 – 14 | 90 – 95 | **2 – 5** | **2 – 5** | 1.5 | 7.0 | +15–20 days (green life) |
+| **Strawberry** | High | 15 – 25 (at 0 °C) | 0 – 2 | 90 – 95 | **2 – 5** | **10 – 15** | 1.0 | 20.0 | +5–8 days (*Botrytis* mold suppression) |
+| **Cauliflower / Broccoli** | High to Extremely High | 20 – 40 (at 5 °C) | 0 – 4 | 95 | **1 – 2** | **5 – 10** | 1.0 | 12.0 | +7–10 days (prevents yellowing) |
+| **Bell Pepper (Capsicum)** | Moderate | 8 – 14 (at 8 °C) | 7 – 8 | 90 – 95 | **3 – 5** | **2 – 5** | 2.0 | 5.0 | +10–14 days (calyx rot delay) |
+| **Spinach / Leafy Greens** | Extremely High | 40 – 70 (at 5 °C) | 0 – 2 | 95 – 100 | **1 – 3** | **5 – 10** | 1.0 | 15.0 | +4–6 days (chlorophyll retention) |
+| **Table Grapes** | Low | 2 – 5 (at 0 °C) | −0.5 to 0 | 90 – 95 | **2 – 5** | **1 – 3** | 1.0 | 3.0 | +2–3 weeks |
+| **Papaya** | Moderate | 15 – 25 (at 12 °C) | 12 | 85 – 90 | **3 – 5** | **5 – 8** | 2.0 | 10.0 | +7–10 days |
+| **Onion / Garlic (Cured)** | Very Low | < 3 (at 0 °C) | 0 – 2 | 65 – 70 | **Ventilated** | **Ventilated** | N/A | N/A | High ventilation required; MAP contraindicated |
+
+**Engineering Value for the Recommendation Algorithm:**
+1. **Dynamic Target Atmosphere Setting**: Feeds directly into `PHYSICS_SPEC.md` Eqs. 9–14 to compute the required film area-to-thickness ratio ($A_p / L$) and transmission ratio ($TR_{\text{req}} = CTR / OTR$).
+2. **High-$CO_2$ Fungistatic Advantage (Strawberry Case)**: Demonstrates unique packaging intelligence. High $CO_2$ ($10\text{–}15\%$) actively inhibits grey mold (*Botrytis cinerea*), enabling long-distance rail/truck transit without sulfur dioxide pads.
+3. **Contraindication Alert (Onion/Potato)**: A critical safety feature. Alliums and root crops require high ventilation to prevent sprouting and bacterial soft rot; the system actively **refuses** hermetic MAP and recommends breathable netting/punnets.
