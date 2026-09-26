@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 export type ScrollNavLink = { label: string; href: string };
 
@@ -98,6 +99,9 @@ export function MorphingScrollNavbar({
     };
   }, [links]);
 
+  const pathname = usePathname();
+  const isLoginPage = pathname === "/login";
+
   const floating = !atTop;
   const compact = floating && direction === "down";
 
@@ -110,14 +114,14 @@ export function MorphingScrollNavbar({
         aria-label="Primary navigation"
       >
         <div className="msn-shell">
-          <a className="msn-brand" href="#top" aria-label="Go to top">
+          <a className="msn-brand" href={isLoginPage ? "/" : "#top"} aria-label="Go to top">
             {brand}
           </a>
           <div className="msn-links">
             {links.map((link) => (
               <a
                 aria-current={activeHref === link.href ? "location" : undefined}
-                href={link.href}
+                href={isLoginPage ? `/${link.href}` : link.href}
                 key={link.href}
               >
                 {link.label}
@@ -137,14 +141,26 @@ export function MorphingScrollNavbar({
               <span>GitHub</span>
             </a>
             <a
-              className="msn-button msn-icon-button"
-              href={socialUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open X in a new tab"
+              className="msn-button"
+              href={isLoginPage ? "/#calculator" : "#calculator"}
             >
-              <XIcon />
+              <span>Try Demo</span>
             </a>
+            {isLoginPage ? (
+              <a
+                className="msn-button"
+                href="/"
+              >
+                <span>Back to Home</span>
+              </a>
+            ) : (
+              <a
+                className="msn-button bg-accent text-white hover:bg-accent/90 border-transparent shadow-sm"
+                href="/login"
+              >
+                <span>Sign In</span>
+              </a>
+            )}
           </div>
         </div>
       </nav>

@@ -12,14 +12,23 @@ export function Section({
   className,
   children,
   bleed,
+  tone = "base",
 }: {
   id?: string;
   className?: string;
   children: React.ReactNode;
   bleed?: boolean;
+  tone?: "base" | "subtle" | "surface" | "contrast";
 }) {
+  const toneClasses = {
+    base: "bg-transparent",
+    subtle: "bg-bg-subtle/70 border-y border-line/60",
+    surface: "bg-surface-2/60 border-y border-line/70",
+    contrast: "bg-surface border-y border-line shadow-xs",
+  }[tone];
+
   return (
-    <section id={id} className={cn("relative scroll-mt-24 py-18 sm:py-24 lg:py-28", className)}>
+    <section id={id} className={cn("relative scroll-mt-24 py-8 sm:py-11 lg:py-13 transition-colors", toneClasses, className)}>
       {bleed ? children : <Container>{children}</Container>}
     </section>
   );
@@ -49,23 +58,23 @@ export function SectionHeading({
   return (
     <Reveal
       className={cn(
-        "flex flex-col gap-4",
+        "flex flex-col gap-2 sm:gap-2.5",
         align === "center" && "items-center text-center",
         className,
       )}
     >
       {eyebrow ? (
-        <span className="flex items-center gap-3">
+        <span className="flex items-center gap-2.5">
           {step ? (
-            <span className="num text-[11px] tracking-[0.16em] text-accent">{step}</span>
+            <span className="num text-[11px] font-bold tracking-[0.18em] text-accent uppercase">{step}</span>
           ) : null}
           <Tag tone="fg">{label}</Tag>
         </span>
       ) : null}
-      <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-fg text-balance sm:text-4xl">
+      <h2 className="max-w-3xl text-2xl font-bold tracking-[-0.025em] text-fg text-balance sm:text-3xl lg:text-[2.25rem] leading-[1.14]">
         {title}
       </h2>
-      {lede ? <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">{lede}</p> : null}
+      {lede ? <p className="max-w-xl text-xs leading-relaxed text-fg-muted text-balance sm:text-sm">{lede}</p> : null}
     </Reveal>
   );
 }

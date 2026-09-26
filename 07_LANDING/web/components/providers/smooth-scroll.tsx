@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { useReducedMotion } from "motion/react";
 
@@ -11,8 +12,22 @@ import { useReducedMotion } from "motion/react";
  */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reduced = useReducedMotion();
+  const pathname = usePathname();
 
   React.useEffect(() => {
+    if (pathname === "/login") return;
+
+    // Ensure page refresh always lands at the top Hero section
+    if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+
+    // Clean hash on initial load if present so refreshing doesn't anchor down
+    if (typeof window !== "undefined" && window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+
     if (reduced) return;
 
     const lenis = new Lenis({
@@ -23,6 +38,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       respectReducedMotion: true,
       easing: (t: number) => 1 - Math.pow(1 - t, 3.2),
     });
+
+    lenis.scrollTo(0, { immediate: true });
 
     let frame = 0;
     const raf = (time: number) => {

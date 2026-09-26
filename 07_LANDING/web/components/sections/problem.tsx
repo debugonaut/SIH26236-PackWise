@@ -1,99 +1,75 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
-import { Card, Container, Section, SectionHeading } from "@/components/ui/section";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
-import { Parallax } from "@/components/ui/parallax";
-import { Droplets, Leaf, Microscope, Package, Thermometer, Wind } from "@/components/ui/icon";
-import { problem } from "@/lib/content";
-
-const failureIcons = [Droplets, Wind, Microscope, Package, Leaf, Thermometer];
+import { Section, SectionHeading } from "@/components/ui/section";
+import { Reveal } from "@/components/ui/reveal";
+import { Compare } from "@/components/ui/compare";
 
 export function Problem() {
   return (
-    <Section id="problem">
-      <SectionHeading
-        eyebrow="01 · The problem"
-        title={problem.heading}
-        lede={problem.lede}
-      />
+    <Section id="problem" tone="subtle" className="py-7 sm:py-9 lg:py-11">
+      {/* Universally Viewport-Calibrated Heading */}
+      <div className="mx-auto max-w-3xl text-center">
+        <SectionHeading
+          eyebrow="01 · The Problem"
+          title="Packaging is chosen by guesswork. Food rots in transit."
+          lede="When barrier permeability doesn't match food respiration, moisture and oxygen destroy shelf life in days."
+          align="center"
+        />
+      </div>
 
-      <div className="mt-14 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-        <div className="flex flex-col gap-4">
-          {problem.quotes.map((quote, index) => (
-            <Reveal key={`${quote.source}-${index}`} delay={index * 0.12}>
-              <figure className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-7">
-                <motion.span
-                  aria-hidden
-                  initial={{ scaleY: 0 }}
-                  whileInView={{ scaleY: 1 }}
-                  viewport={{ once: true, margin: "-15%" }}
-                  transition={{ duration: 0.8, ease: [0.32, 0.72, 0, 1], delay: 0.15 }}
-                  className="absolute top-0 left-0 h-full w-0.5 origin-top bg-accent"
-                />
-                <blockquote className="text-base leading-relaxed text-fg sm:text-lg">
-                  &ldquo;{quote.text}&rdquo;
-                </blockquote>
-                <figcaption className="num mt-4 text-[11px] tracking-[0.14em] text-fg-subtle uppercase">
-                  {quote.source}, quoted directly
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
+      {/* Centered Compare Slider with Exact Matched Scale */}
+      <Reveal delay={0.08} className="mt-5 sm:mt-6">
+        <div className="mx-auto max-w-3xl">
+          <div className="relative rounded-2xl border border-line bg-surface p-1.5 sm:p-2.5 shadow-xl">
+            {/* Subtle floating labels for before / after */}
+            <div className="pointer-events-none absolute top-4 left-4 z-30">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-black/80 px-2.5 py-0.5 text-[11px] font-medium text-red-300 backdrop-blur-md">
+                <span className="size-1.5 rounded-full bg-red-400" />
+                Standard 25µ LDPE · Day 4
+              </span>
+            </div>
+
+            <div className="pointer-events-none absolute top-4 right-4 z-30">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-black/80 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 backdrop-blur-md">
+                <span className="size-1.5 rounded-full bg-emerald-400" />
+                Engineered Bio-Barrier · Day 28
+              </span>
+            </div>
+
+            <div className="overflow-hidden rounded-xl">
+              <Compare
+                firstImage="/images/spoilage-before.jpg"
+                secondImage="/images/preservation-after.jpg"
+                firstImageClassName="object-cover w-full h-full"
+                secondImageClassname="object-cover w-full h-full"
+                className="h-[220px] sm:h-[260px] md:h-[290px] w-full rounded-xl"
+                slideMode="drag"
+                autoplay={false}
+                initialSliderPercentage={50}
+              />
+            </div>
+          </div>
         </div>
+      </Reveal>
 
-        <Parallax speed={22}>
-          <Reveal delay={0.15}>
-            <Card className="border-line-strong bg-surface-2">
-              <h3 className="text-base font-semibold text-fg sm:text-lg">
-                {problem.mechanism.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-fg-muted">
-                {problem.mechanism.body}
-              </p>
-              <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed font-medium text-fg">
-                {problem.mechanism.punchline}
-              </p>
-            </Card>
-          </Reveal>
-        </Parallax>
-      </div>
-
-      <div className="mt-16">
-        <Reveal>
-          <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-            What goes wrong when the film is wrong
-          </p>
-        </Reveal>
-        <Stagger className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {problem.failureModes.map((mode, index) => {
-            const Icon = failureIcons[index % failureIcons.length];
-            return (
-              <StaggerItem key={mode.name} className="bg-surface">
-                <div className="group/fm flex h-full items-start gap-3 p-5 transition-colors duration-300 hover:bg-surface-2">
-                  <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-fg-muted transition-[color,border-color,transform] duration-400 ease-fluid group-hover/fm:scale-105 group-hover/fm:border-line-strong group-hover/fm:text-accent">
-                    <Icon size={14} />
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium text-fg">{mode.name}</p>
-                    <p className="mt-1 text-[13px] leading-snug text-fg-subtle">{mode.plain}</p>
-                  </div>
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
-      </div>
-
-      <Container className="px-0">
-        <Reveal delay={0.2}>
-          <p className="mt-8 text-[13px] text-fg-subtle">
-            These six failure modes are the problem statement&rsquo;s own list, mapped one to one
-            onto the constraints the system checks.
-          </p>
-        </Reveal>
-      </Container>
+      {/* Understated Metrics Strip - Compact & 100% Viewport-Fitted */}
+      <Reveal delay={0.12} className="mt-4 sm:mt-5">
+        <div className="mx-auto grid max-w-2xl grid-cols-1 divide-y divide-line rounded-xl border border-line bg-surface/90 sm:grid-cols-3 sm:divide-x sm:divide-y-0 text-center shadow-xs">
+          <div className="px-3 py-2.5 sm:py-3">
+            <p className="num text-xl font-semibold tracking-tight text-fg sm:text-2xl">30–40%</p>
+            <p className="mt-0.5 text-[11px] text-fg-muted font-normal">Perishables lost before mandi</p>
+          </div>
+          <div className="px-3 py-2.5 sm:py-3">
+            <p className="num text-xl font-semibold tracking-tight text-accent sm:text-2xl">₹89,000 Cr</p>
+            <p className="mt-0.5 text-[11px] text-fg-muted font-normal">Annual food processing loss</p>
+          </div>
+          <div className="px-3 py-2.5 sm:py-3">
+            <p className="text-xl font-semibold tracking-tight text-fg sm:text-2xl">6 Vectors</p>
+            <p className="mt-0.5 text-[11px] text-fg-muted font-normal">Moisture, O₂, microbes, texture, shelf life</p>
+          </div>
+        </div>
+      </Reveal>
     </Section>
   );
 }

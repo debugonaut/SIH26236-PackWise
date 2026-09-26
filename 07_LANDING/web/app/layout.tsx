@@ -4,9 +4,8 @@ import "./globals.css";
 
 import { ThemeProvider, themeScript } from "@/components/theme/theme-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { NoiseOverlay, ScrollProgress } from "@/components/effects/backdrop";
-import { MorphingScrollNavbar } from "@/components/ui/morphing-scroll-navbar";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { NoiseOverlay } from "@/components/effects/backdrop";
+import { SiteLayout } from "@/components/layout/site-layout";
 import { project } from "@/lib/content";
 
 /**
@@ -26,13 +25,13 @@ const googleSans = localFont({
       style: "italic",
     },
   ],
-  variable: "--font-sans",
+  variable: "--font-google-sans",
   display: "swap",
 });
 
 const jetbrainsMono = localFont({
   src: "../public/fonts/jetbrains-mono.woff2",
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -59,6 +58,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f5f3ef" },
     { media: "(prefers-color-scheme: dark)", color: "#171310" },
@@ -79,28 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         <ThemeProvider>
           <SmoothScroll>
-            <ScrollProgress />
-            <a
-              href="#main"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-200 focus:rounded-lg focus:border focus:border-line focus:bg-surface focus:px-4 focus:py-2 focus:text-sm"
-            >
-              Skip to content
-            </a>
-            <MorphingScrollNavbar
-              brand={
-                <>
-                  Packaging<span>Advisor</span>
-                </>
-              }
-              actionSlot={<ThemeToggle />}
-            />
-            <div className="relative mx-auto w-full max-w-[1680px] px-0 pb-0 sm:px-3 lg:px-5 lg:pb-5">
-              <div className="relative bg-bg sm:rounded-frame sm:border sm:border-line">
-                <main id="main" className="relative">
-                  {children}
-                </main>
-              </div>
-            </div>
+            <SiteLayout>{children}</SiteLayout>
           </SmoothScroll>
           <NoiseOverlay />
         </ThemeProvider>

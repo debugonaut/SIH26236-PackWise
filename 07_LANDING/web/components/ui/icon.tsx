@@ -15,6 +15,8 @@ import {
   Copy as CopyIcon,
   Database as DatabaseIcon,
   Droplets as DropletsIcon,
+  Eye as EyeIcon,
+  EyeOff as EyeOffIcon,
   Factory as FactoryIcon,
   FileText as FileTextIcon,
   FlaskConical as FlaskConicalIcon,
@@ -85,6 +87,8 @@ export const CircleCheck = pin(CircleCheckIcon, "CircleCheck");
 export const Copy = pin(CopyIcon, "Copy");
 export const Database = pin(DatabaseIcon, "Database");
 export const Droplets = pin(DropletsIcon, "Droplets");
+export const Eye = pin(EyeIcon, "Eye");
+export const EyeOff = pin(EyeOffIcon, "EyeOff");
 export const Factory = pin(FactoryIcon, "Factory");
 export const FileText = pin(FileTextIcon, "FileText");
 export const FlaskConical = pin(FlaskConicalIcon, "FlaskConical");

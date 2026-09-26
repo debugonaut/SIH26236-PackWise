@@ -12,7 +12,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { Tag } from "@/components/ui/tag";
-import { RequirementCalculator } from "@/components/demo/requirement-calculator";
 import { hero, project } from "@/lib/content";
 import { CircleCheck, Factory, Layers, Microscope, Tractor } from "@/components/ui/icon";
 import { FLUID } from "@/components/ui/reveal";
@@ -121,9 +120,12 @@ export function Hero() {
           <Drift
             progress={progress}
             distance={10}
-            className="w-full lg:absolute lg:top-[4%] lg:left-0 lg:w-[23%]"
+            className="w-full lg:absolute lg:top-[4%] lg:left-0 lg:w-[20%] lg:max-w-[215px] lg:z-20"
           >
             <StackedHeadline />
+            <p className="mt-3.5 text-[12px] leading-relaxed text-fg/80 sm:text-[12.5px]">
+              Fresh strawberries continue respiring after harvest. In standard barrier film, condensation or anaerobic fermentation destroys the punnet in 48 hours.
+            </p>
           </Drift>
 
           {/* The pack: the only thing on the page that is a photograph. */}
@@ -148,7 +150,7 @@ export function Hero() {
                   src="/hero-strawberry.avif"
                   width={776}
                   height={947}
-                  alt="A clear plastic clamshell tray of strawberries, photographed from above on a white studio background."
+                  alt="A clear plastic clamshell tray of fresh strawberries, photographed from above on a white studio background."
                   className="absolute inset-0 h-full w-full object-cover mix-blend-multiply"
                   style={{ objectPosition: PACK_POSITION }}
                 />
@@ -169,16 +171,19 @@ export function Hero() {
                   src="/hero-strawberry.avif"
                   width={776}
                   height={947}
-                  alt=""
+                  alt="Fresh strawberry punnet"
                   aria-hidden
                   className="h-[5.5rem] w-full object-cover mix-blend-multiply lg:h-[6.5rem]"
                   style={{ objectPosition: THUMB_POSITION }}
                 />
               </div>
-              <p className="mt-3 text-center text-[12.5px] leading-snug text-balance text-fg-muted">
-                The film has to pass <span className="num font-semibold text-accent">0.51</span>{" "}
-                <span className="num">g/m²/day</span> for a 200 g biscuit pack.
-              </p>
+              <div className="mt-3 text-center">
+                <span className="tag text-accent font-medium">Fresh Commodity</span>
+                <p className="mt-1 text-[12px] leading-snug text-balance text-fg-muted">
+                  A 250 g strawberry pack needs micro-perforated film with <span className="num font-semibold text-accent">&gt;3,200</span>{" "}
+                  <span className="num">cm³/m²/day</span> OTR & anti-fog to prevent condensation rot.
+                </p>
+              </div>
             </div>
           </Drift>
 
@@ -196,7 +201,7 @@ export function Hero() {
             progress={progress}
             distance={8}
             delay={0.5}
-            className="mt-8 w-full max-w-sm lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[24%] lg:max-w-none"
+            className="mt-8 w-full max-w-sm lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[24%] lg:max-w-none lg:z-20"
           >
             <div className="relative rounded-card border border-line bg-surface p-4 hard-shadow-sm">
               {/* The reference's two registration squares, at opposite corners. */}
@@ -223,32 +228,24 @@ export function Hero() {
 
               <div className="mt-3 flex items-start gap-2 border-t border-line pt-3">
                 <CircleCheck size={13} className="mt-0.5 shrink-0 text-ok" />
-                <span className="text-[12px] leading-snug text-fg-muted">
+                <span className="text-[12px] leading-snug font-medium text-fg">
                   A farmer and a converter get the same arithmetic
                 </span>
               </div>
             </div>
           </Drift>
 
-          <div className="mt-6 flex justify-center lg:contents">
-            <div className="lg:absolute lg:bottom-[7%] lg:left-1/2 lg:-translate-x-1/2">
-              <Button href="#example" size="lg" showArrow>
-                {hero.primaryCta}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:contents">
+            <div className="flex flex-wrap items-center justify-center gap-3 lg:absolute lg:bottom-[7%] lg:left-1/2 lg:-translate-x-1/2 lg:z-30">
+              <Button href="/login" size="lg" showArrow>
+                Launch Platform
+              </Button>
+              <Button href="#calculator" variant="secondary" size="lg">
+                Try Live Demo
               </Button>
             </div>
           </div>
         </div>
-      </Container>
-
-      {/* The live calculator, given its own band so it reads as the main event. */}
-      <Container className="relative z-10 pt-4 pb-14 lg:pb-16">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-8">
-          <h2 className="max-w-md text-xl font-semibold tracking-tight text-fg sm:text-2xl">
-            Try it with the documented example
-          </h2>
-          <Tag>Move the sliders</Tag>
-        </div>
-        <RequirementCalculator />
       </Container>
     </div>
   );
