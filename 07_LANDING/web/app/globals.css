@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Theme tokens, retargeted to the vacuum-seal packaging reference.
+
+   The reference is a warm editorial layout: a cream card floating on a soft grey
+   field, near-black warm type, one hot red doing all the accent work, thin warm
+   hairlines, and generous rounded corners.
+
+   Colour still means something, so the semantics are preserved:
+     accent / red   the action colour, and "this fails" on a verdict
+     ok / green     a computed answer, or a film that meets the requirement
+     refuse / amber "we need one more measurement from you" (R-02..R-06)
+     error / rust   a defective request (R-07..R-09)
+--------------------------------------------------------------------------- */
+
+:root {
+  /* The field the card sits on. */
+  --field: #dedcd8;
+  --field-2: #eceae6;
+
+  /* The card itself. */
+  --bg: #f5f3ef;
+  --bg-subtle: #efedE8;
+  --surface: #fbfaf8;
+  --surface-2: #f0eee9;
+  --surface-3: #e5e2dc;
+
+  --line: rgba(28, 18, 14, 0.11);
+  --line-strong: rgba(28, 18, 14, 0.22);
+
+  --fg: #1c120e;
+  --fg-muted: #6e655e;
+  --fg-subtle: #9a9089;
+
+  --accent: #de2a1f;
+  --accent-soft: rgba(222, 42, 31, 0.09);
+  --accent-deep: #a81c13;
+  --accent-fg: #fffaf8;
+
+  --ok: #1c6b47;
+  --ok-soft: rgba(28, 107, 71, 0.1);
+  --refuse: #9c6608;
+  --refuse-soft: rgba(156, 102, 8, 0.11);
+  --error: #9f1d14;
+  --error-soft: rgba(159, 29, 20, 0.1);
+
+  --grid-line: rgba(28, 18, 14, 0.05);
+  --scrim: rgba(245, 243, 239, 0.76);
+  --hard-shadow: rgba(28, 18, 14, 0.14);
+
+  /* The plate the hero photograph multiplies against. In light mode it is the
+     page's own card colour, so the photograph's white field lands exactly on the
+     page and only its own soft shadow remains. */
+  --plate: #f5f3ef;
+
+  /* Ink for the few things that sit on that plate. It is the light theme's own
+     foreground and it stays that way in the dark theme, because the plate is a
+     light cream in both — type floating over the pack is dark ink either way. */
+  --plate-ink: #1c120e;
+}
+
+.dark {
+  --field: #0a0908;
+  --field-2: #16130f;
+
+  --bg: #171310;
+  --bg-subtle: #1d1915;
+  --surface: #201b17;
+  --surface-2: #262019;
+  --surface-3: #2f2820;
+
+  --line: rgba(246, 244, 240, 0.11);
+  --line-strong: rgba(246, 244, 240, 0.22);
+
+  --fg: #f6f4f0;
+  --fg-muted: #a79d95;
+  --fg-subtle: #7c736c;
+
+  --accent: #ff4a3d;
+  --accent-soft: rgba(255, 74, 61, 0.13);
+  --accent-deep: #7d1a12;
+  --accent-fg: #fff;
+
+  --ok: #3fbf87;
+  --ok-soft: rgba(63, 191, 135, 0.13);
+  --refuse: #e0a029;
+  --refuse-soft: rgba(224, 160, 41, 0.13);
+  --error: #ff6455;
+  --error-soft: rgba(255, 100, 85, 0.13);
+
+  --grid-line: rgba(246, 244, 240, 0.05);
+  --scrim: rgba(23, 19, 16, 0.78);
+  --hard-shadow: rgba(0, 0, 0, 0.5);
+
+  /* In the dark theme the plate is a warm cream instead: the pack sits in a pool
+     of light rather than trying to erase a white rectangle into a dark page. */
+  --plate: #f2ece0;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-field: var(--field);
+  --color-field-2: var(--field-2);
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-plate: var(--plate);
+  --color-plate-ink: var(--plate-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-fg: var(--accent-fg);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-refuse: var(--refuse);
+  --color-refuse-soft: var(--refuse-soft);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+
+  --radius-card: 1.375rem;
+  --radius-frame: 1.75rem;
+
+  /* Motion contract — .agents/skills/micro-interaction + landing-page-design §B7 */
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  background-color: var(--field);
+}
+
+/*
+ * Feather for the hero photograph.
+ *
+ * Plain CSS, not @utility: this needs two mask layers combined with
+ * mask-composite, and the utility compiler strips declarations it cannot model.
+ *
+ * The fade is 5 % a side. The tray's own left edge sits at 9 % of the frame, so
+ * the product is never touched; what fades is the empty studio backdrop and the
+ * photograph's own shadow, which is why the plate it multiplies against can end
+ * without leaving a rectangle on the page.
+ */
+.pack-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+body {
+    background-color: var(--field);
+    color: var(--fg);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    /* clip, not hidden: hidden would make the body a scroll container and
+       break the sticky header. */
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  input[type="range"] {
+    touch-action: none;
+  }
+}
+
+/*
+ * Declared with @utility rather than @layer utilities so that Tailwind still
+ * generates variants for them (hover:, focus-visible:, …).
+ */
+
+/* Numbers are quiet: monospaced, tabular, never inside a loud badge. */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+/* The small uppercase tag that does a lot of work in the reference. */
+@utility tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The giant display type flanking the hero illustration. */
+@utility display {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+/* The reference's solid offset shadow: flat, unblurred, and it disappears when
+   the element is pressed into it. */
+@utility hard-shadow {
+  box-shadow: 4px 4px 0 0 var(--hard-shadow);
+}
+
+@utility hard-shadow-sm {
+  box-shadow: 2.5px 2.5px 0 0 var(--hard-shadow);
+}
+
+/*
+ * No custom `glass` utility. Declaring backdrop-filter inside @utility got the
+ * declaration stripped by the compiler, leaving an opaque-ish bar with content
+ * legible through it. Tailwind's own backdrop-blur-* / backdrop-saturate-*
+ * utilities are used directly in components instead.
+ */
+
+/* Wrinkle sheen for the film illustration. */
+@utility film-sheen {
+  background-image: linear-gradient(
+    104deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 22%,
+    transparent 34%,
+    transparent 52%,
+    rgba(255, 255, 255, 0.34) 64%,
+    transparent 76%
+  );
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Global reduced-motion guard. Movement is dropped, opacity is kept. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
+}
