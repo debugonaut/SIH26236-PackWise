@@ -473,7 +473,11 @@ export function RecommendationWizard() {
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <WizardStepper steps={STEPS} current={current} onStepClick={setCurrent} />
 
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-surface">
+      {/* The step content is deliberately not wrapped in a panel. A rounded,
+          overflow-hidden card clipped the commodity dropdown the moment the
+          list outgrew the fields — a panel that pans is a panel that cuts, and
+          the fields already carry their own surfaces. */}
+      <div className="flex flex-col">
         {submitted ? (
           <ResultPanel request={request} onRevise={setCurrent} />
         ) : (
@@ -483,7 +487,7 @@ export function RecommendationWizard() {
               initial={reduced ? { opacity: 1 } : { opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-5 p-5 sm:p-6"
+              className="relative z-20 flex flex-col gap-5"
             >
               <p className="text-[13px] leading-relaxed text-fg-muted">{STEP_HINTS[step.id]}</p>
 
@@ -676,7 +680,7 @@ export function RecommendationWizard() {
             </motion.div>
 
             {/* Nav row */}
-            <div className="flex items-center justify-between border-t border-line px-5 py-4 sm:px-6">
+            <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
               <button
                 type="button"
                 onClick={() => setCurrent((c) => Math.max(0, c - 1))}

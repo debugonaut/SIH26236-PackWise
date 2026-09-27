@@ -46,10 +46,12 @@ const LABEL: Record<Status, string> = {
 };
 
 function Connector({ filled }: { filled: boolean }) {
+  // The top margin puts the hairline on the centre line of the circles beside
+  // it, which run 36–40px tall, instead of floating above them at the row top.
   return (
     <div
       aria-hidden
-      className="mx-2 mb-7 h-0.5 flex-1 overflow-hidden rounded-full bg-surface-3"
+      className="mx-2 mt-[18px] h-0.5 flex-1 overflow-hidden rounded-full bg-surface-3"
     >
       <div
         className={cn(

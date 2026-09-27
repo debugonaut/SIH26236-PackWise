@@ -125,12 +125,17 @@ export default function DashboardPage() {
         </Sidebar>
 
         {/* Recommendation wizard — the pane's working content (kept over
-            dashboard-view in the merge; the approved UX). */}
-        <main className="flex-1 h-full overflow-y-auto overflow-x-hidden min-w-0 bg-bg text-fg">
-          <div className="dark h-full" style={{ colorScheme: "dark" }}>
-            <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
-              <RecommendationWizard />
-            </div>
+            dashboard-view in the merge; the approved UX).
+
+            The dark scope sits on the pane itself, not on an inner wrapper: the
+            wizard is no longer a panel, so its fields have to read against the
+            pane background instead of against a card floating on a lighter one. */}
+        <main
+          className="dark min-w-0 flex-1 h-full overflow-y-auto overflow-x-hidden bg-bg text-fg"
+          style={{ colorScheme: "dark" }}
+        >
+          <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
+            <RecommendationWizard />
           </div>
         </main>
       </div>
