@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "@/components/ui/sidebar";
@@ -12,9 +11,9 @@ import {
   IconSettings,
   IconUserBolt,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
+import { DashboardView } from "@/components/dashboard/dashboard-view";
 
 export default function DashboardPage() {
   const { user, loading, logout } = useAuth();
@@ -58,6 +57,7 @@ export default function DashboardPage() {
     {
       label: "Profile",
       href: "#",
+      onClick: (e: React.MouseEvent) => e.preventDefault(),
       icon: (
         <IconUserBolt className="h-5 w-5 shrink-0 text-neutral-300" />
       ),
@@ -65,6 +65,7 @@ export default function DashboardPage() {
     {
       label: "Settings",
       href: "#",
+      onClick: (e: React.MouseEvent) => e.preventDefault(),
       icon: (
         <IconSettings className="h-5 w-5 shrink-0 text-neutral-300" />
       ),
@@ -85,10 +86,10 @@ export default function DashboardPage() {
     user.displayName || user.email?.split("@")[0] || "Evaluator";
 
   return (
-    <div className="min-h-screen h-screen w-full bg-[#0a0a0a] flex items-center justify-center p-2 sm:p-4 overflow-hidden select-none">
+    <div className="min-h-screen h-screen w-full bg-[#0a0a0a] flex items-center justify-center p-0 sm:p-2 md:p-3 overflow-hidden">
       <div
         className={cn(
-          "w-full h-full flex flex-col md:flex-row overflow-hidden rounded-xl border border-neutral-800 bg-[#121212] shadow-2xl"
+          "w-full h-full flex flex-col md:flex-row overflow-hidden rounded-none sm:rounded-xl border-0 sm:border border-neutral-800 bg-[#121212] shadow-2xl"
         )}
       >
         {/* Aceternity Sidebar */}
@@ -123,8 +124,10 @@ export default function DashboardPage() {
           </SidebarBody>
         </Sidebar>
 
-        {/* Clean Skeletal Content Layout */}
-        <DashboardSkeleton />
+        {/* Main Requirement Builder View */}
+        <main className="flex-1 h-full overflow-y-auto overflow-x-hidden min-w-0 bg-bg text-fg">
+          <DashboardView />
+        </main>
       </div>
     </div>
   );
@@ -144,37 +147,5 @@ const BrandLogo = () => {
         textClassName="text-white"
       />
     </Link>
-  );
-};
-
-const Logo = () => <BrandLogo />;
-const LogoIcon = () => <BrandLogo />;
-
-// Skeletal dashboard matching exact Aceternity specification & screenshot
-const DashboardSkeleton = () => {
-  return (
-    <div className="flex flex-1 overflow-hidden">
-      <div className="flex h-full w-full flex-1 flex-col gap-3 rounded-tl-2xl border border-neutral-800/80 bg-[#161616] p-3 md:p-6 overflow-hidden">
-        {/* Top 4 Skeletal Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {[...new Array(4)].map((_, idx) => (
-            <div
-              key={"top-skeleton-" + idx}
-              className="h-20 sm:h-24 w-full animate-pulse rounded-xl bg-neutral-800/60 border border-neutral-700/20"
-            />
-          ))}
-        </div>
-
-        {/* Bottom 2 Large Skeletal Panes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0">
-          {[...new Array(2)].map((_, idx) => (
-            <div
-              key={"bottom-skeleton-" + idx}
-              className="h-full w-full animate-pulse rounded-xl bg-neutral-800/50 border border-neutral-700/20"
-            />
-          ))}
-        </div>
-      </div>
-    </div>
   );
 };

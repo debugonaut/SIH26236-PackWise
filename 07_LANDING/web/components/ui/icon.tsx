@@ -36,6 +36,7 @@ import {
   Ruler as RulerIcon,
   Scale as ScaleIcon,
   Scroll as ScrollIcon,
+  Search as SearchIcon,
   ShieldAlert as ShieldAlertIcon,
   ShieldCheck as ShieldCheckIcon,
   Sprout as SproutIcon,
@@ -108,6 +109,7 @@ export const RefreshCw = pin(RefreshCwIcon, "RefreshCw");
 export const Ruler = pin(RulerIcon, "Ruler");
 export const Scale = pin(ScaleIcon, "Scale");
 export const Scroll = pin(ScrollIcon, "Scroll");
+export const Search = pin(SearchIcon, "Search");
 export const ShieldAlert = pin(ShieldAlertIcon, "ShieldAlert");
 export const ShieldCheck = pin(ShieldCheckIcon, "ShieldCheck");
 export const Sprout = pin(SproutIcon, "Sprout");
