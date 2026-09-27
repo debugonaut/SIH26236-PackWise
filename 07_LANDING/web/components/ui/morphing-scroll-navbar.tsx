@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/components/providers/auth-provider";
 
 export type ScrollNavLink = { label: string; href: string };
 
@@ -55,6 +56,7 @@ export function MorphingScrollNavbar({
   socialUrl = "https://x.com",
   actionSlot,
 }: MorphingScrollNavbarProps) {
+  const { user } = useAuth();
   const [atTop, setAtTop] = useState(true);
   const [direction, setDirection] = useState<"up" | "down">("up");
   const [progress, setProgress] = useState(0);
@@ -146,11 +148,16 @@ export function MorphingScrollNavbar({
             >
               <span>Try Demo</span>
             </a>
-            {isLoginPage ? (
+            {user ? (
               <a
-                className="msn-button"
-                href="/"
+                className="msn-button msn-signin bg-accent text-white hover:bg-accent/90 border-transparent shadow-sm flex items-center gap-1.5"
+                href="/dashboard"
               >
+                <span className="size-1.5 rounded-full bg-white animate-pulse" />
+                <span>Dashboard</span>
+              </a>
+            ) : isLoginPage ? (
+              <a className="msn-button" href="/">
                 <span>Back to Home</span>
               </a>
             ) : (

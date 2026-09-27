@@ -66,6 +66,8 @@ export const viewport: Viewport = {
   ],
 };
 
+import { AuthProvider } from "@/components/providers/auth-provider";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -79,10 +81,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider>
-          <SmoothScroll>
-            <SiteLayout>{children}</SiteLayout>
-          </SmoothScroll>
-          <NoiseOverlay />
+          <AuthProvider>
+            <SmoothScroll>
+              <SiteLayout>{children}</SiteLayout>
+            </SmoothScroll>
+            <NoiseOverlay />
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

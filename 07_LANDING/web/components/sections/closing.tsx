@@ -52,7 +52,7 @@ export function Closing() {
                 aria-label="PackWise Home"
                 className="inline-block hover:opacity-85 transition"
               >
-                <BrandLockup imageClassName="h-8" textClassName="text-[22px]" />
+                <BrandLockup />
               </Link>
               <p className="text-xs leading-relaxed text-fg-muted max-w-xs">
                 Deterministic decision support for food barrier packaging. Compute WVTR, OTR, and shelf-life constraints from published empirical standards.

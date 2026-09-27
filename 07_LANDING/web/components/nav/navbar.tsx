@@ -79,8 +79,6 @@ export function Navbar() {
             >
               <BrandLockup
                 className="transition-transform duration-500 ease-fluid group-hover/brand:rotate-[-3deg]"
-                imageClassName="h-7"
-                textClassName="tag font-semibold"
               />
               <span className="flex items-baseline gap-2">
                 <span className="tag hidden text-fg-subtle sm:inline">{project.id}</span>

@@ -14,7 +14,7 @@ import { BrandLockup } from "@/components/brand/brand-lockup";
  */
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isStandalone = pathname === "/login";
+  const isStandalone = pathname === "/login" || pathname?.startsWith("/dashboard");
 
   if (isStandalone) {
     return <>{children}</>;
@@ -30,7 +30,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <MorphingScrollNavbar
-        brand={<BrandLockup imageClassName="h-7" textClassName="text-[20px] sm:text-[23px]" />}
+        brand={<BrandLockup />}
         actionSlot={<ThemeToggle />}
       />
       <div className="relative mx-auto w-full max-w-[1680px] px-0 pb-0 sm:px-3 lg:px-5 lg:pb-5">
