@@ -28,9 +28,9 @@ const translations = {
     Nav: {
       problem: "समस्या", howItWorks: "कैसे काम करता है", example: "उदाहरण",
       evidence: "प्रमाण", limits: "सीमाएँ", questions: "प्रश्न",
-      skipToContent: "सामग्री पर जाएँ", langLabel: "🌐 भाषा",
+      skipToContent: "सामग्री पर जाएँ", langLabel: "भाषा",
       dashboard: "डैशबोर्ड", tryDemo: "डेमो आज़माएँ", backToHome: "होम पर वापस", signIn: "साइन इन",
-      githubAriaLabel: "GitHub नए टैब में खोलें"
+      githubAriaLabel: "GitHub नए टैब में खोलें", homeAriaLabel: "PackWise होम"
     },
     Hero: {
       headline: ["एक संख्या", "आपकी पैकेजिंग को", "पूरी करनी होगी", "इससे पहले कि आप", "एक रोल खरीदें"],
@@ -55,6 +55,8 @@ const translations = {
       lede: "जब बैरियर पारगम्यता खाद्य श्वसन से मेल नहीं खाती, तो नमी और ऑक्सीजन कुछ ही दिनों में शेल्फ़ लाइफ़ नष्ट कर देते हैं।",
       standardLabel: "मानक", ldpeDay4: "25µ LDPE · दिन 4",
       engineeredLabel: "इंजीनियर्ड", bioBarrierDay28: "बायो-बैरियर · दिन 28",
+      beforeAlt: "पहले: सामान्य फ़िल्म में खराब हुई स्ट्रॉबेरी।",
+      afterAlt: "बाद में: बायो-बैरियर फ़िल्म में सुरक्षित वही पैक।",
       stat1Value: "30–40%", stat1Label: "मंडी पहुँचने से पहले खराब होने वाली वस्तुएँ",
       stat2Value: "₹89,000 Cr", stat2Label: "वार्षिक खाद्य प्रसंस्करण हानि",
       stat3Value: "6 वेक्टर", stat3Label: "नमी, O₂, सूक्ष्मजीव, बनावट, शेल्फ़ लाइफ़"
@@ -76,7 +78,9 @@ const translations = {
       barLengthNote: "बार की लंबाई अंतर है, लॉगरिथमिक पैमाने पर।",
       vendorRange: "विक्रेता रेंज",
       oxygenTitle: "ऑक्सीजन के लिए भी वही गणित, और आप हाथ से जाँच सकते हैं",
-      step: "चरण",
+      step: "चरण", days: "दिन",
+      requirementAtMost: "आवश्यकता ≤ {value}", requirementLabel: "आवश्यकता",
+      oxygenSteps: ["उत्पाद जितनी ऑक्सीजन ले सकता है", "2.0 फ़िल्म से शेल्फ़ लाइफ़", "182 दिनों के लिए आवश्यक फ़िल्म", "मापी गई 0.0085 दर से"],
       oxygenDisclaimer: "यह सहसंबंध मानता है कि ऑक्सीकरण शेल्फ़ लाइफ़ का एकमात्र अंत है, और उत्पाद तुरंत ऑक्सीजन का उपभोग करता है। यदि ऑक्सीजन हेडस्पेस में जमा होती है, तो मॉडल अधिक-अनुमान देता है।",
       closingNote: "यह अंतर एक गणना की गई आवश्यकता बनाती है। सामग्री का नाम आपको इसमें से कुछ भी नहीं बताता।"
     },
@@ -167,6 +171,12 @@ const translations = {
      * source codes and formulas stay in English by design — a translated WVTR
      * is a different symbol, not a translation.
      */
+    Dashboard: {
+      shell: {
+        loadingSession: "सत्र लोड हो रहा है…", dashboard: "डैशबोर्ड", market: "बाज़ार",
+        profile: "प्रोफ़ाइल", settings: "सेटिंग्स", logout: "लॉग आउट", evaluator: "मूल्यांकनकर्ता"
+      }
+    },
     Content: {
       project: {
         tagline: "एक खाद्य वस्तु और भंडारण स्थिति से पैकेजिंग विनिर्देश तक",
@@ -361,14 +371,14 @@ const translations = {
 // This generates the UI chrome translations for all remaining languages
 
 const langMeta = {
-  bn: { name: "বাংলা", nav: { problem: "সমস্যা", howItWorks: "কিভাবে কাজ করে", example: "উদাহরণ", evidence: "প্রমাণ", limits: "সীমাবদ্ধতা", questions: "প্রশ্ন", skipToContent: "বিষয়বস্তুতে যান", langLabel: "🌐 ভাষা", dashboard: "ড্যাশবোর্ড", tryDemo: "ডেমো দেখুন", backToHome: "হোমে ফিরুন", signIn: "সাইন ইন", githubAriaLabel: "নতুন ট্যাবে GitHub খুলুন" } },
-  te: { name: "తెలుగు", nav: { problem: "సమస్య", howItWorks: "ఎలా పని చేస్తుంది", example: "ఉదాహరణ", evidence: "సాక్ష్యం", limits: "పరిమితులు", questions: "ప్రశ్నలు", skipToContent: "విషయానికి వెళ్ళండి", langLabel: "🌐 భాష", dashboard: "డాష్‌బోర్డ్", tryDemo: "డెమో చూడండి", backToHome: "హోమ్‌కు తిరిగి", signIn: "సైన్ ఇన్", githubAriaLabel: "GitHub కొత్త ట్యాబ్‌లో తెరవండి" } },
-  mr: { name: "मराठी", nav: { problem: "समस्या", howItWorks: "कसे कार्य करते", example: "उदाहरण", evidence: "पुरावा", limits: "मर्यादा", questions: "प्रश्न", skipToContent: "मजकुरावर जा", langLabel: "🌐 भाषा", dashboard: "डॅशबोर्ड", tryDemo: "डेमो पहा", backToHome: "मुख्यपृष्ठावर", signIn: "साइन इन", githubAriaLabel: "GitHub नवीन टॅबमध्ये उघडा" } },
-  ta: { name: "தமிழ்", nav: { problem: "பிரச்சனை", howItWorks: "எப்படி வேலை செய்கிறது", example: "எடுத்துக்காட்டு", evidence: "ஆதாரம்", limits: "வரம்புகள்", questions: "கேள்விகள்", skipToContent: "உள்ளடக்கத்திற்குச் செல்", langLabel: "🌐 மொழி", dashboard: "டாஷ்போர்டு", tryDemo: "டெமோ பார்", backToHome: "முகப்புக்கு", signIn: "உள்நுழை", githubAriaLabel: "GitHub ஐ புதிய தாவலில் திறக்கவும்" } },
-  gu: { name: "ગુજરાતી", nav: { problem: "સમસ્યા", howItWorks: "કેવી રીતે કામ કરે છે", example: "ઉદાહરણ", evidence: "પુરાવા", limits: "મર્યાદાઓ", questions: "પ્રશ્નો", skipToContent: "સામગ્રી પર જાઓ", langLabel: "🌐 ભાષા", dashboard: "ડેશબોર્ડ", tryDemo: "ડેમો જુઓ", backToHome: "ઘરે પાછા", signIn: "સાઇન ઇન", githubAriaLabel: "GitHub નવા ટેબમાં ખોલો" } },
-  kn: { name: "ಕನ್ನಡ", nav: { problem: "ಸಮಸ್ಯೆ", howItWorks: "ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ", example: "ಸದೃಶ್ಯ", evidence: "ಸಾಕ್ಷ್ಯ", limits: "ಮಿತಿಗಳು", questions: "ಪ್ರಶ್ನೆಗಳು", skipToContent: "ವಿಷಯಕ್ಕೆ ಹೋಗಿ", langLabel: "🌐 ಭಾಷೆ", dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", tryDemo: "ಡೆಮೊ ನೋಡಿ", backToHome: "ಮುಖಪುಟಕ್ಕೆ", signIn: "ಸೈನ್ ಇನ್", githubAriaLabel: "GitHub ಅನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ" } },
-  ml: { name: "മലയാളം", nav: { problem: "പ്രശ്നം", howItWorks: "എങ്ങനെ പ്രവർത്തിക്കുന്നു", example: "ഉദാഹരണം", evidence: "തെളിവ്", limits: "പരിമിതികൾ", questions: "ചോദ്യങ്ങൾ", skipToContent: "ഉള്ളടക്കത്തിലേക്ക് പോകുക", langLabel: "🌐 ഭാഷ", dashboard: "ഡാഷ്ബോർഡ്", tryDemo: "ഡെമോ കാണുക", backToHome: "ഹോമിലേക്ക്", signIn: "സൈൻ ഇൻ", githubAriaLabel: "GitHub പുതിയ ടാബിൽ തുറക്കുക" } },
-  pa: { name: "ਪੰਜਾਬੀ", nav: { problem: "ਸਮੱਸਿਆ", howItWorks: "ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ", example: "ਉਦਾਹਰਣ", evidence: "ਸਬੂਤ", limits: "ਸੀਮਾਵਾਂ", questions: "ਸਵਾਲ", skipToContent: "ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ", langLabel: "🌐 ਭਾਸ਼ਾ", dashboard: "ਡੈਸ਼ਬੋਰਡ", tryDemo: "ਡੈਮੋ ਦੇਖੋ", backToHome: "ਘਰ ਵਾਪਸ", signIn: "ਸਾਈਨ ਇਨ", githubAriaLabel: "GitHub ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੋਲ੍ਹੋ" } },
+  bn: { name: "বাংলা", nav: { problem: "সমস্যা", howItWorks: "কিভাবে কাজ করে", example: "উদাহরণ", evidence: "প্রমাণ", limits: "সীমাবদ্ধতা", questions: "প্রশ্ন", skipToContent: "বিষয়বস্তুতে যান", langLabel: "ভাষা", dashboard: "ড্যাশবোর্ড", tryDemo: "ডেমো দেখুন", backToHome: "হোমে ফিরুন", signIn: "সাইন ইন", githubAriaLabel: "নতুন ট্যাবে GitHub খুলুন", homeAriaLabel: "PackWise হোম" } },
+  te: { name: "తెలుగు", nav: { problem: "సమస్య", howItWorks: "ఎలా పని చేస్తుంది", example: "ఉదాహరణ", evidence: "సాక్ష్యం", limits: "పరిమితులు", questions: "ప్రశ్నలు", skipToContent: "విషయానికి వెళ్ళండి", langLabel: "భాష", dashboard: "డాష్‌బోర్డ్", tryDemo: "డెమో చూడండి", backToHome: "హోమ్‌కు తిరిగి", signIn: "సైన్ ఇన్", githubAriaLabel: "GitHub కొత్త ట్యాబ్‌లో తెరవండి", homeAriaLabel: "PackWise హోమ్" } },
+  mr: { name: "मराठी", nav: { problem: "समस्या", howItWorks: "कसे कार्य करते", example: "उदाहरण", evidence: "पुरावा", limits: "मर्यादा", questions: "प्रश्न", skipToContent: "मजकुरावर जा", langLabel: "भाषा", dashboard: "डॅशबोर्ड", tryDemo: "डेमो पहा", backToHome: "मुख्यपृष्ठावर", signIn: "साइन इन", githubAriaLabel: "GitHub नवीन टॅबमध्ये उघडा", homeAriaLabel: "PackWise मुख्यपृष्ठ" } },
+  ta: { name: "தமிழ்", nav: { problem: "பிரச்சனை", howItWorks: "எப்படி வேலை செய்கிறது", example: "எடுத்துக்காட்டு", evidence: "ஆதாரம்", limits: "வரம்புகள்", questions: "கேள்விகள்", skipToContent: "உள்ளடக்கத்திற்குச் செல்", langLabel: "மொழி", dashboard: "டாஷ்போர்டு", tryDemo: "டெமோ பார்", backToHome: "முகப்புக்கு", signIn: "உள்நுழை", githubAriaLabel: "GitHub ஐ புதிய தாவலில் திறக்கவும்", homeAriaLabel: "PackWise முகப்பு" } },
+  gu: { name: "ગુજરાતી", nav: { problem: "સમસ્યા", howItWorks: "કેવી રીતે કામ કરે છે", example: "ઉદાહરણ", evidence: "પુરાવા", limits: "મર્યાદાઓ", questions: "પ્રશ્નો", skipToContent: "સામગ્રી પર જાઓ", langLabel: "ભાષા", dashboard: "ડેશબોર્ડ", tryDemo: "ડેમો જુઓ", backToHome: "ઘરે પાછા", signIn: "સાઇન ઇન", githubAriaLabel: "GitHub નવા ટેબમાં ખોલો", homeAriaLabel: "PackWise હોમ" } },
+  kn: { name: "ಕನ್ನಡ", nav: { problem: "ಸಮಸ್ಯೆ", howItWorks: "ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ", example: "ಸದೃಶ್ಯ", evidence: "ಸಾಕ್ಷ್ಯ", limits: "ಮಿತಿಗಳು", questions: "ಪ್ರಶ್ನೆಗಳು", skipToContent: "ವಿಷಯಕ್ಕೆ ಹೋಗಿ", langLabel: "ಭಾಷೆ", dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", tryDemo: "ಡೆಮೊ ನೋಡಿ", backToHome: "ಮುಖಪುಟಕ್ಕೆ", signIn: "ಸೈನ್ ಇನ್", githubAriaLabel: "GitHub ಅನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ", homeAriaLabel: "PackWise ಮುಖಪುಟ" } },
+  ml: { name: "മലയാളം", nav: { problem: "പ്രശ്നം", howItWorks: "എങ്ങനെ പ്രവർത്തിക്കുന്നു", example: "ഉദാഹരണം", evidence: "തെളിവ്", limits: "പരിമിതികൾ", questions: "ചോദ്യങ്ങൾ", skipToContent: "ഉള്ളടക്കത്തിലേക്ക് പോകുക", langLabel: "ഭാഷ", dashboard: "ഡാഷ്ബോർഡ്", tryDemo: "ഡെമോ കാണുക", backToHome: "ഹോമിലേക്ക്", signIn: "സൈൻ ഇൻ", githubAriaLabel: "GitHub പുതിയ ടാബിൽ തുറക്കുക", homeAriaLabel: "PackWise ഹോം" } },
+  pa: { name: "ਪੰਜਾਬੀ", nav: { problem: "ਸਮੱਸਿਆ", howItWorks: "ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ", example: "ਉਦਾਹਰਣ", evidence: "ਸਬੂਤ", limits: "ਸੀਮਾਵਾਂ", questions: "ਸਵਾਲ", skipToContent: "ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ", langLabel: "ਭਾਸ਼ਾ", dashboard: "ਡੈਸ਼ਬੋਰਡ", tryDemo: "ਡੈਮੋ ਦੇਖੋ", backToHome: "ਘਰ ਵਾਪਸ", signIn: "ਸਾਈਨ ਇਨ", githubAriaLabel: "GitHub ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੋਲ੍ਹੋ", homeAriaLabel: "PackWise ਹੋਮ" } },
 };
 
 // Key UI translations for each remaining language
@@ -380,7 +390,16 @@ const uiTranslations = {
       farmer: "কৃষক", smallProducer: "ক্ষুদ্র উৎপাদক", researcher: "গবেষক", converter: "কনভার্টার",
       specifyWord: "নির্দিষ্ট করুন", barrierWord: "বাধা"
     },
-    Problem: { eyebrow: "01 · সমস্যা", title: "প্যাকেজিং অনুমানে বেছে নেওয়া হয়। খাবার পরিবহনে পচে যায়।" },
+    Problem: {
+      eyebrow: "01 · সমস্যা", title: "প্যাকেজিং অনুমানে বেছে নেওয়া হয়। খাবার পরিবহনে পচে যায়।",
+      beforeAlt: "আগে: সাধারণ ফিল্মে নষ্ট হওয়া স্ট্রবেরি।",
+      afterAlt: "পরে: বায়ো-ব্যারিয়ার ফিল্মে সতেজ সেই একই প্যাক।"
+    },
+    Example: {
+      requirementAtMost: "প্রয়োজন ≤ {value}", requirementLabel: "প্রয়োজন", days: "দিন",
+      oxygenSteps: ["পণ্য যতটুকু অক্সিজেন শোষণ করতে পারে", "2.0 ফিল্ম থেকে শেলফ লাইফ", "182 দিনের জন্য প্রয়োজনীয় ফিল্ম", "মাপা 0.0085 হার থেকে"]
+    },
+    Dashboard: { shell: { loadingSession: "সেশন লোড হচ্ছে…", dashboard: "ড্যাশবোর্ড", market: "বাজার", profile: "প্রোফাইল", settings: "সেটিংস", logout: "লগ আউট", evaluator: "মূল্যায়নকারী" } },
     Chain: { eyebrow: "02 · কিভাবে কাজ করে" },
     Calculator: { title: "লাইভ বাধা স্পেসিফিকেশন ইঞ্জিন", tag: "স্লাইডার সরান" },
     Closing: { launchPlatform: "প্ল্যাটফর্ম চালু করুন", signIn: "সাইন ইন", backToTop: "উপরে যান" }
@@ -392,7 +411,16 @@ const uiTranslations = {
       farmer: "రైతు", smallProducer: "చిన్న ఉత్పత్తిదారు", researcher: "పరిశోధకుడు", converter: "కన్వర్టర్",
       specifyWord: "నిర్ణయించండి", barrierWord: "బారియర్"
     },
-    Problem: { eyebrow: "01 · సమస్య", title: "ప్యాకేజింగ్ అంచనాతో ఎంపిక చేయబడుతుంది. ఆహారం రవాణాలో కుళ్ళిపోతుంది." },
+    Problem: {
+      eyebrow: "01 · సమస్య", title: "ప్యాకేజింగ్ అంచనాతో ఎంపిక చేయబడుతుంది. ఆహారం రవాణాలో కుళ్ళిపోతుంది.",
+      beforeAlt: "ముందు: సాధారణ ఫిల్మ్‌లో పాడైన స్ట్రాబెరీలు.",
+      afterAlt: "తర్వాత: బయో-బారియర్ ఫిల్మ్‌లో చెడకుండా ఉన్న అదే ప్యాక్."
+    },
+    Example: {
+      requirementAtMost: "అవసరం ≤ {value}", requirementLabel: "అవసరం", days: "రోజులు",
+      oxygenSteps: ["ఉత్పత్తి తీసుకోగల ఆక్సిజన్", "2.0 ఫిల్మ్ నుండి షెల్ఫ్ లైఫ్", "182 రోజులకు అవసరమైన ఫిల్మ్", "కొలిచిన 0.0085 రేటు నుండి"]
+    },
+    Dashboard: { shell: { loadingSession: "సెషన్ లోడ్ అవుతోంది…", dashboard: "డాష్‌బోర్డ్", market: "మార్కెట్", profile: "ప్రొఫైల్", settings: "సెట్టింగ్‌లు", logout: "లాగ్ అవుట్", evaluator: "మూల్యాంకకుడు" } },
     Chain: { eyebrow: "02 · ఎలా పని చేస్తుంది" },
     Calculator: { title: "లైవ్ బారియర్ స్పెసిఫికేషన్ ఇంజన్", tag: "స్లైడర్లను తరలించండి" },
     Closing: { launchPlatform: "ప్లాట్‌ఫారమ్ ప్రారంభించండి", signIn: "సైన్ ఇన్", backToTop: "పైకి వెళ్ళండి" }
@@ -404,7 +432,16 @@ const uiTranslations = {
       farmer: "शेतकरी", smallProducer: "लघु उत्पादक", researcher: "संशोधक", converter: "कन्व्हर्टर",
       specifyWord: "निर्दिष्ट करा", barrierWord: "बॅरियर"
     },
-    Problem: { eyebrow: "01 · समस्या", title: "पॅकेजिंग अंदाजाने निवडली जाते. अन्न वाहतुकीत सडते." },
+    Problem: {
+      eyebrow: "01 · समस्या", title: "पॅकेजिंग अंदाजाने निवडली जाते. अन्न वाहतुकीत सडते.",
+      beforeAlt: "आधी: सामान्य फिल्ममध्ये खराब झालेली स्ट्रॉबेरी.",
+      afterAlt: "नंतर: बायो-बॅरियर फिल्ममध्ये टिकलेला तोच पॅक."
+    },
+    Example: {
+      requirementAtMost: "आवश्यकता ≤ {value}", requirementLabel: "आवश्यकता", days: "दिवस",
+      oxygenSteps: ["उत्पादन घेऊ शकते तेवढा प्राणवायू", "2.0 फिल्मपासून शेल्फ लाइफ", "182 दिवसांसाठी लागणारी फिल्म", "मोजलेल्या 0.0085 दरावरून"]
+    },
+    Dashboard: { shell: { loadingSession: "सत्र लोड होत आहे…", dashboard: "डॅशबोर्ड", market: "बाजार", profile: "प्रोफाइल", settings: "सेटिंग्ज", logout: "लॉग आउट", evaluator: "मूल्यांकनकर्ता" } },
     Chain: { eyebrow: "02 · कसे कार्य करते" },
     Calculator: { title: "लाइव्ह बॅरियर स्पेसिफिकेशन इंजिन", tag: "स्लायडर हलवा" },
     Closing: { launchPlatform: "प्लॅटफॉर्म सुरू करा", signIn: "साइन इन", backToTop: "वर जा" }
@@ -416,7 +453,16 @@ const uiTranslations = {
       farmer: "விவசாயி", smallProducer: "சிறு உற்பத்தியாளர்", researcher: "ஆராய்ச்சியாளர்", converter: "கன்வெர்ட்டர்",
       specifyWord: "குறிப்பிடு", barrierWord: "தடை"
     },
-    Problem: { eyebrow: "01 · பிரச்சனை", title: "பேக்கேஜிங் ஊகத்தால் தேர்ந்தெடுக்கப்படுகிறது. உணவு போக்குவரத்தில் அழுகிறது." },
+    Problem: {
+      eyebrow: "01 · பிரச்சனை", title: "பேக்கேஜிங் ஊகத்தால் தேர்ந்தெடுக்கப்படுகிறது. உணவு போக்குவரத்தில் அழுகிறது.",
+      beforeAlt: "முன்: சாதாரண படலத்தில் கெட்டுப்போன ஸ்ட்ராபெரி.",
+      afterAlt: "பின்: பயோ-பேரியர் படலத்தில் நிலைத்த அதே பொதி."
+    },
+    Example: {
+      requirementAtMost: "தேவை ≤ {value}", requirementLabel: "தேவை", days: "நாட்கள்",
+      oxygenSteps: ["பொருள் உள்வாங்கக்கூடிய ஆக்சிஜன்", "2.0 படலத்திலிருந்து அடுக்கு ஆயுள்", "182 நாட்களுக்குத் தேவையான படலம்", "அளந்த 0.0085 வீதத்திலிருந்து"]
+    },
+    Dashboard: { shell: { loadingSession: "அமர்வு ஏற்றப்படுகிறது…", dashboard: "டாஷ்போர்டு", market: "சந்தை", profile: "சுயவிவரம்", settings: "அமைப்புகள்", logout: "வெளியேறு", evaluator: "மதிப்பீட்டாளர்" } },
     Chain: { eyebrow: "02 · எப்படி வேலை செய்கிறது" },
     Calculator: { title: "நேரடி தடை விவரக்குறிப்பு இயந்திரம்", tag: "ஸ்லைடர்களை நகர்த்து" },
     Closing: { launchPlatform: "தளத்தைத் தொடங்கு", signIn: "உள்நுழை", backToTop: "மேலே செல்" }
@@ -428,7 +474,16 @@ const uiTranslations = {
       farmer: "ખેડૂત", smallProducer: "નાના ઉત્પાદક", researcher: "સંશોધક", converter: "કન્વર્ટર",
       specifyWord: "નિર્ધારિત કરો", barrierWord: "બેરિયર"
     },
-    Problem: { eyebrow: "01 · સમસ્યા", title: "પેકેજિંગ અનુમાનથી પસંદ કરવામાં આવે છે. ખોરાક પરિવહનમાં સડે છે." },
+    Problem: {
+      eyebrow: "01 · સમસ્યા", title: "પેકેજિંગ અનુમાનથી પસંદ કરવામાં આવે છે. ખોરાક પરિવહનમાં સડે છે.",
+      beforeAlt: "પહેલાં: સામાન્ય ફિલ્મમાં બગડેલી સ્ટ્રોબેરી.",
+      afterAlt: "પછી: બાયો-બેરિયર ફિલ્મમાં ટકી રહેલું એ જ પેક."
+    },
+    Example: {
+      requirementAtMost: "જરૂરિયાત ≤ {value}", requirementLabel: "જરૂરિયાત", days: "દિવસ",
+      oxygenSteps: ["ઉત્પાદન શોષી શકે તેટલું ઓક્સિજન", "2.0 ફિલ્મથી શેલ્ફ લાઇફ", "182 દિવસ માટે જરૂરી ફિલ્મ", "માપેલા 0.0085 દર પરથી"]
+    },
+    Dashboard: { shell: { loadingSession: "સત્ર લોડ થઈ રહ્યું છે…", dashboard: "ડેશબોર્ડ", market: "બજાર", profile: "પ્રોફાઇલ", settings: "સેટિંગ્સ", logout: "લૉગ આઉટ", evaluator: "મૂલ્યાંકનકર્તા" } },
     Chain: { eyebrow: "02 · કેવી રીતે કામ કરે છે" },
     Calculator: { title: "લાઇવ બેરિયર સ્પેસિફિકેશન એન્જિન", tag: "સ્લાઇડર્સ ખસેડો" },
     Closing: { launchPlatform: "પ્લેટફોર્મ શરૂ કરો", signIn: "સાઇન ઇન", backToTop: "ઉપર જાઓ" }
@@ -440,7 +495,16 @@ const uiTranslations = {
       farmer: "ರೈತ", smallProducer: "ಸಣ್ಣ ಉತ್ಪಾದಕ", researcher: "ಸಂಶೋಧಕ", converter: "ಕನ್ವರ್ಟರ್",
       specifyWord: "ನಿರ್ದಿಷ್ಟಪಡಿಸಿ", barrierWord: "ಬ್ಯಾರಿಯರ್"
     },
-    Problem: { eyebrow: "01 · ಸಮಸ್ಯೆ", title: "ಪ್ಯಾಕೇಜಿಂಗ್ ಊಹೆಯಿಂದ ಆಯ್ಕೆಯಾಗುತ್ತದೆ. ಆಹಾರ ಸಾಗಣೆಯಲ್ಲಿ ಕೊಳೆಯುತ್ತದೆ." },
+    Problem: {
+      eyebrow: "01 · ಸಮಸ್ಯೆ", title: "ಪ್ಯಾಕೇಜಿಂಗ್ ಊಹೆಯಿಂದ ಆಯ್ಕೆಯಾಗುತ್ತದೆ. ಆಹಾರ ಸಾಗಣೆಯಲ್ಲಿ ಕೊಳೆಯುತ್ತದೆ.",
+      beforeAlt: "ಮೊದಲು: ಸಾಮಾನ್ಯ ಫಿಲ್ಮ್‌ನಲ್ಲಿ ಕೆಟ್ಟ ಸ್ಟ್ರಾಬೆರಿ.",
+      afterAlt: "ನಂತರ: ಬಯೋ-ಬ್ಯಾರಿಯರ್ ಫಿಲ್ಮ್‌ನಲ್ಲಿ ಉಳಿದ ಅದೇ ಪ್ಯಾಕ್."
+    },
+    Example: {
+      requirementAtMost: "ಅಗತ್ಯ ≤ {value}", requirementLabel: "ಅಗತ್ಯ", days: "ದಿನಗಳು",
+      oxygenSteps: ["ಉತ್ಪನ್ನ ಹೀರಿಕೊಳ್ಳಬಹುದಾದ ಆಮ್ಲಜನಕ", "2.0 ಫಿಲ್ಮ್‌ನಿಂದ ಶೆಲ್ಫ್ ಜೀವನ", "182 ದಿನಗಳಿಗೆ ಬೇಕಾದ ಫಿಲ್ಮ್", "ಅಳೆದ 0.0085 ದರದಿಂದ"]
+    },
+    Dashboard: { shell: { loadingSession: "ಅಧಿವೇಶನ ಲೋಡ್ ಆಗುತ್ತಿದೆ…", dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", market: "ಮಾರುಕಟ್ಟೆ", profile: "ಪ್ರೊಫೈಲ್", settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", logout: "ಲಾಗ್ ಔಟ್", evaluator: "ಮೌಲ್ಯಮಾಪಕ" } },
     Chain: { eyebrow: "02 · ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ" },
     Calculator: { title: "ಲೈವ್ ಬ್ಯಾರಿಯರ್ ಸ್ಪೆಸಿಫಿಕೇಶನ್ ಎಂಜಿನ್", tag: "ಸ್ಲೈಡರ್‌ಗಳನ್ನು ಸರಿಸಿ" },
     Closing: { launchPlatform: "ಪ್ಲ್ಯಾಟ್‌ಫಾರ್ಮ್ ಪ್ರಾರಂಭಿಸಿ", signIn: "ಸೈನ್ ಇನ್", backToTop: "ಮೇಲಕ್ಕೆ ಹೋಗಿ" }
@@ -452,7 +516,16 @@ const uiTranslations = {
       farmer: "കർഷകൻ", smallProducer: "ചെറുകിട ഉൽപ്പാദകൻ", researcher: "ഗവേഷകൻ", converter: "കൺവെർട്ടർ",
       specifyWord: "നിർണയിക്കുക", barrierWord: "ബാരിയർ"
     },
-    Problem: { eyebrow: "01 · പ്രശ്നം", title: "പാക്കേജിംഗ് ഊഹത്താൽ തിരഞ്ഞെടുക്കുന്നു. ഭക്ഷണം ഗതാഗതത്തിൽ ചീഞ്ഞുപോകുന്നു." },
+    Problem: {
+      eyebrow: "01 · പ്രശ്നം", title: "പാക്കേജിംഗ് ഊഹത്താൽ തിരഞ്ഞെടുക്കുന്നു. ഭക്ഷണം ഗതാഗതത്തിൽ ചീഞ്ഞുപോകുന്നു.",
+      beforeAlt: "മുമ്പ്: സാധാരണ ഫിലിമിൽ കേടായ സ്ട്രോബെറി.",
+      afterAlt: "ശേഷം: ബയോ-ബാരിയർ ഫിലിമിൽ നിലനിന്ന അതേ പായ്ക്ക്."
+    },
+    Example: {
+      requirementAtMost: "ആവശ്യകത ≤ {value}", requirementLabel: "ആവശ്യകത", days: "ദിവസം",
+      oxygenSteps: ["ഉൽപ്പന്നം ആഗിരണം ചെയ്യാവുന്ന ഓക്സിജൻ", "2.0 ഫിലിമിൽ നിന്നുള്ള ഷെൽഫ് ലൈഫ്", "182 ദിവസത്തിന് വേണ്ട ഫിലിം", "അളന്ന 0.0085 നിരക്കിൽ നിന്ന്"]
+    },
+    Dashboard: { shell: { loadingSession: "സെഷൻ ലോഡ് ചെയ്യുന്നു…", dashboard: "ഡാഷ്ബോർഡ്", market: "മാർക്കറ്റ്", profile: "പ്രൊഫൈൽ", settings: "ക്രമീകരണങ്ങൾ", logout: "ലോഗ് ഔട്ട്", evaluator: "മൂല്യനിർണ്ണയക്കാരൻ" } },
     Chain: { eyebrow: "02 · എങ്ങനെ പ്രവർത്തിക്കുന്നു" },
     Calculator: { title: "ലൈവ് ബാരിയർ സ്പെസിഫിക്കേഷൻ എഞ്ചിൻ", tag: "സ്ലൈഡറുകൾ നീക്കുക" },
     Closing: { launchPlatform: "പ്ലാറ്റ്‌ഫോം ആരംഭിക്കുക", signIn: "സൈൻ ഇൻ", backToTop: "മുകളിലേക്ക് പോകുക" }
@@ -464,7 +537,16 @@ const uiTranslations = {
       farmer: "ਕਿਸਾਨ", smallProducer: "ਛੋਟਾ ਉਤਪਾਦਕ", researcher: "ਖੋਜਕਰਤਾ", converter: "ਕਨਵਰਟਰ",
       specifyWord: "ਨਿਰਧਾਰਤ ਕਰੋ", barrierWord: "ਬੈਰੀਅਰ"
     },
-    Problem: { eyebrow: "01 · ਸਮੱਸਿਆ", title: "ਪੈਕੇਜਿੰਗ ਅੰਦਾਜ਼ੇ ਨਾਲ ਚੁਣੀ ਜਾਂਦੀ ਹੈ। ਖਾਣਾ ਆਵਾਜਾਈ ਵਿੱਚ ਸੜ ਜਾਂਦਾ ਹੈ।" },
+    Problem: {
+      eyebrow: "01 · ਸਮੱਸਿਆ", title: "ਪੈਕੇਜਿੰਗ ਅੰਦਾਜ਼ੇ ਨਾਲ ਚੁਣੀ ਜਾਂਦੀ ਹੈ। ਖਾਣਾ ਆਵਾਜਾਈ ਵਿੱਚ ਸੜ ਜਾਂਦਾ ਹੈ।",
+      beforeAlt: "ਪਹਿਲਾਂ: ਆਮ ਫਿਲਮ ਵਿੱਚ ਖਰਾਬ ਹੋਈ ਸਟ੍ਰਾਬੇਰੀ।",
+      afterAlt: "ਬਾਅਦ ਵਿੱਚ: ਬਾਇਓ-ਬੈਰੀਅਰ ਫਿਲਮ ਵਿੱਚ ਬਚਿਆ ਉਹੀ ਪੈਕ।"
+    },
+    Example: {
+      requirementAtMost: "ਲੋੜ ≤ {value}", requirementLabel: "ਲੋੜ", days: "ਦਿਨ",
+      oxygenSteps: ["ਉਤਪਾਦ ਜਿੰਨਾ ਆਕਸੀਜਨ ਲੈ ਸਕਦਾ ਹੈ", "2.0 ਫਿਲਮ ਤੋਂ ਸ਼ੈਲਫ ਲਾਈਫ", "182 ਦਿਨਾਂ ਲਈ ਲੋੜੀਂਦੀ ਫਿਲਮ", "ਮਾਪੀ 0.0085 ਦਰ ਤੋਂ"]
+    },
+    Dashboard: { shell: { loadingSession: "ਸੈਸ਼ਨ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…", dashboard: "ਡੈਸ਼ਬੋਰਡ", market: "ਬਾਜ਼ਾਰ", profile: "ਪ੍ਰੋਫਾਈਲ", settings: "ਸੈਟਿੰਗਾਂ", logout: "ਲੌਗ ਆਊਟ", evaluator: "ਮੁਲਾਂਕਣਕਰਤਾ" } },
     Chain: { eyebrow: "02 · ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ" },
     Calculator: { title: "ਲਾਈਵ ਬੈਰੀਅਰ ਸਪੈਸੀਫਿਕੇਸ਼ਨ ਇੰਜਣ", tag: "ਸਲਾਈਡਰ ਹਿਲਾਓ" },
     Closing: { launchPlatform: "ਪਲੇਟਫਾਰਮ ਸ਼ੁਰੂ ਕਰੋ", signIn: "ਸਾਈਨ ਇਨ", backToTop: "ਉੱਪਰ ਜਾਓ" }

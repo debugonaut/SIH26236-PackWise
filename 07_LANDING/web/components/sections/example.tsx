@@ -18,11 +18,15 @@ function scaleFor(ratio: number) {
   return Math.min(100, (Math.log(Math.max(ratio, 1.02)) / max) * 100);
 }
 
+/**
+ * The oxygen walkthrough. Labels come from `Example.oxygenSteps.<n>` so the
+ * sentence is translated; the measurements themselves never are.
+ */
 const oxygenTrail = [
-  { label: "Oxygen the product may absorb", value: "1.58", unit: "cm³" },
-  { label: "Shelf life from a 2.0 film", value: "86", unit: "days" },
-  { label: "Film needed for 182 days", value: "0.96", unit: "cm³/m²/day" },
-  { label: "From a measured 0.0085 rate", value: "186", unit: "days" },
+  { value: "1.58", unit: "cm³" },
+  { value: "86", unit: "days" },
+  { value: "0.96", unit: "cm³/m²/day" },
+  { value: "186", unit: "days" },
 ];
 
 export function Example() {
@@ -110,7 +114,7 @@ export function Example() {
               {arithmetic.verdict.heading}
             </h3>
             <p className="mt-1.5 text-[13px] text-fg-subtle">
-              Requirement is{" "}
+              {t("requirementIs")}{" "}
               <span className="num text-fg">{arithmetic.verdict.required} g/m²/day</span>. {t("barLengthNote")}
             </p>
           </Reveal>
@@ -124,7 +128,7 @@ export function Example() {
                       <span className="num text-sm font-semibold text-fg">{row.film}</span>
                       {"range" in row && row.range ? (
                         <Badge tone="neutral" className="px-2 py-0.5 text-[10px]">
-                          vendor range
+                          {t("vendorRange")}
                         </Badge>
                       ) : null}
                     </div>
@@ -149,12 +153,12 @@ export function Example() {
                     <span
                       aria-hidden
                       className="absolute inset-y-[-4px] left-0 w-px bg-accent"
-                      title="The requirement"
+                      title={t("requirementLabel")}
                     />
                   </div>
 
                   <div className="num mt-2 flex items-center justify-between text-[10px] text-fg-subtle">
-                    <span>requirement ≤ {arithmetic.verdict.required}</span>
+                    <span>{t("requirementAtMost", { value: arithmetic.verdict.required })}</span>
                     <span>{row.conditions}</span>
                   </div>
                   {"note" in row && row.note ? (
@@ -186,17 +190,21 @@ export function Example() {
           </div>
           <div className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
             {oxygenTrail.map((item, index) => (
-              <div key={item.label} className="relative bg-surface p-4">
+              <div key={item.value} className="relative bg-surface p-4">
                 <span className="num text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
-                  Step {index + 1}
+                  {t("step")} {index + 1}
                 </span>
                 <div className="mt-2 flex items-baseline gap-1.5">
                   <span className="num text-xl font-semibold text-fg">
                     <Counter value={Number(item.value)} decimals={item.value.includes(".") ? 2 : 0} />
                   </span>
-                  <span className="num text-[10px] text-fg-subtle">{item.unit}</span>
+                  <span className="num text-[10px] text-fg-subtle">
+                    {item.unit === "days" ? t("days") : item.unit}
+                  </span>
                 </div>
-                <p className="mt-2 text-[12px] leading-snug text-fg-muted">{item.label}</p>
+                <p className="mt-2 text-[12px] leading-snug text-fg-muted">
+                  {t(`oxygenSteps.${index}`)}
+                </p>
                 {index < oxygenTrail.length - 1 ? (
                   <span
                     aria-hidden

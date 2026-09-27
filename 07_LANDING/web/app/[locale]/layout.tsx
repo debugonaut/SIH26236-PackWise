@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import localFont from "next/font/local";
 import "../globals.css";
 
@@ -92,8 +93,15 @@ export default async function RootLayout({
       className={`${googleSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        {/* Runs before paint so the page never flashes the wrong theme. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/*
+         * Runs before paint so the page never flashes the wrong theme. It goes
+         * through `next/script` rather than a bare <script>: React 19 only runs
+         * a bare tag on the server, so every client render logged a console
+         * error about scripts inside components never executing.
+         */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
       </head>
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>

@@ -11,8 +11,9 @@
     "limits": "ಮಿತಿಗಳು",
     "questions": "ಪ್ರಶ್ನೆಗಳು",
     "skipToContent": "ವಿಷಯಕ್ಕೆ ಹೋಗಿ",
-    "langLabel": "🌐 ಭಾಷೆ",
-    "githubAriaLabel": "GitHub ಅನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ"
+    "langLabel": "ಭಾಷೆ",
+    "githubAriaLabel": "GitHub ಅನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+    "homeAriaLabel": "PackWise ಮುಖಪುಟ"
   },
   "Hero": {
     "thumbDescription": "ಸಾಂದ್ರೀಕರಣ ಕೊಳೆತವನ್ನು ತಡೆಯಲು <span>250 ಗ್ರಾಂ</span> ಸ್ಟ್ರಾಬೆರಿ ಪ್ಯಾಕ್‌ಗೆ >3,200 <unit>cm³/m²/day</unit> OTR ಮತ್ತು ಆಂಟಿ-ಫಾಗ್ ಮೈಕ್ರೋ-ಪರ್ಫೊರೇಟೆಡ್ ಫಿಲ್ಮ್ ಬೇಕು.",
@@ -58,7 +59,9 @@
     "stat2Value": "₹89,000 Cr",
     "stat2Label": "Annual food processing loss",
     "stat3Value": "6 Vectors",
-    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life",
+    "beforeAlt": "ಮೊದಲು: ಸಾಮಾನ್ಯ ಫಿಲ್ಮ್‌ನಲ್ಲಿ ಕೆಟ್ಟ ಸ್ಟ್ರಾಬೆರಿ.",
+    "afterAlt": "ನಂತರ: ಬಯೋ-ಬ್ಯಾರಿಯರ್ ಫಿಲ್ಮ್‌ನಲ್ಲಿ ಉಳಿದ ಅದೇ ಪ್ಯಾಕ್."
   },
   "Chain": {
     "eyebrow": "02 · ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
@@ -79,7 +82,16 @@
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
-    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it.",
+    "requirementAtMost": "ಅಗತ್ಯ ≤ {value}",
+    "requirementLabel": "ಅಗತ್ಯ",
+    "days": "ದಿನಗಳು",
+    "oxygenSteps": [
+      "ಉತ್ಪನ್ನ ಹೀರಿಕೊಳ್ಳಬಹುದಾದ ಆಮ್ಲಜನಕ",
+      "2.0 ಫಿಲ್ಮ್‌ನಿಂದ ಶೆಲ್ಫ್ ಜೀವನ",
+      "182 ದಿನಗಳಿಗೆ ಬೇಕಾದ ಫಿಲ್ಮ್",
+      "ಅಳೆದ 0.0085 ದರದಿಂದ"
+    ]
   },
   "BarrierRidges": {
     "tag": "Three measured films",
@@ -686,6 +698,15 @@
       "storage": "ಎಷ್ಟು ಕಾಲ, ಎಲ್ಲಿ? ಇವೇ ಅವಶ್ಯಕತೆಯನ್ನು ನಿರ್ಧರಿಸುತ್ತವೆ: ಶೆಲ್ಫ್ ಲೈಫ್, ತಾಪಮಾನ, ತೇವ ಮತ್ತು ಸಾರಿಗೆ ಅವಧಿ.",
       "package": "ಅಡಚಣೆಗಳು ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಪ್ಯಾಕ್‌ನ ಜ್ಯಾಮಿತಿ, ಎಂಜಿನ್ ನಿರೀಕ್ಷಿಸುವ ಘಟಕಗಳಲ್ಲಿ.",
       "preferences": "ನಿಮಗೆ ಏನು ಮುಖ್ಯ? ಇಲ್ಲಿ ಪ್ರತಿಯೊಂದಕ್ಕೂ ಒಂದು ಪೂರ್ವನಿಯೋಜಿತ ಮೌಲ್ಯವಿದೆ."
+    },
+    "shell": {
+      "loadingSession": "ಅಧಿವೇಶನ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+      "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      "market": "ಮಾರುಕಟ್ಟೆ",
+      "profile": "ಪ್ರೊಫೈಲ್",
+      "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+      "logout": "ಲಾಗ್ ಔಟ್",
+      "evaluator": "ಮೌಲ್ಯಮಾಪಕ"
     }
   }
 }

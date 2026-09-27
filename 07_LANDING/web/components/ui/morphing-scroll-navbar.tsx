@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { usePathname as useNextPathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { usePathname as useLocalePathname } from "@/i18n/routing";
 import { useAuth } from "@/components/providers/auth-provider";
+import { useLocalePrefix, withLocale } from "@/lib/use-locale-prefix";
 
 export type ScrollNavLink = { label: string; href: string };
 
@@ -24,22 +24,6 @@ const DEFAULT_LINKS: ScrollNavLink[] = [
   { label: "Limits", href: "#limits" },
   { label: "Questions", href: "#questions" },
 ];
-
-/*
- * The current locale as a URL prefix: "" for the default locale (en) and
- * "/hi", "/bn", … otherwise. Keeps every anchor inside the active locale.
- */
-function useLocalePrefix(): string {
-  const rawPathname = useNextPathname();
-  const match = /^\/([a-z]{2})(?=\/|$)/.exec(rawPathname ?? "");
-  if (match) {
-    const [, locale] = match;
-    if ((["en", "hi", "bn", "te", "mr", "ta", "gu", "kn", "ml", "pa"] as string[]).includes(locale)) {
-      return `/${locale}`;
-    }
-  }
-  return "";
-}
 
 function GithubIcon() {
   return (
@@ -138,7 +122,7 @@ export function MorphingScrollNavbar({
    */
   const localePrefix = useLocalePrefix();
   const isLoginPage = pathname === "/login";
-  const withLocale = (href: string) => `${localePrefix}${href}`;
+  const localized = (href: string) => withLocale(localePrefix, href);
 
   const floating = !atTop;
   const compact = floating && direction === "down";
@@ -152,14 +136,14 @@ export function MorphingScrollNavbar({
         aria-label="Primary navigation"
       >
         <div className="msn-shell">
-          <a className="msn-brand" href={isLoginPage ? withLocale("/") : "#top"} aria-label={t("backToHome")}>
+          <a className="msn-brand" href={isLoginPage ? localized("/") : "#top"} aria-label={t("backToHome")}>
             {brand}
           </a>
           <div className="msn-links">
             {links.map((link) => (
               <a
                 aria-current={activeHref === link.href ? "location" : undefined}
-                href={isLoginPage ? withLocale(link.href) : link.href}
+                href={isLoginPage ? localized(link.href) : link.href}
                 key={link.href}
               >
                 {link.label}
@@ -180,26 +164,26 @@ export function MorphingScrollNavbar({
             </a>
             <a
               className="msn-button msn-demo"
-              href={isLoginPage ? withLocale("/#calculator") : "#calculator"}
+              href={isLoginPage ? localized("/#calculator") : "#calculator"}
             >
               <span>{t("tryDemo")}</span>
             </a>
             {user ? (
               <a
                 className="msn-button msn-signin bg-accent text-white hover:bg-accent/90 border-transparent shadow-sm flex items-center gap-1.5"
-                href={withLocale("/dashboard")}
+                href={localized("/dashboard")}
               >
                 <span className="size-1.5 rounded-full bg-white animate-pulse" />
                 <span>{t("dashboard")}</span>
               </a>
             ) : isLoginPage ? (
-              <a className="msn-button" href={withLocale("/")}>
+              <a className="msn-button" href={localized("/")}>
                 <span>{t("backToHome")}</span>
               </a>
             ) : (
               <a
                 className="msn-button msn-signin bg-accent text-white hover:bg-accent/90 border-transparent shadow-sm"
-                href={withLocale("/login")}
+                href={localized("/login")}
               >
                 <span>{t("signIn")}</span>
               </a>

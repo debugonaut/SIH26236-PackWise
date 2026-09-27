@@ -63,7 +63,7 @@ export function Sensitivity() {
                 className="num absolute -top-7 -translate-x-1/2 text-[10px] text-refuse"
                 style={{ left: `${flipPct}%` }}
               >
-                flips here
+                {t("flipsHere")}
               </span>
               <input
                 type="range"
@@ -71,15 +71,15 @@ export function Sensitivity() {
                 max={max}
                 step={0.5}
                 value={delta}
-                aria-label="Change the weight given to water vapour resistance"
+                aria-label={t("sliderAriaLabel")}
                 onChange={(event) => setDelta(Number(event.target.value))}
                 className="absolute inset-x-0 -top-2 h-6 w-full cursor-grab appearance-none bg-transparent active:cursor-grabbing [&::-moz-range-thumb]:size-4.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-bg [&::-moz-range-thumb]:bg-accent [&::-webkit-slider-thumb]:size-4.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-bg [&::-webkit-slider-thumb]:bg-accent [&::-webkit-slider-thumb]:transition-transform hover:[&::-webkit-slider-thumb]:scale-110"
               />
             </div>
 
             <div className="num mt-8 flex items-center justify-between text-[10px] text-fg-subtle">
-              <span>less weight on moisture</span>
-              <span>more weight on moisture</span>
+              <span>{t("lessWeight")}</span>
+              <span>{t("moreWeight")}</span>
             </div>
 
             <div className="mt-6 flex items-center gap-4 rounded-2xl border border-line bg-surface-2 p-4">
@@ -105,7 +105,7 @@ export function Sensitivity() {
                   </AnimatePresence>
                   {flipped ? (
                     <Badge tone="refuse" icon={<TriangleAlert size={11} />}>
-                      changed
+                      {t("changed")}
                     </Badge>
                   ) : (
                     <Badge tone="ok">{t("stable")}</Badge>
@@ -118,12 +118,11 @@ export function Sensitivity() {
             <div className="mt-4 flex items-start gap-3 rounded-xl border border-refuse/25 bg-refuse-soft p-3.5">
               <TriangleAlert size={14} className="mt-0.5 shrink-0 text-refuse" />
               <p className="text-[12.5px] leading-relaxed text-fg-muted">
-                Reducing the water vapour weight by{" "}
-                <span className="num font-medium text-refuse">
-                  {sensitivity.criticality}%
-                </span>{" "}
-                flips the top pick from {sensitivity.baseline} to {sensitivity.flipped}. The system
-                returns this figure on every recommendation.
+                {t("flipWarning", {
+                  criticality: sensitivity.criticality,
+                  baseline: sensitivity.baseline,
+                  flipped: sensitivity.flipped,
+                })}
               </p>
             </div>
           </div>
@@ -153,12 +152,12 @@ export function Sensitivity() {
                       <span className="num text-[12.5px] text-fg-muted">{method.name}</span>
                       {method.dissent ? (
                         <Badge tone="refuse" className="px-2 py-0.5 text-[10px]">
-                          disagrees
+                          {t("disagrees")}
                         </Badge>
                       ) : null}
                       {"aggregated" in method && method.aggregated ? (
                         <Badge tone="accent" className="px-2 py-0.5 text-[10px]">
-                          final
+                          {t("final")}
                         </Badge>
                       ) : null}
                     </span>

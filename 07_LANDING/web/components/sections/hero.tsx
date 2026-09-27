@@ -17,6 +17,7 @@ import { project } from "@/lib/content";
 import { CircleCheck, Factory, Layers, Microscope, Tractor } from "@/components/ui/icon";
 import { FLUID } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
+import { useLocalePrefix, withLocale } from "@/lib/use-locale-prefix";
 
 /* -------------------------------------------------------------------------- */
 /* Depth                                                                       */
@@ -89,6 +90,8 @@ const PACK_POSITION = "50% 53%";
 
 export function Hero() {
   const t = useTranslations("Hero");
+  // Button renders a plain anchor, so /login has to carry the locale itself.
+  const localePrefix = useLocalePrefix();
   const headline = [0,1,2,3,4].map(i => t(`headline.${i}`));
   const audiences = audienceKeys.map((key, i) => ({ Icon: audienceIcons[i], label: t(key) }));
   const stage = React.useRef<HTMLDivElement>(null);
@@ -237,7 +240,12 @@ export function Hero() {
 
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 w-full lg:contents">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto lg:absolute lg:bottom-[7%] lg:left-1/2 lg:-translate-x-1/2 lg:z-30">
-              <Button href="/login" size="lg" showArrow className="w-full sm:w-auto">
+              <Button
+                href={withLocale(localePrefix, "/login")}
+                size="lg"
+                showArrow
+                className="w-full sm:w-auto"
+              >
                 {t("launchPlatform")}
               </Button>
               <Button href="#calculator" variant="secondary" size="lg" className="w-full sm:w-auto">

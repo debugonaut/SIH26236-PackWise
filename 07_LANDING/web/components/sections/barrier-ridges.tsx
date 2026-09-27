@@ -251,7 +251,7 @@ export function BarrierRidges() {
               className="h-px origin-left border-t border-dashed border-accent"
             />
             <span className="num absolute -top-5 left-5 rounded-sm bg-bg/90 px-1.5 py-0.5 text-[10px] tracking-wide text-accent">
-              every film here is above this line
+              {t("everyFilmAbove")}
             </span>
           </div>
 

@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+// Locale-aware navigation: the plain next/navigation router dropped the locale
+// prefix, so signing out of /hi/dashboard landed on a /login that no longer exists.
+import { Link, useRouter } from "@/i18n/routing";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "@/components/ui/sidebar";
 import {
@@ -19,6 +21,7 @@ import { RecommendationWizard } from "@/components/dashboard/recommendation-wiza
 export default function DashboardPage() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
+  const t = useTranslations("Dashboard.shell");
   const [open, setOpen] = useState(false);
 
   // Protected route check
@@ -36,7 +39,7 @@ export default function DashboardPage() {
         <div className="flex flex-col items-center gap-3">
           <div className="size-8 rounded-full border-2 border-accent border-t-transparent animate-spin" />
           <p className="text-xs text-neutral-400 font-mono tracking-wide">
-            Loading session…
+            {t("loadingSession")}
           </p>
         </div>
       </div>
@@ -51,35 +54,35 @@ export default function DashboardPage() {
 
   const links = [
     {
-      label: "Dashboard",
+      label: t("dashboard"),
       href: "/dashboard",
       icon: (
         <IconBrandTabler className="h-5 w-5 shrink-0 text-neutral-300" />
       ),
     },
     {
-      label: "Market",
+      label: t("market"),
       href: "/dashboard/market",
       icon: (
         <IconShoppingBag className="h-5 w-5 shrink-0 text-neutral-300" />
       ),
     },
     {
-      label: "Profile",
+      label: t("profile"),
       href: "#",
       icon: (
         <IconUserBolt className="h-5 w-5 shrink-0 text-neutral-300" />
       ),
     },
     {
-      label: "Settings",
+      label: t("settings"),
       href: "#",
       icon: (
         <IconSettings className="h-5 w-5 shrink-0 text-neutral-300" />
       ),
     },
     {
-      label: "Logout",
+      label: t("logout"),
       href: "#logout",
       onClick: handleLogout,
       icon: (
@@ -91,7 +94,7 @@ export default function DashboardPage() {
   const userAvatar =
     user.photoURL || "https://assets.aceternity.com/manu.png";
   const userDisplayName =
-    user.displayName || user.email?.split("@")[0] || "Evaluator";
+    user.displayName || user.email?.split("@")[0] || t("evaluator");
 
   return (
     <div className="min-h-screen h-screen w-full bg-[#0a0a0a] flex items-center justify-center p-2 sm:p-4 overflow-hidden select-none">
@@ -123,7 +126,7 @@ export default function DashboardPage() {
                       className="h-7 w-7 shrink-0 rounded-full object-cover border border-neutral-700/60"
                       width={50}
                       height={50}
-                      alt="Avatar"
+                      alt=""
                     />
                   ),
                 }}
@@ -153,11 +156,12 @@ export default function DashboardPage() {
 
 const BrandLogo = () => {
   const { open, animate } = useSidebar();
+  const t = useTranslations("Nav");
   return (
     <Link
       href="/"
       className="relative z-20 flex items-center py-1 group focus-visible:outline-none"
-      aria-label="PackWise Home"
+      aria-label={t("homeAriaLabel")}
     >
       <BrandLockup
         textVisible={animate ? open : true}

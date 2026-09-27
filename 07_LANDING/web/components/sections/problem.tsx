@@ -43,6 +43,8 @@ export function Problem() {
               <Compare
                 firstImage="/images/spoilage-before.jpg"
                 secondImage="/images/preservation-after.jpg"
+                firstImageAlt={t("beforeAlt")}
+                secondImageAlt={t("afterAlt")}
                 firstImageClassName="object-cover w-full h-full"
                 secondImageClassname="object-cover w-full h-full"
                 className="h-[220px] sm:h-[260px] md:h-[290px] w-full rounded-xl"

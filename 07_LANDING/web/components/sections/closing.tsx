@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+// next-intl's Link keeps the locale prefix, so /login lands on /hi/login for a
+// Hindi reader instead of dropping them back into English.
+import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
@@ -14,6 +16,7 @@ import { BrandLockup } from "@/components/brand/brand-lockup";
 
 export function Closing() {
   const t = useTranslations("Closing");
+  const tNav = useTranslations("Nav");
   const { closing } = useContent();
   return (
     <section id="start" className="relative isolate overflow-hidden border-t border-line">
@@ -53,7 +56,7 @@ export function Closing() {
             <div className="space-y-4">
               <Link
                 href="/"
-                aria-label="PackWise Home"
+                aria-label={tNav("homeAriaLabel")}
                 className="inline-block hover:opacity-85 transition"
               >
                 <BrandLockup />

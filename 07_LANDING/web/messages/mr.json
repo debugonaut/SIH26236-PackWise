@@ -11,8 +11,9 @@
     "limits": "मर्यादा",
     "questions": "प्रश्न",
     "skipToContent": "मजकुरावर जा",
-    "langLabel": "🌐 भाषा",
-    "githubAriaLabel": "GitHub नवीन टॅबमध्ये उघडा"
+    "langLabel": "भाषा",
+    "githubAriaLabel": "GitHub नवीन टॅबमध्ये उघडा",
+    "homeAriaLabel": "PackWise मुख्यपृष्ठ"
   },
   "Hero": {
     "thumbDescription": "पाण्याच्या बाष्पीभवनामुळे होणारा विघटन रोखण्यासाठी <span>250 ग्रॅम</span> स्ट्रॉबेरी पॅकला >3,200 <unit>cm³/m²/day</unit> OTR आणि अँटी-फॉग मायक्रो-परफोरेटेड फिल्म आवश्यक आहे.",
@@ -58,7 +59,9 @@
     "stat2Value": "₹89,000 Cr",
     "stat2Label": "Annual food processing loss",
     "stat3Value": "6 Vectors",
-    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life",
+    "beforeAlt": "आधी: सामान्य फिल्ममध्ये खराब झालेली स्ट्रॉबेरी.",
+    "afterAlt": "नंतर: बायो-बॅरियर फिल्ममध्ये टिकलेला तोच पॅक."
   },
   "Chain": {
     "eyebrow": "02 · कसे कार्य करते",
@@ -79,7 +82,16 @@
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
-    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it.",
+    "requirementAtMost": "आवश्यकता ≤ {value}",
+    "requirementLabel": "आवश्यकता",
+    "days": "दिवस",
+    "oxygenSteps": [
+      "उत्पादन घेऊ शकते तेवढा प्राणवायू",
+      "2.0 फिल्मपासून शेल्फ लाइफ",
+      "182 दिवसांसाठी लागणारी फिल्म",
+      "मोजलेल्या 0.0085 दरावरून"
+    ]
   },
   "BarrierRidges": {
     "tag": "Three measured films",
@@ -686,6 +698,15 @@
       "storage": "किती काळ, आणि कुठे? हेच आवश्यकता ठरवतात: शेल्फ लाइफ, तापमान, आर्द्रता आणि वाहतूक कालावधी.",
       "package": "पॅकची भूमिती ज्यामधून अडथळे कार्य करतात, इंजिनच्या अपेक्षित एककांमध्ये.",
       "preferences": "तुमच्यासाठी काय महत्त्वाचे आहे? येथे प्रत्येकाचे एक डीफॉल्ट आहे."
+    },
+    "shell": {
+      "loadingSession": "सत्र लोड होत आहे…",
+      "dashboard": "डॅशबोर्ड",
+      "market": "बाजार",
+      "profile": "प्रोफाइल",
+      "settings": "सेटिंग्ज",
+      "logout": "लॉग आउट",
+      "evaluator": "मूल्यांकनकर्ता"
     }
   }
 }

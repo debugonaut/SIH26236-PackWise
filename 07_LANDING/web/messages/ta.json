@@ -11,8 +11,9 @@
     "limits": "வரம்புகள்",
     "questions": "கேள்விகள்",
     "skipToContent": "உள்ளடக்கத்திற்குச் செல்",
-    "langLabel": "🌐 மொழி",
-    "githubAriaLabel": "GitHub ஐ புதிய தாவலில் திறக்கவும்"
+    "langLabel": "மொழி",
+    "githubAriaLabel": "GitHub ஐ புதிய தாவலில் திறக்கவும்",
+    "homeAriaLabel": "PackWise முகப்பு"
   },
   "Hero": {
     "thumbDescription": "ஒடுக்க அழுகலைத் தடுக்க <span>250 கிராம்</span> ஸ்ட்ராபெரி பேக்குக்கு >3,200 <unit>cm³/m²/day</unit> OTR & ஆன்டி-ஃபாக் மைக்ரோ-பெர்ஃபரேட்டட் படலம் தேவை.",
@@ -58,7 +59,9 @@
     "stat2Value": "₹89,000 Cr",
     "stat2Label": "Annual food processing loss",
     "stat3Value": "6 Vectors",
-    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life",
+    "beforeAlt": "முன்: சாதாரண படலத்தில் கெட்டுப்போன ஸ்ட்ராபெரி.",
+    "afterAlt": "பின்: பயோ-பேரியர் படலத்தில் நிலைத்த அதே பொதி."
   },
   "Chain": {
     "eyebrow": "02 · எப்படி வேலை செய்கிறது",
@@ -79,7 +82,16 @@
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
-    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it.",
+    "requirementAtMost": "தேவை ≤ {value}",
+    "requirementLabel": "தேவை",
+    "days": "நாட்கள்",
+    "oxygenSteps": [
+      "பொருள் உள்வாங்கக்கூடிய ஆக்சிஜன்",
+      "2.0 படலத்திலிருந்து அடுக்கு ஆயுள்",
+      "182 நாட்களுக்குத் தேவையான படலம்",
+      "அளந்த 0.0085 வீதத்திலிருந்து"
+    ]
   },
   "BarrierRidges": {
     "tag": "Three measured films",
@@ -686,6 +698,15 @@
       "storage": "எவ்வளவு காலம், எங்கே? இவையே தேவையை தீர்மானிக்கின்றன: அடுக்கு ஆயுள், வெப்பநிலை, ஈரப்பதம் மற்றும் போக்குவரத்து காலம்.",
       "package": "தடைகள் செயல்படும் பேக்கின் வடிவவியல், இயந்திரம் எதிர்பார்க்கும் அலகுகளில்.",
       "preferences": "உங்களுக்கு எது முக்கியம்? இங்கே ஒவ்வொன்றிற்கும் ஒரு இயல்புநிலை உள்ளது."
+    },
+    "shell": {
+      "loadingSession": "அமர்வு ஏற்றப்படுகிறது…",
+      "dashboard": "டாஷ்போர்டு",
+      "market": "சந்தை",
+      "profile": "சுயவிவரம்",
+      "settings": "அமைப்புகள்",
+      "logout": "வெளியேறு",
+      "evaluator": "மதிப்பீட்டாளர்"
     }
   }
 }

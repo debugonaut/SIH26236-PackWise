@@ -11,8 +11,9 @@
     "limits": "ਸੀਮਾਵਾਂ",
     "questions": "ਸਵਾਲ",
     "skipToContent": "ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
-    "langLabel": "🌐 ਭਾਸ਼ਾ",
-    "githubAriaLabel": "GitHub ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੋਲ੍ਹੋ"
+    "langLabel": "ਭਾਸ਼ਾ",
+    "githubAriaLabel": "GitHub ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੋਲ੍ਹੋ",
+    "homeAriaLabel": "PackWise ਹੋਮ"
   },
   "Hero": {
     "thumbDescription": "ਸੰਘਣੇਪਣ ਸੜਨ ਨੂੰ ਰੋਕਣ ਲਈ <span>250 ਗ੍ਰਾਮ</span> ਸਟ੍ਰਾਬੇਰੀ ਪੈਕ ਨੂੰ >3,200 <unit>cm³/m²/day</unit> OTR ਅਤੇ ਐਂਟੀ-ਫੌਗ ਮਾਈਕਰੋ-ਪਰਫੋਰੇਟਿਡ ਫਿਲਮ ਚਾਹੀਦੀ ਹੈ।",
@@ -58,7 +59,9 @@
     "stat2Value": "₹89,000 Cr",
     "stat2Label": "Annual food processing loss",
     "stat3Value": "6 Vectors",
-    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life",
+    "beforeAlt": "ਪਹਿਲਾਂ: ਆਮ ਫਿਲਮ ਵਿੱਚ ਖਰਾਬ ਹੋਈ ਸਟ੍ਰਾਬੇਰੀ।",
+    "afterAlt": "ਬਾਅਦ ਵਿੱਚ: ਬਾਇਓ-ਬੈਰੀਅਰ ਫਿਲਮ ਵਿੱਚ ਬਚਿਆ ਉਹੀ ਪੈਕ।"
   },
   "Chain": {
     "eyebrow": "02 · ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
@@ -79,7 +82,16 @@
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
-    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it.",
+    "requirementAtMost": "ਲੋੜ ≤ {value}",
+    "requirementLabel": "ਲੋੜ",
+    "days": "ਦਿਨ",
+    "oxygenSteps": [
+      "ਉਤਪਾਦ ਜਿੰਨਾ ਆਕਸੀਜਨ ਲੈ ਸਕਦਾ ਹੈ",
+      "2.0 ਫਿਲਮ ਤੋਂ ਸ਼ੈਲਫ ਲਾਈਫ",
+      "182 ਦਿਨਾਂ ਲਈ ਲੋੜੀਂਦੀ ਫਿਲਮ",
+      "ਮਾਪੀ 0.0085 ਦਰ ਤੋਂ"
+    ]
   },
   "BarrierRidges": {
     "tag": "Three measured films",
@@ -686,6 +698,15 @@
       "storage": "ਕਿੰਨਾ ਸਮਾਂ, ਅਤੇ ਕਿੱਥੇ? ਇਹੀ ਲੋੜ ਨਿਰਧਾਰਤ ਕਰਦੇ ਹਨ: ਸ਼ੈਲਫ ਲਾਈਫ, ਤਾਪਮਾਨ, ਨਮੀ ਅਤੇ ਆਵਾਜਾਈ ਮਿਆਦ।",
       "package": "ਪੈਕ ਦੀ ਬਣਤਰ ਜਿਸ ਰਾਹੀਂ ਰੁਕਾਵਟਾਂ ਕੰਮ ਕਰਦੀਆਂ ਹਨ, ਇੰਜਣ ਦੀਆਂ ਲੋੜੀਂਦੀਆਂ ਇਕਾਈਆਂ ਵਿੱਚ।",
       "preferences": "ਤੁਹਾਡੇ ਲਈ ਕੀ ਸਭ ਤੋਂ ਮਹੱਤਵਪੂਰਨ ਹੈ? ਇੱਥੇ ਹਰ ਚੀਜ਼ ਦਾ ਇੱਕ ਡਿਫ਼ਾਲਟ ਹੈ।"
+    },
+    "shell": {
+      "loadingSession": "ਸੈਸ਼ਨ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+      "dashboard": "ਡੈਸ਼ਬੋਰਡ",
+      "market": "ਬਾਜ਼ਾਰ",
+      "profile": "ਪ੍ਰੋਫਾਈਲ",
+      "settings": "ਸੈਟਿੰਗਾਂ",
+      "logout": "ਲੌਗ ਆਊਟ",
+      "evaluator": "ਮੁਲਾਂਕਣਕਰਤਾ"
     }
   }
 }

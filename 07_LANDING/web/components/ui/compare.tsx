@@ -11,6 +11,8 @@ interface CompareProps {
   className?: string;
   firstImageClassName?: string;
   secondImageClassname?: string;
+  firstImageAlt?: string;
+  secondImageAlt?: string;
   initialSliderPercentage?: number;
   slideMode?: "hover" | "drag";
   showHandlebar?: boolean;
@@ -24,6 +26,8 @@ export const Compare = ({
   className,
   firstImageClassName,
   secondImageClassname,
+  firstImageAlt = "Before",
+  secondImageAlt = "After",
   initialSliderPercentage = 50,
   slideMode = "drag",
   showHandlebar = true,
@@ -204,7 +208,7 @@ export const Compare = ({
               transition={{ duration: 0 }}
             >
               <img
-                alt="Before - Packaging failure"
+                alt={firstImageAlt}
                 src={firstImage}
                 className={cn(
                   "absolute inset-0 z-20 rounded-2xl shrink-0 w-full h-full select-none object-cover",
@@ -225,7 +229,7 @@ export const Compare = ({
               "absolute top-0 left-0 z-[19] rounded-2xl w-full h-full select-none object-cover",
               secondImageClassname
             )}
-            alt="After - Packaging preservation"
+            alt={secondImageAlt}
             src={secondImage}
             draggable={false}
           />

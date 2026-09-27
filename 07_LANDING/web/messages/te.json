@@ -11,8 +11,9 @@
     "limits": "పరిమితులు",
     "questions": "ప్రశ్నలు",
     "skipToContent": "విషయానికి వెళ్ళండి",
-    "langLabel": "🌐 భాష",
-    "githubAriaLabel": "GitHub కొత్త ట్యాబ్‌లో తెరవండి"
+    "langLabel": "భాష",
+    "githubAriaLabel": "GitHub కొత్త ట్యాబ్‌లో తెరవండి",
+    "homeAriaLabel": "PackWise హోమ్"
   },
   "Hero": {
     "thumbDescription": "తేమ కుళ్ళును నివారించడానికి <span>250 గ్రా</span> స్ట్రాబెరీ ప్యాక్‌కు >3,200 <unit>cm³/m²/day</unit> OTR & యాంటీ-ఫాగ్ మైక్రో-పెర్ఫారేటెడ్ ఫిల్మ్ అవసరం.",
@@ -58,7 +59,9 @@
     "stat2Value": "₹89,000 Cr",
     "stat2Label": "Annual food processing loss",
     "stat3Value": "6 Vectors",
-    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life",
+    "beforeAlt": "ముందు: సాధారణ ఫిల్మ్‌లో పాడైన స్ట్రాబెరీలు.",
+    "afterAlt": "తర్వాత: బయో-బారియర్ ఫిల్మ్‌లో చెడకుండా ఉన్న అదే ప్యాక్."
   },
   "Chain": {
     "eyebrow": "02 · ఎలా పని చేస్తుంది",
@@ -79,7 +82,16 @@
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
-    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it.",
+    "requirementAtMost": "అవసరం ≤ {value}",
+    "requirementLabel": "అవసరం",
+    "days": "రోజులు",
+    "oxygenSteps": [
+      "ఉత్పత్తి తీసుకోగల ఆక్సిజన్",
+      "2.0 ఫిల్మ్ నుండి షెల్ఫ్ లైఫ్",
+      "182 రోజులకు అవసరమైన ఫిల్మ్",
+      "కొలిచిన 0.0085 రేటు నుండి"
+    ]
   },
   "BarrierRidges": {
     "tag": "Three measured films",
@@ -686,6 +698,15 @@
       "storage": "ఎంత కాలం, ఎక్కడ? ఇవే అవసరాన్ని నిర్ణయిస్తాయి: షెల్ఫ్ లైఫ్, ఉష్ణోగ్రత, తేమ మరియు రవాణా వ్యవధి.",
       "package": "అవరోధాలు పనిచేసే ప్యాక్ జ్యామెట్రీ, ఇంజిన్ ఆశించే యూనిట్లలో.",
       "preferences": "మీకు ఏది ముఖ్యం? ఇక్కడ ప్రతి దానికీ ఒక డిఫాల్ట్ ఉంది."
+    },
+    "shell": {
+      "loadingSession": "సెషన్ లోడ్ అవుతోంది…",
+      "dashboard": "డాష్‌బోర్డ్",
+      "market": "మార్కెట్",
+      "profile": "ప్రొఫైల్",
+      "settings": "సెట్టింగ్‌లు",
+      "logout": "లాగ్ అవుట్",
+      "evaluator": "మూల్యాంకకుడు"
     }
   }
 }

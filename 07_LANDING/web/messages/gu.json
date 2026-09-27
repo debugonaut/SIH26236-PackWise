@@ -11,8 +11,9 @@
     "limits": "મર્યાદાઓ",
     "questions": "પ્રશ્નો",
     "skipToContent": "સામગ્રી પર જાઓ",
-    "langLabel": "🌐 ભાષા",
-    "githubAriaLabel": "GitHub નવા ટેબમાં ખોલો"
+    "langLabel": "ભાષા",
+    "githubAriaLabel": "GitHub નવા ટેબમાં ખોલો",
+    "homeAriaLabel": "PackWise હોમ"
   },
   "Hero": {
     "thumbDescription": "સંઘનન સડો અટકાવવા <span>250 ગ્રામ</span> સ્ટ્રોબેરી પેકને >3,200 <unit>cm³/m²/day</unit> OTR અને એન્ટી-ફોગ માઇક્રો-પરફોરેટેડ ફિલ્મ જોઈએ.",
@@ -58,7 +59,9 @@
     "stat2Value": "₹89,000 Cr",
     "stat2Label": "Annual food processing loss",
     "stat3Value": "6 Vectors",
-    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life",
+    "beforeAlt": "પહેલાં: સામાન્ય ફિલ્મમાં બગડેલી સ્ટ્રોબેરી.",
+    "afterAlt": "પછી: બાયો-બેરિયર ફિલ્મમાં ટકી રહેલું એ જ પેક."
   },
   "Chain": {
     "eyebrow": "02 · કેવી રીતે કામ કરે છે",
@@ -79,7 +82,16 @@
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
-    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it.",
+    "requirementAtMost": "જરૂરિયાત ≤ {value}",
+    "requirementLabel": "જરૂરિયાત",
+    "days": "દિવસ",
+    "oxygenSteps": [
+      "ઉત્પાદન શોષી શકે તેટલું ઓક્સિજન",
+      "2.0 ફિલ્મથી શેલ્ફ લાઇફ",
+      "182 દિવસ માટે જરૂરી ફિલ્મ",
+      "માપેલા 0.0085 દર પરથી"
+    ]
   },
   "BarrierRidges": {
     "tag": "Three measured films",
@@ -686,6 +698,15 @@
       "storage": "કેટલો સમય, અને ક્યાં? આ જ જરૂરિયાત નક્કી કરે છે: શેલ્ફ લાઇફ, તાપમાન, ભેજ અને પરિવહન સમય.",
       "package": "પેકની ભૂમિતિ જેમાંથી અવરોધો કાર્ય કરે છે, એન્જિનની અપેક્ષિત એકમોમાં.",
       "preferences": "તમારા માટે શું સૌથી મહત્વપૂર્ણ છે? અહીં દરેકનું એક ડિફોલ્ટ છે."
+    },
+    "shell": {
+      "loadingSession": "સત્ર લોડ થઈ રહ્યું છે…",
+      "dashboard": "ડેશબોર્ડ",
+      "market": "બજાર",
+      "profile": "પ્રોફાઇલ",
+      "settings": "સેટિંગ્સ",
+      "logout": "લૉગ આઉટ",
+      "evaluator": "મૂલ્યાંકનકર્તા"
     }
   }
 }

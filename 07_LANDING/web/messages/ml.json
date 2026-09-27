@@ -11,8 +11,9 @@
     "limits": "പരിമിതികൾ",
     "questions": "ചോദ്യങ്ങൾ",
     "skipToContent": "ഉള്ളടക്കത്തിലേക്ക് പോകുക",
-    "langLabel": "🌐 ഭാഷ",
-    "githubAriaLabel": "GitHub പുതിയ ടാബിൽ തുറക്കുക"
+    "langLabel": "ഭാഷ",
+    "githubAriaLabel": "GitHub പുതിയ ടാബിൽ തുറക്കുക",
+    "homeAriaLabel": "PackWise ഹോം"
   },
   "Hero": {
     "thumbDescription": "സാന്ദ്രീകരണം മൂലമുള്ള ചീഞ്ഞൽ തടയാൻ <span>250 ഗ്രാം</span> സ്ട്രോബെറി പാക്കിന് >3,200 <unit>cm³/m²/day</unit> OTR & ആന്റി-ഫോഗ് മൈക്രോ-പെർഫറേറ്റഡ് ഫിലിം വേണം.",
@@ -58,7 +59,9 @@
     "stat2Value": "₹89,000 Cr",
     "stat2Label": "Annual food processing loss",
     "stat3Value": "6 Vectors",
-    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life",
+    "beforeAlt": "മുമ്പ്: സാധാരണ ഫിലിമിൽ കേടായ സ്ട്രോബെറി.",
+    "afterAlt": "ശേഷം: ബയോ-ബാരിയർ ഫിലിമിൽ നിലനിന്ന അതേ പായ്ക്ക്."
   },
   "Chain": {
     "eyebrow": "02 · എങ്ങനെ പ്രവർത്തിക്കുന്നു",
@@ -79,7 +82,16 @@
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
-    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it.",
+    "requirementAtMost": "ആവശ്യകത ≤ {value}",
+    "requirementLabel": "ആവശ്യകത",
+    "days": "ദിവസം",
+    "oxygenSteps": [
+      "ഉൽപ്പന്നം ആഗിരണം ചെയ്യാവുന്ന ഓക്സിജൻ",
+      "2.0 ഫിലിമിൽ നിന്നുള്ള ഷെൽഫ് ലൈഫ്",
+      "182 ദിവസത്തിന് വേണ്ട ഫിലിം",
+      "അളന്ന 0.0085 നിരക്കിൽ നിന്ന്"
+    ]
   },
   "BarrierRidges": {
     "tag": "Three measured films",
@@ -686,6 +698,15 @@
       "storage": "എത്ര കാലം, എവിടെ? ഇവയാണ് ആവശ്യകത നിർണ്ണയിക്കുന്നത്: ഷെൽഫ് ലൈഫ്, താപനില, ഈർപ്പം, ഗതാഗത സമയം.",
       "package": "തടസ്സങ്ങൾ പ്രവർത്തിക്കുന്ന പാക്കിന്റെ ജ്യാമിതി, എഞ്ചിൻ പ്രതീക്ഷിക്കുന്ന ഏകകങ്ങളിൽ.",
       "preferences": "നിങ്ങൾക്ക് എന്താണ് പ്രധാനം? ഇവിടെ ഓരോന്നിനും ഒരു സ്ഥിരസ്ഥിതിയുണ്ട്."
+    },
+    "shell": {
+      "loadingSession": "സെഷൻ ലോഡ് ചെയ്യുന്നു…",
+      "dashboard": "ഡാഷ്ബോർഡ്",
+      "market": "മാർക്കറ്റ്",
+      "profile": "പ്രൊഫൈൽ",
+      "settings": "ക്രമീകരണങ്ങൾ",
+      "logout": "ലോഗ് ഔട്ട്",
+      "evaluator": "മൂല്യനിർണ്ണയക്കാരൻ"
     }
   }
 }

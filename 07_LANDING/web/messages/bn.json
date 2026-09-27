@@ -11,8 +11,9 @@
     "limits": "সীমাবদ্ধতা",
     "questions": "প্রশ্ন",
     "skipToContent": "বিষয়বস্তুতে যান",
-    "langLabel": "🌐 ভাষা",
-    "githubAriaLabel": "নতুন ট্যাবে GitHub খুলুন"
+    "langLabel": "ভাষা",
+    "githubAriaLabel": "নতুন ট্যাবে GitHub খুলুন",
+    "homeAriaLabel": "PackWise হোম"
   },
   "Hero": {
     "thumbDescription": "ঘনীভবন পচন রোধ করতে একটি <span>250 গ্রাম</span> স্ট্রবেরি প্যাকের প্রয়োজন >3,200 <unit>cm³/m²/day</unit> OTR ও অ্যান্টি-ফগ মাইক্রো-পারফোরেটেড ফিল্ম।",
@@ -58,7 +59,9 @@
     "stat2Value": "₹89,000 Cr",
     "stat2Label": "Annual food processing loss",
     "stat3Value": "6 Vectors",
-    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life",
+    "beforeAlt": "আগে: সাধারণ ফিল্মে নষ্ট হওয়া স্ট্রবেরি।",
+    "afterAlt": "পরে: বায়ো-ব্যারিয়ার ফিল্মে সতেজ সেই একই প্যাক।"
   },
   "Chain": {
     "eyebrow": "02 · কিভাবে কাজ করে",
@@ -79,7 +82,16 @@
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
-    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it.",
+    "requirementAtMost": "প্রয়োজন ≤ {value}",
+    "requirementLabel": "প্রয়োজন",
+    "days": "দিন",
+    "oxygenSteps": [
+      "পণ্য যতটুকু অক্সিজেন শোষণ করতে পারে",
+      "2.0 ফিল্ম থেকে শেলফ লাইফ",
+      "182 দিনের জন্য প্রয়োজনীয় ফিল্ম",
+      "মাপা 0.0085 হার থেকে"
+    ]
   },
   "BarrierRidges": {
     "tag": "Three measured films",
@@ -686,6 +698,15 @@
       "storage": "কত দিন, এবং কোথায়? এগুলোই প্রয়োজনীয়তা নির্ধারণ করে: শেল্ফ লাইফ, তাপমাত্রা, আর্দ্রতা ও পরিবহন সময়।",
       "package": "প্যাকের জ্যামিতি যার মধ্য দিয়ে বাধা কাজ করে, ইঞ্জিনের প্রত্যাশিত এককে।",
       "preferences": "আপনার কাছে কোনটি সবচেয়ে গুরুত্বপূর্ণ? এখানে প্রতিটিরই একটি ডিফল্ট আছে।"
+    },
+    "shell": {
+      "loadingSession": "সেশন লোড হচ্ছে…",
+      "dashboard": "ড্যাশবোর্ড",
+      "market": "বাজার",
+      "profile": "প্রোফাইল",
+      "settings": "সেটিংস",
+      "logout": "লগ আউট",
+      "evaluator": "মূল্যায়নকারী"
     }
   }
 }

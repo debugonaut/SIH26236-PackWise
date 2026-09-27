@@ -11,8 +11,9 @@
     "limits": "Limits",
     "questions": "Questions",
     "skipToContent": "Skip to content",
-    "langLabel": "🌐 Lang",
-    "githubAriaLabel": "Open GitHub in a new tab"
+    "langLabel": "Language",
+    "githubAriaLabel": "Open GitHub in a new tab",
+    "homeAriaLabel": "PackWise home"
   },
   "Hero": {
     "thumbDescription": "A <span>250 g</span> strawberry pack needs micro-perforated film with >3,200 <unit>cm³/m²/day</unit> OTR &amp; anti-fog to prevent condensation rot.",
@@ -53,6 +54,8 @@
     "ldpeDay4": "25µ LDPE · Day 4",
     "engineeredLabel": "Engineered",
     "bioBarrierDay28": "Bio-Barrier · Day 28",
+    "beforeAlt": "Before: a punnet of strawberries spoiled inside a standard film.",
+    "afterAlt": "After: the same punnet still firm inside a bio-barrier film.",
     "stat1Value": "30–40%",
     "stat1Label": "Perishables lost before mandi",
     "stat2Value": "₹89,000 Cr",
@@ -74,10 +77,19 @@
     "eyebrow": "03 · Worked example",
     "formulaLabel": "The formula, in full",
     "requirementIs": "Requirement is",
+    "requirementAtMost": "requirement ≤ {value}",
+    "requirementLabel": "The requirement",
     "barLengthNote": "Bar length is the margin, on a logarithmic scale.",
     "vendorRange": "vendor range",
     "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
     "step": "Step",
+    "days": "days",
+    "oxygenSteps": [
+      "Oxygen the product may absorb",
+      "Shelf life from a 2.0 film",
+      "Film needed for 182 days",
+      "From a measured 0.0085 rate"
+    ],
     "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
     "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
   },
@@ -686,6 +698,15 @@
       "storage": "How long, and where? These drive the requirement: shelf life, temperature, humidity and transport duration.",
       "package": "The pack geometry the barriers act through, in the units the engine expects.",
       "preferences": "What matters most to you? Everything here has a default."
+    },
+    "shell": {
+      "loadingSession": "Loading session…",
+      "dashboard": "Dashboard",
+      "market": "Market",
+      "profile": "Profile",
+      "settings": "Settings",
+      "logout": "Logout",
+      "evaluator": "Evaluator"
     }
   }
 }
