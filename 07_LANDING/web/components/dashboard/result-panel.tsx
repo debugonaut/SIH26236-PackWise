@@ -4,90 +4,83 @@ import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import {
-  runRecommendation,
-  type MaterialItem,
+  requestRecommendation,
+  isRefusal,
+  prettyUnit,
+  RequestFailure,
   type RecommendResponse,
+  type MaterialItem,
+  type EliminatedItem,
 } from "@/lib/api";
+import { materialImage } from "@/lib/images";
+import { Thumb } from "@/components/dashboard/thumb";
 import { Check, CircleCheck, TriangleAlert } from "@/components/ui/icon";
 
 /* ---------------------------------------------------------------------------
    ResultPanel — the showcase for what the engine returns.
 
-   Two result grades, mirroring the material database's own confidence model:
-     validated  a published figure for this film family
-     indicative an approximate figure — still sourced, still disclosed
-
-   Unsuitable candidates stay visible but quiet: seeing *why* a film fails is
-   half the value of the tool.
+   The engine's response is richer than a ranking: a computed requirement with
+   derivation notes, one recommendation with alternatives, an elimination list
+   with margins, warnings, and — a first-class outcome — a refusal that names
+   the missing input and how to supply it. A refusal is rendered as an answer,
+   per API_CONTRACT.md §5.
 --------------------------------------------------------------------------- */
 
-const SUITABILITY_STYLES: Record<string, string> = {
-  "Top Recommended": "border-ok/40 bg-ok-soft text-ok",
-  "Suitable Alternative": "border-refuse/40 bg-refuse-soft text-refuse",
-  "Not Recommended": "border-error/35 bg-error-soft/60 text-error",
-};
+function SpecChip({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-line/60 bg-surface p-2">
+      <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">{label}</span>
+      <span className="mt-0.5 block truncate font-medium tabular-nums text-fg" title={value}>
+        {value}
+      </span>
+    </div>
+  );
+}
 
 function MaterialCard({ item, index }: { item: MaterialItem; index: number }) {
-  const suitable = item.suitability !== "Not Recommended";
-  const badge = SUITABILITY_STYLES[item.suitability] ?? SUITABILITY_STYLES["Not Recommended"];
-
   return (
     <motion.li
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, delay: Math.min(index * 0.04, 0.3), ease: [0.16, 1, 0.3, 1] }}
-      className={cn(
-        "flex flex-col gap-2.5 rounded-2xl border p-4 transition-colors",
-        suitable ? "border-line bg-surface-2/80" : "border-line/60 bg-surface/40 opacity-80",
-      )}
+      transition={{ duration: 0.25, delay: Math.min(index * 0.05, 0.3), ease: [0.16, 1, 0.3, 1] }}
+      className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface-2/80 p-4"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
+      <div className="flex items-start gap-3">
+        <Thumb src={materialImage(item.name)} alt={item.common_name} size={44} />
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-semibold text-fg-subtle">#{item.rank}</span>
             <h4 className="text-[15px] font-bold tracking-tight text-fg">{item.common_name}</h4>
             <span className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[10.5px] font-medium text-fg-muted">
               {item.name}
             </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-ok/40 bg-ok-soft px-2 py-0.5 text-[10.5px] font-semibold text-ok">
+              <CircleCheck size={11} strokeWidth={2.2} />
+              score {Math.round(item.match_score)}
+            </span>
           </div>
           <p className="mt-0.5 text-[12px] text-fg-subtle">{item.example_products}</p>
         </div>
-        <span
-          className={cn(
-            "inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
-            badge,
-          )}
-        >
-          {item.suitability === "Top Recommended" && <CircleCheck size={12} strokeWidth={2} />}
-          {item.suitability === "Not Recommended" && <TriangleAlert size={12} strokeWidth={2} />}
-          {item.suitability}
-          <span className="font-normal opacity-80">· {Math.round(item.match_score)}</span>
-        </span>
       </div>
 
-      <p className="text-[12.5px] leading-relaxed text-fg-muted">{item.suitability_reason}</p>
+      <p className="text-[12.5px] leading-relaxed text-fg-muted">{item.reasoning}</p>
 
-      <div className="grid grid-cols-2 gap-2 border-t border-line/60 pt-2.5 text-[11px] sm:grid-cols-4">
-        {(
-          [
-            ["OTR", `${item.otr_min.toLocaleString()} – ${item.otr_max.toLocaleString()} ${item.otr_unit}`],
-            ["WVTR", `${item.wvtr_min} – ${item.wvtr_max} ${item.wvtr_unit}`],
-            ["Thickness", `${item.thickness_min_microns} – ${item.thickness_max_microns} µm`],
-            ["Cost", `≈ ₹${item.cost_per_sqm_inr_approx} / m²`],
-          ] as const
-        ).map(([label, value]) => (
-          <div key={label} className="rounded-lg border border-line/60 bg-surface p-2">
-            <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">{label}</span>
-            <span className="mt-0.5 block truncate font-medium tabular-nums text-fg" title={value}>
-              {value}
-            </span>
-          </div>
-        ))}
+      <div className="grid grid-cols-2 gap-2 border-t border-line/60 pt-2.5 sm:grid-cols-4">
+        <SpecChip label="OTR" value={item.otr_range} />
+        <SpecChip label="WVTR" value={item.wvtr_range} />
+        <SpecChip label="Thickness" value={item.thickness_range_microns} />
+        <SpecChip
+          label="Cost"
+          value={`≈ ₹${item.cost_per_sqm_inr_approx} / m²`}
+        />
       </div>
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-fg-subtle">
         <span>
-          Fat resistance: <strong className="font-semibold text-fg">{item.fat_resistance}</strong>
+          Est. shelf life{" "}
+          <strong className="font-semibold text-fg">
+            {Math.round(item.estimated_shelf_life_days)} days
+          </strong>
         </span>
         <span>·</span>
         <span>{item.sustainability_tag}</span>
@@ -110,11 +103,46 @@ function MaterialCard({ item, index }: { item: MaterialItem; index: number }) {
   );
 }
 
+function EliminatedList({ items }: { items: EliminatedItem[] }) {
+  return (
+    <details className="group rounded-2xl border border-line/60 bg-surface/40 p-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold text-fg-muted transition-colors hover:text-fg">
+        <span className="flex items-center gap-1.5">
+          <span className="text-[10px] transition-transform group-open:rotate-90">▶</span>
+          Why {items.length} materials were ruled out
+        </span>
+        <span className="text-[10px] font-normal uppercase tracking-wider text-fg-subtle">
+          expand
+        </span>
+      </summary>
+      <ul className="mt-3 flex flex-col gap-2">
+        {items.map((item) => (
+          <li
+            key={item.id}
+            className="flex flex-col gap-1 rounded-xl border border-line/50 bg-surface p-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[13px] font-semibold text-fg">{item.common_name}</span>
+              <span className="rounded-full border border-error/35 bg-error-soft px-2 py-0.5 text-[10px] font-semibold text-error">
+                {item.failed_constraint}
+              </span>
+            </div>
+            <p className="text-[12px] leading-relaxed text-fg-muted">{item.reason}</p>
+            <p className="text-[11px] tabular-nums text-fg-subtle">
+              required {item.required_value} · actual {item.actual_value} · margin {item.margin}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 export function ResultPanel({
   request,
   onRevise,
 }: {
-  request: unknown;
+  request: import("@/lib/api").RecommendRequest;
   /** Returns the user to a wizard step to change inputs. */
   onRevise: (step: number) => void;
 }) {
@@ -128,11 +156,21 @@ export function ResultPanel({
   React.useEffect(() => {
     const controller = new AbortController();
     setState({ phase: "running" });
-    runRecommendation(request, controller.signal).then((result) => {
-      if (controller.signal.aborted) return;
-      if (result.ok) setState({ phase: "done", data: result.data });
-      else setState({ phase: "error", message: result.error });
-    });
+    requestRecommendation(request, { signal: controller.signal }).then(
+      (data) => {
+        if (!controller.signal.aborted) setState({ phase: "done", data });
+      },
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        setState({
+          phase: "error",
+          message:
+            error instanceof RequestFailure
+              ? error.message
+              : "Something went wrong talking to the engine.",
+        });
+      },
+    );
     return () => controller.abort();
   }, [request]);
 
@@ -141,7 +179,7 @@ export function ResultPanel({
       <div className="flex flex-col items-center gap-3 py-12">
         <div className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
         <p className="text-xs font-medium text-fg-muted">
-          Scoring every material in the database against your inputs…
+          Computing the barrier requirement, then scoring every material…
         </p>
       </div>
     );
@@ -152,15 +190,13 @@ export function ResultPanel({
       <div className="flex flex-col gap-4 p-5 sm:p-6">
         <div className="flex items-start gap-2.5 rounded-xl border border-refuse/40 bg-refuse-soft p-3.5">
           <TriangleAlert size={16} strokeWidth={1.8} className="mt-0.5 shrink-0 text-refuse" />
-          <div className="text-[13px] leading-relaxed text-fg-muted">
-            <span className="font-semibold text-fg">Engine unreachable.</span>{" "}
-            {state.message} Meanwhile, the request below is exactly what the
-            engine would receive — hand it to the computing half as-is.
-          </div>
+          <p className="text-[13px] leading-relaxed text-fg-muted">
+            <span className="font-semibold text-fg">Engine problem.</span> {state.message} Start
+            the FastAPI backend ({" "}
+            <span className="font-mono text-[11px]">.venv/bin/uvicorn main:app --port 8000</span>{" "}
+            ) and retry — your inputs are saved.
+          </p>
         </div>
-        <pre className="overflow-x-auto rounded-xl border border-line bg-bg-subtle p-4 font-mono text-[11px] leading-relaxed text-fg-muted">
-          {JSON.stringify(request, null, 2)}
-        </pre>
         <button
           type="button"
           onClick={() => onRevise(0)}
@@ -173,8 +209,70 @@ export function ResultPanel({
   }
 
   const { data } = state;
-  const top = data.recommendations.filter((r) => r.suitability !== "Not Recommended");
-  const rejected = data.recommendations.filter((r) => r.suitability === "Not Recommended");
+
+  /* ------------------------------------------------------------- Refusal */
+  if (isRefusal(data) && data.refusal) {
+    return (
+      <motion.div
+        initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-col gap-4 p-5 sm:p-6"
+      >
+        <div className="rounded-xl border border-refuse/40 bg-refuse-soft p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-refuse">
+            Cannot answer yet · {data.status}
+          </p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-fg">{data.refusal.reason}</p>
+        </div>
+
+        <ul className="flex flex-col gap-2">
+          {data.refusal.missing.map((item) => (
+            <li key={item.parameter} className="rounded-xl border border-line bg-surface-2 p-3.5">
+              <p className="text-[13px] font-semibold text-fg">{item.parameter}</p>
+              <p className="mt-0.5 text-[12.5px] leading-relaxed text-fg-muted">
+                {item.why_needed}
+              </p>
+              <p className="mt-1 text-[12px] leading-relaxed text-fg-subtle">
+                How to supply: {item.how_to_supply}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        {data.refusal.nearest_candidate && (
+          <div className="rounded-xl border border-line bg-surface-2 p-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-subtle">
+              Closest candidate
+            </p>
+            <p className="mt-1 text-[13px] text-fg">
+              {data.refusal.nearest_candidate.common_name} —{" "}
+              <span className="text-fg-muted">{data.refusal.nearest_candidate.reason}</span>{" "}
+              <span className="tabular-nums text-fg-subtle">
+                ({data.refusal.nearest_candidate.margin})
+              </span>
+            </p>
+          </div>
+        )}
+
+        <p className="text-[12.5px] font-medium text-fg-muted">
+          Next best action: {data.refusal.next_best_action}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => onRevise(0)}
+          className="self-start rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-accent-fg transition-colors hover:bg-accent-deep"
+        >
+          Supply the missing input
+        </button>
+      </motion.div>
+    );
+  }
+
+  /* --------------------------------------------------------------- Answer */
+  const requirement = data.requirement;
+  const map = requirement?.map_gas_composition ?? null;
 
   return (
     <motion.div
@@ -184,14 +282,12 @@ export function ResultPanel({
       className="flex flex-col gap-4 p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-            Recommendation · {data.total_evaluated} materials evaluated
+            {data.commodity} · {data.total_survived} of {data.total_evaluated} materials qualify
           </p>
           <p className="mt-1.5 max-w-prose text-[13px] leading-relaxed text-fg-muted">
-            Ranked from the material database against your exact inputs. The
-            binding constraints below are the reasons the answer looks the way
-            it does — change one and the ranking changes.
+            {data.summary_reasoning}
           </p>
         </div>
         <button
@@ -203,50 +299,87 @@ export function ResultPanel({
         </button>
       </div>
 
-      {data.binding_constraints.length > 0 && (
-        <div className="flex flex-col gap-1.5 rounded-xl border border-accent/25 bg-accent-soft p-3.5">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
-            Binding constraints
-          </span>
-          <ul className="flex flex-col gap-1">
-            {data.binding_constraints.map((constraint) => (
-              <li key={constraint} className="text-[12.5px] leading-relaxed text-fg">
-                · {constraint}
+      {/* The computed requirement — the durable, transferable output. */}
+      {requirement && (
+        <div className="rounded-2xl border border-line bg-bg-subtle p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+            Required barrier · binding constraint {requirement.binding_constraint}
+          </p>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-line bg-surface p-3">
+              <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">
+                WVTR ceiling
+              </span>
+              <span className="mt-0.5 block text-lg font-semibold tabular-nums text-fg">
+                {requirement.wvtr_required.value}{" "}
+                <span className="text-xs font-normal text-fg-subtle">
+                  {prettyUnit(requirement.wvtr_required.unit)}
+                </span>
+              </span>
+            </div>
+            <div className="rounded-xl border border-line bg-surface p-3">
+              <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">
+                OTR requirement
+              </span>
+              <span className="mt-0.5 block text-lg font-semibold tabular-nums text-fg">
+                {requirement.otr_required.value}{" "}
+                <span className="text-xs font-normal text-fg-subtle">
+                  {prettyUnit(requirement.otr_required.unit)}
+                </span>
+              </span>
+            </div>
+          </div>
+          {map && (
+            <p className="mt-3 text-[12px] tabular-nums text-fg-muted">
+              MAP gas composition:{" "}
+              {Object.entries(map)
+                .map(([gas, pct]) => `${gas} ${pct}%`)
+                .join(" · ")}
+            </p>
+          )}
+          <ul className="mt-3 flex flex-col gap-1 border-t border-line/60 pt-2.5">
+            {requirement.derivation_notes.map((note) => (
+              <li key={note} className="text-[11.5px] leading-relaxed text-fg-subtle">
+                · {note}
               </li>
             ))}
           </ul>
         </div>
       )}
 
-      <ol className="flex flex-col gap-2.5">
-        {top.map((item, index) => (
-          <MaterialCard key={item.id} item={item} index={index} />
-        ))}
-      </ol>
-
-      {rejected.length > 0 && (
-        <details className="group rounded-2xl border border-line/60 bg-surface/40 p-4">
-          <summary className="flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold text-fg-muted transition-colors hover:text-fg">
-            <span className="flex items-center gap-1.5">
-              <span className="text-[10px] transition-transform group-open:rotate-90">▶</span>
-              Why {rejected.length} materials were ruled out
-            </span>
-            <span className="text-[10px] font-normal uppercase tracking-wider text-fg-subtle">
-              expand
-            </span>
-          </summary>
-          <ol className="mt-3 flex flex-col gap-2.5">
-            {rejected.map((item, index) => (
-              <MaterialCard key={item.id} item={item} index={index} />
+      {/* The recommendation and its alternatives. */}
+      {data.recommendation && (
+        <>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+            Recommended
+          </p>
+          <ol className="flex flex-col gap-2.5">
+            <MaterialCard item={data.recommendation} index={0} />
+            {data.alternatives.map((item, index) => (
+              <MaterialCard key={item.id} item={item} index={index + 1} />
             ))}
           </ol>
-        </details>
+        </>
+      )}
+
+      {data.eliminated_materials.length > 0 && (
+        <EliminatedList items={data.eliminated_materials} />
+      )}
+
+      {data.warnings.length > 0 && (
+        <ul className="flex flex-col gap-1.5 rounded-xl border border-refuse/30 bg-refuse-soft/60 p-3.5">
+          {data.warnings.map((warning) => (
+            <li key={warning} className="flex items-start gap-2 text-[12px] leading-relaxed text-fg-muted">
+              <TriangleAlert size={13} strokeWidth={2} className="mt-0.5 shrink-0 text-refuse" />
+              {warning}
+            </li>
+          ))}
+        </ul>
       )}
 
       <p className="text-[11px] leading-relaxed text-fg-subtle">
-        Values are published figures at stated test conditions with per-row
-        citations — not measurements of a specific supplier&apos;s film. Rankings
-        reflect the priorities you set in step 4.
+        Values are published figures at stated test conditions with per-row citations — not
+        measurements of a specific supplier&apos;s film.
       </p>
     </motion.div>
   );

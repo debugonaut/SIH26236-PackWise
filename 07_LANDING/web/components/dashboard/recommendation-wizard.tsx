@@ -1,81 +1,82 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { WizardStepper, type WizardStep } from "@/components/ui/wizard-stepper";
 import { Switch } from "@/components/theme/theme-toggle";
 import { ResultPanel } from "@/components/dashboard/result-panel";
+import { Thumb } from "@/components/dashboard/thumb";
 import {
-  Check,
-  Droplets,
-  Gauge,
-  Layers,
-  Sprout,
-  Thermometer,
-} from "@/components/ui/icon";
+  COMMODITIES,
+  CATEGORY_LABELS,
+  CATEGORY_DEFAULTS,
+  searchCommodities,
+  commoditySubtitle,
+  findCommodityById,
+  isProduceCategory,
+  type Commodity,
+  type CommodityCategory,
+} from "@/lib/commodities";
+import { commodityImage } from "@/lib/images";
+import type { RecommendRequest } from "@/lib/api";
+import { Check, Sprout, Thermometer, Layers, Gauge } from "@/components/ui/icon";
 
 /* ---------------------------------------------------------------------------
    RecommendationWizard — the dashboard's working content.
 
-   Four steps map one-to-one onto the POST /api/v1/recommend request groups in
-   02_ENGINEERING/API_CONTRACT.md §4: commodity → requirement → package →
-   preferences. The wizard is presentation only: it collects, validates per
-   step, persists to localStorage, and finally reviews the exact request the
-   engine will receive. No number is computed here — the computing half owns
-   that, and NFR-1 (determinism) starts at the boundary.
+   Four steps map onto the engine's flat RecommendRequest: commodity (with
+   composition autofill from the seeded IFCT catalogue), storage requirement,
+   package geometry, preferences. The request is built per the typed boundary
+   in lib/api.ts and handed to ResultPanel, which owns the engine call.
 
-   The commodity list is a placeholder until GET /commodities exists; the
-   contract's completeness flags will slot into these options.
+   All typography is one family; role is carried by weight only (design review).
 --------------------------------------------------------------------------- */
 
-const STORAGE_KEY = "sih26236-wizard-v1";
+const STORAGE_KEY = "sih26236-wizard-v2";
 
 type StorageType = "ambient" | "chilled" | "frozen";
 type Priority = "barrier" | "cost" | "sustainability";
 
 export type WizardData = {
   commodityId: string;
-  // requirement (API §4)
+  // composition (autofilled from the catalogue, user-editable)
+  moisturePct: string;
+  fatPct: string;
+  criticalMoisturePct: string;
+  respirationRate: string;
+  // requirement
   shelfLifeDays: string;
   storageTempC: string;
   relativeHumidityPct: string;
   storageType: StorageType;
-  transportConditions: string;
-  // package (API §4)
-  fillWeightKg: string;
+  transportHours: string;
+  // package
+  fillWeightG: string;
   permeableAreaM2: string;
   freeVolumeCm3: string;
-  // preferences (API §4)
+  // preferences (client-side hint; the engine ranks barrier-first by default)
   prioritise: Priority;
   allowPerforation: boolean;
-  sustainabilityMinRating: string;
 };
 
 const INITIAL_DATA: WizardData = {
   commodityId: "",
+  moisturePct: "",
+  fatPct: "",
+  criticalMoisturePct: "",
+  respirationRate: "",
   shelfLifeDays: "",
   storageTempC: "",
   relativeHumidityPct: "",
   storageType: "ambient",
-  transportConditions: "road_secondary",
-  fillWeightKg: "",
-  permeableAreaM2: "",
-  freeVolumeCm3: "",
+  transportHours: "24",
+  fillWeightG: "200",
+  permeableAreaM2: "0.0437",
+  freeVolumeCm3: "618",
   prioritise: "barrier",
   allowPerforation: true,
-  sustainabilityMinRating: "",
 };
-
-/* Placeholder until GET /commodities is live (contract §3). */
-const COMMODITIES: { id: string; name: string; note: string }[] = [
-  { id: "strawberry", name: "Strawberry", note: "fresh, respiring" },
-  { id: "guava", name: "Guava", note: "fresh, respiring" },
-  { id: "potato", name: "Potato", note: "fresh, respiring" },
-  { id: "biscuit-wheat", name: "Wheat biscuit", note: "dry, moisture-limited" },
-  { id: "milk-powder", name: "Milk powder", note: "dry, hygroscopic" },
-  { id: "groundnut", name: "Groundnut", note: "oilseed, oxidation-limited" },
-];
 
 const STEPS: WizardStep[] = [
   { id: "commodity", label: "Commodity", icon: Sprout },
@@ -85,11 +86,156 @@ const STEPS: WizardStep[] = [
 ];
 
 const STEP_HINTS: Record<string, string> = {
-  commodity: "What are you packing? The system pulls the commodity's known properties and names what is missing rather than guessing.",
-  storage: "How long, and where? These drive the requirement: shelf life, temperature, humidity and the transport roughness.",
-  package: "The pack geometry the barriers act through. Free volume matters for the moisture and MAP paths; leave it blank if unknown.",
-  preferences: "What matters most to you? Everything here has a default; nothing is required.",
+  commodity: "Search any food by English or Hindi name. Composition values come from the seeded IFCT 2017 catalogue and are editable if you have better numbers.",
+  storage: "How long, and where? These drive the requirement: shelf life, temperature, humidity and transport duration.",
+  package: "The pack geometry the barriers act through, in the units the engine expects.",
+  preferences: "What matters most to you? Everything here has a default.",
 };
+
+/* ------------------------------------------------------------------------- */
+/* Commodity combobox — search with thumbnails, keyboard navigation           */
+/* ------------------------------------------------------------------------- */
+
+function CommodityCombobox({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (id: string) => void;
+}) {
+  const [query, setQuery] = React.useState("");
+  const [open, setOpen] = React.useState(false);
+  const [highlight, setHighlight] = React.useState(0);
+  const boxRef = React.useRef<HTMLDivElement>(null);
+
+  const selected = value ? findCommodityById(value) : undefined;
+  const results = React.useMemo(
+    () => (query.trim() ? searchCommodities(query, 8) : COMMODITIES.slice(0, 8)),
+    [query],
+  );
+
+  React.useEffect(() => {
+    const onDocClick = (event: MouseEvent) => {
+      if (!boxRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  const pick = (row: Commodity) => {
+    onChange(row.id);
+    setQuery("");
+    setOpen(false);
+  };
+
+  return (
+    <div ref={boxRef} className="relative flex flex-col gap-2">
+      <label htmlFor="commodity-search" className="text-[13px] font-semibold text-fg">
+        Commodity
+        <span className="mt-0.5 block text-[11px] font-normal text-fg-subtle">
+          English or Hindi — try &ldquo;kela&rdquo; or &ldquo;biscuit&rdquo;
+        </span>
+      </label>
+      <div className="relative">
+        {selected && !open ? (
+          <div className="flex items-center gap-3 rounded-lg border border-accent/50 bg-accent-soft p-2">
+            <Thumb src={commodityImage(selected.id)} alt={selected.name} size={36} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-semibold text-fg">{selected.name}</p>
+              <p className="truncate text-[11px] text-fg-subtle">{commoditySubtitle(selected)}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onChange("")}
+              className="rounded-md px-2 py-1 text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg"
+            >
+              Change
+            </button>
+          </div>
+        ) : (
+          <input
+            id="commodity-search"
+            type="text"
+            role="combobox"
+            aria-expanded={open}
+            aria-controls="commodity-listbox"
+            autoComplete="off"
+            placeholder="Search a food…"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setOpen(true);
+              setHighlight(0);
+            }}
+            onFocus={() => setOpen(true)}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowDown") {
+                event.preventDefault();
+                setHighlight((h) => Math.min(results.length - 1, h + 1));
+              } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                setHighlight((h) => Math.max(0, h - 1));
+              } else if (event.key === "Enter" && open && results[highlight]) {
+                event.preventDefault();
+                pick(results[highlight]);
+              } else if (event.key === "Escape") {
+                setOpen(false);
+              }
+            }}
+            className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle/60 transition-colors focus:border-accent/60 focus:outline-none"
+          />
+        )}
+
+        <AnimatePresence>
+          {open && (
+            <motion.ul
+              id="commodity-listbox"
+              role="listbox"
+              initial={false}
+              exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
+              className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-80 overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-xl"
+            >
+              {results.length === 0 && (
+                <li className="px-3 py-4 text-center text-[12px] text-fg-subtle">
+                  No match in the catalogue — try a category like &ldquo;snack&rdquo;
+                </li>
+              )}
+              {results.map((row, index) => (
+                <li key={row.id} role="option" aria-selected={index === highlight}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHighlight(index)}
+                    onClick={() => pick(row)}
+                    className={cn(
+                      "flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors",
+                      index === highlight ? "bg-accent-soft" : "hover:bg-surface-2",
+                    )}
+                  >
+                    <Thumb src={commodityImage(row.id)} alt={row.name} size={36} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-medium text-fg">
+                        {row.name}
+                      </span>
+                      <span className="block truncate text-[11px] text-fg-subtle">
+                        {commoditySubtitle(row)}
+                        {row.completeness === "FULL" ? " · validated" : " · moisture & fat on file"}
+                      </span>
+                    </span>
+                    {row.respires && (
+                      <span className="shrink-0 rounded-full border border-line bg-surface-2 px-2 py-0.5 text-[10px] font-medium text-fg-muted">
+                        respiring
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
 /* ------------------------------------------------------------------------- */
 /* Field primitives                                                           */
@@ -114,7 +260,7 @@ function TextField({
   min,
   max,
   placeholder,
-  required,
+  hint,
 }: {
   id: string;
   label: string;
@@ -125,7 +271,7 @@ function TextField({
   min?: number;
   max?: number;
   placeholder?: string;
-  required?: boolean;
+  hint?: string;
 }) {
   return (
     <div className="flex flex-col gap-2">
@@ -140,7 +286,6 @@ function TextField({
           step="any"
           placeholder={placeholder}
           value={value}
-          required={required}
           onChange={(event) => onChange(event.target.value)}
           className="h-10 w-full rounded-lg border border-line bg-surface px-3 pr-16 text-sm tabular-nums text-fg placeholder:text-fg-subtle/60 transition-colors focus:border-accent/60 focus:outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
@@ -148,6 +293,7 @@ function TextField({
           {unit}
         </span>
       </div>
+      {hint && <p className="text-[10.5px] text-fg-subtle">{hint}</p>}
     </div>
   );
 }
@@ -165,9 +311,7 @@ function Segmented<T extends string>({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-[13px] font-semibold text-fg">
-        {legend}
-      </span>
+      <span className="text-[13px] font-semibold text-fg">{legend}</span>
       <div
         role="radiogroup"
         aria-label={legend}
@@ -183,9 +327,7 @@ function Segmented<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               "rounded-md px-2 py-1.5 text-center text-xs font-semibold capitalize transition-colors",
-              value === option.value
-                ? "bg-accent text-accent-fg"
-                : "text-fg-muted hover:text-fg",
+              value === option.value ? "bg-accent text-accent-fg" : "text-fg-muted hover:text-fg",
             )}
           >
             {option.label}
@@ -196,46 +338,12 @@ function Segmented<T extends string>({
   );
 }
 
-function SelectField({
-  id,
-  label,
-  plain,
-  value,
-  onChange,
-  options,
-}: {
-  id: string;
-  label: string;
-  plain: string;
-  value: string;
-  onChange: (next: string) => void;
-  options: { value: string; label: string }[];
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <FieldLabel htmlFor={id} label={label} plain={plain} />
-      <select
-        id={id}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-full appearance-none rounded-lg border border-line bg-surface px-3 text-sm font-medium text-fg transition-colors focus:border-accent/60 focus:outline-none"
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------------- */
-/* Per-step validation — mirrors the contract's required flags                */
+/* Validation and request building                                            */
 /* ------------------------------------------------------------------------- */
 
 function stepError(index: number, data: WizardData): string | null {
-  const num = (v: string) => v.trim() === "" ? NaN : Number(v);
+  const num = (v: string) => (v.trim() === "" ? NaN : Number(v));
   switch (index) {
     case 0:
       return data.commodityId ? null : "pick a commodity to continue";
@@ -247,7 +355,7 @@ function stepError(index: number, data: WizardData): string | null {
       return null;
     }
     case 2: {
-      if (!(num(data.fillWeightKg) > 0)) return "fill weight must be a positive mass";
+      if (!(num(data.fillWeightG) > 0)) return "fill weight must be a positive mass";
       if (!(num(data.permeableAreaM2) > 0)) return "permeable area must be a positive area";
       return null;
     }
@@ -256,31 +364,36 @@ function stepError(index: number, data: WizardData): string | null {
   }
 }
 
-function buildRequest(data: WizardData) {
+function buildRequest(data: WizardData): RecommendRequest {
+  const commodity = findCommodityById(data.commodityId);
+  const category: CommodityCategory = commodity?.category ?? "snack";
+  const defaults = CATEGORY_DEFAULTS[category];
+  const numOr = (v: string, fallback: number) => {
+    const n = Number(v);
+    return Number.isFinite(n) && v.trim() !== "" ? n : fallback;
+  };
+  const numOrNull = (v: string) => {
+    const n = Number(v);
+    return Number.isFinite(n) && v.trim() !== "" ? n : null;
+  };
+
   return {
-    commodity: { id: data.commodityId },
-    requirement: {
-      shelf_life: { value: Number(data.shelfLifeDays), unit: "day" },
-      storage_temperature: { value: Number(data.storageTempC), unit: "degC" },
-      relative_humidity: { value: Number(data.relativeHumidityPct), unit: "%" },
-      storage_type: data.storageType,
-      transport_conditions: data.transportConditions,
-    },
-    package: {
-      fill_weight: { value: Number(data.fillWeightKg), unit: "kg" },
-      permeable_area: { value: Number(data.permeableAreaM2), unit: "m2" },
-      ...(data.freeVolumeCm3.trim() !== ""
-        ? { free_volume: { value: Number(data.freeVolumeCm3), unit: "cm3" } }
-        : {}),
-    },
-    preferences: {
-      prioritise: data.prioritise,
-      allow_perforation: data.allowPerforation,
-      ...(data.sustainabilityMinRating.trim() !== ""
-        ? { sustainability_min_rating: Number(data.sustainabilityMinRating) }
-        : {}),
-    },
-    options: { include_eliminations: true, include_sensitivity: true },
+    commodity_name: commodity?.name ?? "Generic Commodity",
+    moisture_pct: numOrNull(data.moisturePct) ?? commodity?.moisturePct ?? defaults.moisturePct,
+    critical_moisture_pct: numOrNull(data.criticalMoisturePct),
+    fat_oil_pct: numOrNull(data.fatPct) ?? commodity?.fatPct ?? defaults.fatPct,
+    ph: 6.5,
+    respiration_rate: isProduceCategory(category)
+      ? numOr(data.respirationRate, commodity?.respirationRate ?? 0)
+      : 0,
+    desired_shelf_life_days: numOr(data.shelfLifeDays, 90),
+    storage_temp_c: numOr(data.storageTempC, 25),
+    relative_humidity_pct: numOr(data.relativeHumidityPct, 65),
+    storage_type: data.storageType,
+    transport_duration_hrs: numOr(data.transportHours, 24),
+    package_mass_g: numOr(data.fillWeightG, 200),
+    package_area_m2: numOr(data.permeableAreaM2, 0.0437),
+    package_volume_cm3: numOr(data.freeVolumeCm3, 618),
   };
 }
 
@@ -294,7 +407,6 @@ export function RecommendationWizard() {
   const [data, setData] = React.useState<WizardData>(INITIAL_DATA);
   const [restored, setRestored] = React.useState(false);
 
-  // Restore once on mount; stay off the wire afterwards.
   React.useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -323,11 +435,25 @@ export function RecommendationWizard() {
   const set = <K extends keyof WizardData>(key: K, value: WizardData[K]) =>
     setData((d) => ({ ...d, [key]: value }));
 
+  /** Picking a commodity autofills composition from the catalogue (disclosed). */
+  const pickCommodity = (id: string) => {
+    set("commodityId", id);
+    const row = findCommodityById(id);
+    if (!row) return;
+    setData((d) => ({
+      ...d,
+      commodityId: id,
+      moisturePct: row.moisturePct != null ? String(row.moisturePct) : d.moisturePct,
+      fatPct: row.fatPct != null ? String(row.fatPct) : d.fatPct,
+      respirationRate:
+        row.respirationRate != null ? String(row.respirationRate) : d.respirationRate,
+    }));
+  };
+
   const error = stepError(current, data);
   const atEnd = current === STEPS.length - 1;
   const submitted = atEnd && error === null && data.commodityId !== "";
   const step = STEPS[current];
-  // Stable identity: ResultPanel re-runs the engine only when inputs change.
   const request = React.useMemo(() => buildRequest(data), [data]);
 
   const goNext = () => {
@@ -341,10 +467,8 @@ export function RecommendationWizard() {
 
       <div className="relative overflow-hidden rounded-2xl border border-line bg-surface">
         {submitted ? (
-          /* -------------------------------------------------- Engine results */
           <ResultPanel request={request} onRevise={setCurrent} />
         ) : (
-          /* ------------------------------------------------------ Step panel */
           <>
             <motion.div
               key={step.id}
@@ -353,33 +477,68 @@ export function RecommendationWizard() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-5 p-5 sm:p-6"
             >
-              <p className="text-[13px] leading-relaxed text-fg-muted">
-                {STEP_HINTS[step.id]}
-              </p>
+              <p className="text-[13px] leading-relaxed text-fg-muted">{STEP_HINTS[step.id]}</p>
 
               {current === 0 && (
-                <fieldset className="flex flex-col gap-2">
-                  <legend className="text-[13px] font-medium text-fg">Commodity</legend>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {COMMODITIES.map((commodity) => (
-                      <button
-                        key={commodity.id}
-                        type="button"
-                        onClick={() => set("commodityId", commodity.id)}
-                        aria-pressed={data.commodityId === commodity.id}
-                        className={cn(
-                          "flex flex-col items-start gap-0.5 rounded-xl border p-3 text-left transition-all duration-200",
-                          data.commodityId === commodity.id
-                            ? "border-accent bg-accent-soft"
-                            : "border-line bg-surface-2 hover:border-line-strong",
-                        )}
-                      >
-                        <span className="text-[13px] font-semibold text-fg">{commodity.name}</span>
-                        <span className="text-[11px] text-fg-subtle">{commodity.note}</span>
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
+                <>
+                  <CommodityCombobox value={data.commodityId} onChange={pickCommodity} />
+                  {data.commodityId && (
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      <TextField
+                        id="rec-moisture"
+                        label="Moisture"
+                        plain="from the catalogue, editable"
+                        unit="%"
+                        value={data.moisturePct}
+                        onChange={(v) => set("moisturePct", v)}
+                        min={0}
+                        max={95}
+                      />
+                      <TextField
+                        id="rec-fat"
+                        label="Fat / oil"
+                        plain="from the catalogue, editable"
+                        unit="%"
+                        value={data.fatPct}
+                        onChange={(v) => set("fatPct", v)}
+                        min={0}
+                        max={100}
+                      />
+                      <TextField
+                        id="rec-respiration"
+                        label="Respiration rate"
+                        plain="fresh produce only"
+                        unit="cm³/kg·h"
+                        value={data.respirationRate}
+                        onChange={(v) => set("respirationRate", v)}
+                        min={0}
+                        hint={
+                          isProduceCategory(findCommodityById(data.commodityId)?.category ?? "snack")
+                            ? undefined
+                            : "not used for non-respiring foods"
+                        }
+                      />
+                    </div>
+                  )}
+                  {data.commodityId && Number(data.moisturePct) > 20 && (
+                    <TextField
+                      id="rec-critical-moisture"
+                      label="Critical moisture"
+                      plain="moist foods need this — where quality is lost (staling, spoilage)"
+                      unit="%"
+                      value={data.criticalMoisturePct}
+                      onChange={(v) => set("criticalMoisturePct", v)}
+                      min={0}
+                      max={95}
+                      placeholder={
+                        Number(data.moisturePct) > 20
+                          ? String(Math.min(95, Number(data.moisturePct) + 2))
+                          : undefined
+                      }
+                      hint="without it the engine refuses moist-food calculations rather than guessing"
+                    />
+                  )}
+                </>
               )}
 
               {current === 1 && (
@@ -394,7 +553,6 @@ export function RecommendationWizard() {
                       onChange={(v) => set("shelfLifeDays", v)}
                       min={1}
                       placeholder="21"
-                      required
                     />
                     <TextField
                       id="rec-temp"
@@ -406,7 +564,6 @@ export function RecommendationWizard() {
                       min={-30}
                       max={50}
                       placeholder="10"
-                      required
                     />
                     <TextField
                       id="rec-rh"
@@ -418,73 +575,66 @@ export function RecommendationWizard() {
                       min={1}
                       max={100}
                       placeholder="90"
-                      required
                     />
                   </div>
-                  <Segmented
-                    legend="Storage type"
-                    value={data.storageType}
-                    onChange={(v) => set("storageType", v)}
-                    options={[
-                      { value: "ambient", label: "ambient" },
-                      { value: "chilled", label: "chilled" },
-                      { value: "frozen", label: "frozen" },
-                    ]}
-                  />
-                  <SelectField
-                    id="rec-transport"
-                    label="Transport conditions"
-                    plain="Mechanical roughness the pack must survive"
-                    value={data.transportConditions}
-                    onChange={(v) => set("transportConditions", v)}
-                    options={[
-                      { value: "road_secondary", label: "Road — secondary distribution" },
-                      { value: "road_primary", label: "Road — primary long-haul" },
-                      { value: "rail", label: "Rail" },
-                      { value: "air", label: "Air freight" },
-                      { value: "sea", label: "Sea freight" },
-                    ]}
-                  />
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <Segmented
+                      legend="Storage type"
+                      value={data.storageType}
+                      onChange={(v) => set("storageType", v)}
+                      options={[
+                        { value: "ambient", label: "ambient" },
+                        { value: "chilled", label: "chilled" },
+                        { value: "frozen", label: "frozen" },
+                      ]}
+                    />
+                    <TextField
+                      id="rec-transport"
+                      label="Transport duration"
+                      plain="Total hours in transit"
+                      unit="h"
+                      value={data.transportHours}
+                      onChange={(v) => set("transportHours", v)}
+                      min={0}
+                      placeholder="24"
+                    />
+                  </div>
                 </>
               )}
 
               {current === 2 && (
-                <>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <TextField
-                      id="rec-fill"
-                      label="Fill weight"
-                      plain="Product mass inside the pack"
-                      unit="kg"
-                      value={data.fillWeightKg}
-                      onChange={(v) => set("fillWeightKg", v)}
-                      min={0.01}
-                      placeholder="1.00"
-                      required
-                    />
-                    <TextField
-                      id="rec-area"
-                      label="Permeable area"
-                      plain="Film area the product breathes through"
-                      unit="m²"
-                      value={data.permeableAreaM2}
-                      onChange={(v) => set("permeableAreaM2", v)}
-                      min={0.001}
-                      placeholder="0.0722"
-                      required
-                    />
-                  </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <TextField
+                    id="rec-fill"
+                    label="Fill weight"
+                    plain="Product mass inside the pack"
+                    unit="g"
+                    value={data.fillWeightG}
+                    onChange={(v) => set("fillWeightG", v)}
+                    min={1}
+                    placeholder="200"
+                  />
+                  <TextField
+                    id="rec-area"
+                    label="Permeable area"
+                    plain="Film area the product breathes through"
+                    unit="m²"
+                    value={data.permeableAreaM2}
+                    onChange={(v) => set("permeableAreaM2", v)}
+                    min={0.001}
+                    placeholder="0.0437"
+                  />
                   <TextField
                     id="rec-volume"
                     label="Free volume"
-                    plain="Headspace gas volume — used by the moisture and MAP paths"
+                    plain="Headspace gas volume"
                     unit="cm³"
                     value={data.freeVolumeCm3}
                     onChange={(v) => set("freeVolumeCm3", v)}
                     min={0}
                     placeholder="618"
                   />
-                </>
+                </div>
               )}
 
               {current === 3 && (
@@ -499,31 +649,18 @@ export function RecommendationWizard() {
                       { value: "sustainability", label: "sustainability" },
                     ]}
                   />
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="flex flex-col gap-2">
-                      <span className="text-[13px] font-medium text-fg">
-                        Micro-perforation allowed
-                        <span className="mt-0.5 block text-[11px] font-normal text-fg-subtle">
-                          Defaults on for fresh produce
-                        </span>
+                  <div className="flex flex-col gap-2">
+                    <span className="text-[13px] font-semibold text-fg">
+                      Micro-perforation allowed
+                      <span className="mt-0.5 block text-[11px] font-normal text-fg-subtle">
+                        Defaults on for fresh produce
                       </span>
-                      <Switch
-                        id="rec-perforation"
-                        checked={data.allowPerforation}
-                        onChange={(v) => set("allowPerforation", v)}
-                        label={data.allowPerforation ? "Allowed" : "Not allowed"}
-                      />
-                    </div>
-                    <TextField
-                      id="rec-sustainability"
-                      label="Sustainability floor"
-                      plain="Minimum rating 1–5, blank for no floor"
-                      unit="/ 5"
-                      value={data.sustainabilityMinRating}
-                      onChange={(v) => set("sustainabilityMinRating", v)}
-                      min={1}
-                      max={5}
-                      placeholder="3"
+                    </span>
+                    <Switch
+                      id="rec-perforation"
+                      checked={data.allowPerforation}
+                      onChange={(v) => set("allowPerforation", v)}
+                      label={data.allowPerforation ? "Allowed" : "Not allowed"}
                     />
                   </div>
                 </>
