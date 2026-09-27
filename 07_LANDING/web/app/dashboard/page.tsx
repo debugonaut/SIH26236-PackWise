@@ -9,6 +9,7 @@ import {
   IconArrowLeft,
   IconBrandTabler,
   IconSettings,
+  IconShoppingBag,
   IconUserBolt,
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
@@ -54,6 +55,13 @@ export default function DashboardPage() {
       href: "/dashboard",
       icon: (
         <IconBrandTabler className="h-5 w-5 shrink-0 text-neutral-300" />
+      ),
+    },
+    {
+      label: "Market",
+      href: "/dashboard/market",
+      icon: (
+        <IconShoppingBag className="h-5 w-5 shrink-0 text-neutral-300" />
       ),
     },
     {
