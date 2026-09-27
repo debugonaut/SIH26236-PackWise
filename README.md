@@ -2,14 +2,14 @@
 
 **What this is:** the complete technical fundamentals for the SIH26236 deliverable — an intelligent
 packaging-material recommendation system. Requirements, design, specifications, quality plan, source
-evidence and the technical deck content.
+evidence and the technical deck content
 
 **What this is not:** a UI, UX or visual-design deliverable. Those are owned by teammates. The only
 interface between the two halves is `02_ENGINEERING/API_CONTRACT.md`.
 
 **Status:** complete draft, built 2026-09-25. Every number in this folder is either (a) reproduced from
 an archived source PDF, (b) computed from a formula in an archived source, or (c) explicitly marked as
-illustrative. Nothing is estimated and presented as measured.
+illustrative. Nothing is estimated and presented as measured. SIH.
 
 ---
 
