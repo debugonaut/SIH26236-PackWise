@@ -1,13 +1,18 @@
 """
-seed/seed_materials.py — Seed script for the `materials` table (Phase 1).
+seed/seed_materials.py — Seed script for the `materials` table.
 
 Populates 10 real packaging materials with authentic property ranges sourced
-from /04_RESEARCH/FILM_PROPERTIES.md:
-- Fully sourced laboratory data from P02_Mangaraj_2014 Table 3: BOPP, PVC, LDPE (grade: 'validated')
-- Published multi-family engineering dataset and vendor cross-check data: HDPE, PET,
-  Metalized BOPP, Aluminum Foil Laminate, Biodegradable/PLA, Metalized PET, EVOH (grade: 'indicative')
-
-No synthetic data, mathematical proxies, or fabricated bounds used per scientific data integrity standards.
+from /04_RESEARCH/FILM_PROPERTIES.md and user-specified common names & example products:
+- LDPE: "Soft Stretchy Bag" / "bread bags, produce bags, milk pouches"
+- HDPE: "Stiff Opaque Bottle" / "milk jugs, shampoo bottles"
+- PET: "Clear Rigid Pack" / "water bottles, clear fruit trays"
+- BOPP: "Glossy Wrap" / "biscuit pack outer wrap"
+- PVC: "Clear Cling Pack" / "cling wrap, blister packs"
+- Metalized BOPP: "Shiny Pouch" / "chips, namkeen, biscuit multipacks"
+- PVC/Aluminum Foil Laminate: "Opaque Foil Pouch" / "coffee pouches, ready-to-eat meals"
+- Biodegradable/PLA: "Matte Eco Pouch" / "compostable snack bags"
+- Metalized PET: "Premium Shiny Pouch" / "premium snacks, coffee bags"
+- EVOH: "Hidden Barrier Layer" / "used inside sauce/cheese pouches, not standalone"
 """
 
 import sys
@@ -22,6 +27,8 @@ from db.schema import DB_PATH, init_db
 MATERIALS_DATA = [
     {
         "name": "LDPE",
+        "common_name": "Soft Stretchy Bag",
+        "example_products": "bread bags, produce bags, milk pouches",
         "otr_min": 2000.0,
         "otr_max": 4000.0,
         "otr_unit": "cc/m2/day",
@@ -38,6 +45,8 @@ MATERIALS_DATA = [
     },
     {
         "name": "HDPE",
+        "common_name": "Stiff Opaque Bottle",
+        "example_products": "milk jugs, shampoo bottles",
         "otr_min": 150.0,
         "otr_max": 200.0,
         "otr_unit": "cc/m2/day",
@@ -54,6 +63,8 @@ MATERIALS_DATA = [
     },
     {
         "name": "PET",
+        "common_name": "Clear Rigid Pack",
+        "example_products": "water bottles, clear fruit trays",
         "otr_min": 45.0,
         "otr_max": 130.0,
         "otr_unit": "cc/m2/day",
@@ -70,6 +81,8 @@ MATERIALS_DATA = [
     },
     {
         "name": "BOPP",
+        "common_name": "Glossy Wrap",
+        "example_products": "biscuit pack outer wrap",
         "otr_min": 1500.0,
         "otr_max": 2000.0,
         "otr_unit": "cc/m2/day",
@@ -86,6 +99,8 @@ MATERIALS_DATA = [
     },
     {
         "name": "PVC",
+        "common_name": "Clear Cling Pack",
+        "example_products": "cling wrap, blister packs",
         "otr_min": 500.0,
         "otr_max": 1894.0,
         "otr_unit": "cc/m2/day",
@@ -102,6 +117,8 @@ MATERIALS_DATA = [
     },
     {
         "name": "Metalized BOPP",
+        "common_name": "Shiny Pouch",
+        "example_products": "chips, namkeen, biscuit multipacks",
         "otr_min": 20.0,
         "otr_max": 50.0,
         "otr_unit": "cc/m2/day",
@@ -117,7 +134,9 @@ MATERIALS_DATA = [
         "source_citation": "FILM_PROPERTIES.md §4, §5.1 (S-13 Lange & Wyser 2003 §3; Robertson 2012 Ch. 8)",
     },
     {
-        "name": "Aluminum Foil Laminate",
+        "name": "PVC/Aluminum Foil Laminate",
+        "common_name": "Opaque Foil Pouch",
+        "example_products": "coffee pouches, ready-to-eat meals",
         "otr_min": 0.001,
         "otr_max": 0.05,
         "otr_unit": "cc/m2/day",
@@ -133,7 +152,9 @@ MATERIALS_DATA = [
         "source_citation": "FILM_PROPERTIES.md §5.1 (Robertson 2012 Ch. 8; R04_PNNL-26070 §4)",
     },
     {
-        "name": "Biodegradable / PLA Film",
+        "name": "Biodegradable/PLA",
+        "common_name": "Matte Eco Pouch",
+        "example_products": "compostable snack bags",
         "otr_min": 550.0,
         "otr_max": 750.0,
         "otr_unit": "cc/m2/day",
@@ -150,6 +171,8 @@ MATERIALS_DATA = [
     },
     {
         "name": "Metalized PET",
+        "common_name": "Premium Shiny Pouch",
+        "example_products": "premium snacks, coffee bags",
         "otr_min": 0.8,
         "otr_max": 1.5,
         "otr_unit": "cc/m2/day",
@@ -165,7 +188,9 @@ MATERIALS_DATA = [
         "source_citation": "FILM_PROPERTIES.md §5.1 (S-13 Lange & Wyser 2003 §3)",
     },
     {
-        "name": "EVOH Co-extruded Film",
+        "name": "EVOH",
+        "common_name": "Hidden Barrier Layer",
+        "example_products": "used inside sauce/cheese pouches, not standalone",
         "otr_min": 0.3,
         "otr_max": 1.0,
         "otr_unit": "cc/m2/day",
@@ -184,9 +209,13 @@ MATERIALS_DATA = [
 
 
 def seed_materials(conn: sqlite3.Connection) -> int:
-    """Inserts or replaces rows into `materials` table."""
+    """Inserts or replaces rows into `materials` table with common_name and example_products."""
+    # Clean up legacy naming variants if present
+    conn.execute("DELETE FROM materials WHERE name IN ('Aluminum Foil Laminate', 'Biodegradable / PLA Film', 'EVOH Co-extruded Film')")
+
     cols = [
-        "name", "otr_min", "otr_max", "otr_unit",
+        "name", "common_name", "example_products",
+        "otr_min", "otr_max", "otr_unit",
         "wvtr_min", "wvtr_max", "wvtr_unit",
         "thickness_min_microns", "thickness_max_microns",
         "cost_per_sqm_inr_approx", "sustainability_tag",
@@ -198,6 +227,8 @@ def seed_materials(conn: sqlite3.Connection) -> int:
     INSERT INTO materials ({col_str})
     VALUES ({ph})
     ON CONFLICT(name) DO UPDATE SET
+        common_name = excluded.common_name,
+        example_products = excluded.example_products,
         otr_min = excluded.otr_min,
         otr_max = excluded.otr_max,
         otr_unit = excluded.otr_unit,
@@ -224,11 +255,11 @@ def run():
     print(f"Seeded {count} packaging materials into `materials` table at {DB_PATH}.")
 
     cursor = conn.cursor()
-    cursor.execute("SELECT id, name, otr_min, otr_max, otr_unit, wvtr_min, wvtr_max, wvtr_unit, thickness_min_microns, thickness_max_microns, cost_per_sqm_inr_approx, sustainability_tag, fat_resistance, confidence_grade, source_citation FROM materials ORDER BY id")
+    cursor.execute("SELECT id, name, common_name, example_products, otr_min, otr_max, otr_unit, wvtr_min, wvtr_max, wvtr_unit, thickness_min_microns, thickness_max_microns, cost_per_sqm_inr_approx, sustainability_tag, fat_resistance, confidence_grade, source_citation FROM materials ORDER BY id")
     rows = cursor.fetchall()
     print("\n--- Populated materials table ---")
     for r in rows:
-        print(f"[{r[0]}] {r[1]}: OTR={r[2]}-{r[3]} {r[4]} | WVTR={r[5]}-{r[6]} {r[7]} | Thick={r[8]}-{r[9]} µm | INR/m²={r[10]} | Tag={r[11]} | Fat={r[12]} | Conf={r[13]}")
+        print(f"[{r[0]}] {r[1]} -> \"{r[2]}\" ({r[3]}) | OTR={r[4]}-{r[5]} {r[6]} | WVTR={r[7]}-{r[8]} {r[9]} | Thick={r[10]}-{r[11]} µm | INR/m²={r[12]}")
     conn.close()
 
 

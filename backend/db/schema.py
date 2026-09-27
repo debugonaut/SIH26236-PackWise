@@ -33,12 +33,14 @@ CREATE_STATEMENTS: list[str] = [
     """,
 
     # -----------------------------------------------------------------
-    # materials (Phase 1 core packaging materials table)
+    # materials (Core packaging materials table)
     # -----------------------------------------------------------------
     """
     CREATE TABLE IF NOT EXISTS materials (
         id                      INTEGER PRIMARY KEY AUTOINCREMENT,
         name                    TEXT    NOT NULL UNIQUE,
+        common_name             TEXT    NOT NULL,
+        example_products        TEXT    NOT NULL,
         otr_min                 REAL    NOT NULL,
         otr_max                 REAL    NOT NULL,
         otr_unit                TEXT    NOT NULL,
@@ -225,6 +227,18 @@ def init_db(db_path: Path = DB_PATH) -> sqlite3.Connection:
     conn.execute("PRAGMA journal_mode = WAL")
     for stmt in CREATE_STATEMENTS + INDEX_STATEMENTS:
         conn.execute(stmt)
+
+    # Lightweight migration: ensure materials table has common_name and example_products
+    table_exists = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='materials'"
+    ).fetchone()
+    if table_exists:
+        cols = [r[1] for r in conn.execute("PRAGMA table_info(materials)").fetchall()]
+        if "common_name" not in cols:
+            conn.execute("ALTER TABLE materials ADD COLUMN common_name TEXT")
+        if "example_products" not in cols:
+            conn.execute("ALTER TABLE materials ADD COLUMN example_products TEXT")
+
     conn.commit()
     return conn
 
