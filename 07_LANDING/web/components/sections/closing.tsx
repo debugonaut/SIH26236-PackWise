@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { GridBackdrop } from "@/components/effects/backdrop";
 import { ArrowUpRight, ShieldCheck } from "@/components/ui/icon";
 import { closing, project } from "@/lib/content";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 
 export function Closing() {
   return (
@@ -48,10 +49,10 @@ export function Closing() {
             <div className="space-y-4">
               <Link
                 href="/"
-                aria-label="PackagingAdvisor Home"
-                className="font-bold text-[22px] tracking-[-0.03em] leading-none text-fg inline-block hover:opacity-85 transition"
+                aria-label="PackWise Home"
+                className="inline-block hover:opacity-85 transition"
               >
-                Packaging<span className="text-accent ml-0.5">Advisor</span>
+                <BrandLockup imageClassName="h-8" textClassName="text-[22px]" />
               </Link>
               <p className="text-xs leading-relaxed text-fg-muted max-w-xs">
                 Deterministic decision support for food barrier packaging. Compute WVTR, OTR, and shelf-life constraints from published empirical standards.
@@ -203,7 +204,7 @@ export function Closing() {
           {/* Sub-footer Separator */}
           <div className="mt-12 pt-6 border-t border-line flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-[11.5px] text-fg-muted">
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <span>© {new Date().getFullYear()} PackagingAdvisor</span>
+              <span>© {new Date().getFullYear()} {project.name}</span>
               <span className="hidden sm:inline text-line-strong">·</span>
               <span>Built for SIH26236 Problem Statement</span>
             </div>

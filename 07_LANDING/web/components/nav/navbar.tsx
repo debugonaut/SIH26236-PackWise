@@ -10,10 +10,10 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Layers } from "@/components/ui/icon";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { project, sectionsList } from "@/lib/content";
 import { ENTER, FLUID } from "@/components/ui/reveal";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
@@ -77,11 +77,12 @@ export function Navbar() {
               className="group/brand flex shrink-0 items-center gap-2.5"
               aria-label={`${project.name} home`}
             >
-              <span className="grid size-8 place-items-center rounded-md bg-accent text-accent-fg transition-transform duration-500 ease-fluid group-hover/brand:rotate-[-8deg]">
-                <Layers size={16} strokeWidth={1.8} />
-              </span>
+              <BrandLockup
+                className="transition-transform duration-500 ease-fluid group-hover/brand:rotate-[-3deg]"
+                imageClassName="h-7"
+                textClassName="tag font-semibold"
+              />
               <span className="flex items-baseline gap-2">
-                <span className="tag font-semibold text-fg">Packaging Advisor</span>
                 <span className="tag hidden text-fg-subtle sm:inline">{project.id}</span>
               </span>
             </a>

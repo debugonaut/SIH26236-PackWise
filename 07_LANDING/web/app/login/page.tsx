@@ -12,6 +12,7 @@ import {
 import { Eye, EyeOff } from "@/components/ui/icon";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { cn } from "@/lib/utils";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 
 /* -------------------------------------------------------------------------- */
 /* High Quality Carousel Slides (No text overlays)                            */
@@ -169,10 +170,10 @@ export default function LoginPage() {
         <div className="flex items-center justify-between shrink-0">
           <Link
             href="/"
-            aria-label="PackagingAdvisor Home"
-            className="font-bold text-[22px] tracking-[-0.03em] leading-none text-fg hover:opacity-85 transition inline-block"
+            aria-label="PackWise Home"
+            className="hover:opacity-85 transition inline-block"
           >
-            Packaging<span className="text-accent ml-0.5">Advisor</span>
+            <BrandLockup imageClassName="h-8" textClassName="text-[22px]" />
           </Link>
           <ThemeToggle />
         </div>

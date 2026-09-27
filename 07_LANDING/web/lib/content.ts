@@ -13,7 +13,7 @@
 
 export const project = {
   id: "SIH26236",
-  name: "Packaging Advisor",
+  name: "PackWise",
   tagline: "From a food commodity and a storage condition to a packaging specification",
   thesis:
     "Selection today runs on analogy to a familiar product. The specification should run on arithmetic.",

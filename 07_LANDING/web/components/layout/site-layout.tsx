@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ScrollProgress } from "@/components/effects/backdrop";
 import { MorphingScrollNavbar } from "@/components/ui/morphing-scroll-navbar";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 
 /**
  * SiteLayout controls top-level chrome.
@@ -29,11 +30,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <MorphingScrollNavbar
-        brand={
-          <>
-            Packaging<span>Advisor</span>
-          </>
-        }
+        brand={<BrandLockup imageClassName="h-7" textClassName="text-[20px] sm:text-[23px]" />}
         actionSlot={<ThemeToggle />}
       />
       <div className="relative mx-auto w-full max-w-[1680px] px-0 pb-0 sm:px-3 lg:px-5 lg:pb-5">
