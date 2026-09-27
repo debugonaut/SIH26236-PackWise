@@ -15,6 +15,7 @@ import {
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
+import { RecommendationWizard } from "@/components/dashboard/recommendation-wizard";
 
 export default function DashboardPage() {
   const { user, loading, logout } = useAuth();
@@ -123,8 +124,8 @@ export default function DashboardPage() {
           </SidebarBody>
         </Sidebar>
 
-        {/* Clean Skeletal Content Layout */}
-        <DashboardSkeleton />
+        {/* Recommendation wizard — the pane's working content. */}
+        <DashboardPane />
       </div>
     </div>
   );
@@ -150,30 +151,18 @@ const BrandLogo = () => {
 const Logo = () => <BrandLogo />;
 const LogoIcon = () => <BrandLogo />;
 
-// Skeletal dashboard matching exact Aceternity specification & screenshot
-const DashboardSkeleton = () => {
+/*
+ * The content pane. The shell around it is hardcoded dark (Aceternity frame),
+ * while the app's stored theme may be light — so the dark token set is scoped
+ * to this pane with a local .dark class rather than flipping the document.
+ * Tokens cascade from the nearest .dark ancestor, making the wizard's
+ * token-based surfaces resolve against the frame exactly as designed.
+ */
+const DashboardPane = () => {
   return (
-    <div className="flex flex-1 overflow-hidden">
-      <div className="flex h-full w-full flex-1 flex-col gap-3 rounded-tl-2xl border border-neutral-800/80 bg-[#161616] p-3 md:p-6 overflow-hidden">
-        {/* Top 4 Skeletal Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {[...new Array(4)].map((_, idx) => (
-            <div
-              key={"top-skeleton-" + idx}
-              className="h-20 sm:h-24 w-full animate-pulse rounded-xl bg-neutral-800/60 border border-neutral-700/20"
-            />
-          ))}
-        </div>
-
-        {/* Bottom 2 Large Skeletal Panes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0">
-          {[...new Array(2)].map((_, idx) => (
-            <div
-              key={"bottom-skeleton-" + idx}
-              className="h-full w-full animate-pulse rounded-xl bg-neutral-800/50 border border-neutral-700/20"
-            />
-          ))}
-        </div>
+    <div className="dark flex flex-1 overflow-hidden" style={{ colorScheme: "dark" }}>
+      <div className="flex h-full w-full flex-1 flex-col rounded-tl-2xl border border-neutral-800/80 bg-[#161616] p-3 md:p-6 overflow-y-auto">
+        <RecommendationWizard />
       </div>
     </div>
   );
