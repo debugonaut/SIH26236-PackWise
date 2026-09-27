@@ -8,6 +8,13 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 
 /**
+ * Routes that own their whole viewport and supply their own chrome. /login is the
+ * auth view and /dashboard is the working tool: neither wants the landing page's
+ * section-anchor navbar or its frame border.
+ */
+const STANDALONE_ROUTES = new Set(["/login", "/dashboard"]);
+
+/**
  * SiteLayout controls top-level chrome.
  * On standalone routes like /login, it suppresses the floating landing-page navbar,
  * scroll progress, and frame border constraints so the auth view owns 100% of the viewport.

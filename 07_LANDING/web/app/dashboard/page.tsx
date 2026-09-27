@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "@/components/ui/sidebar";
@@ -12,7 +11,6 @@ import {
   IconSettings,
   IconUserBolt,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
 import { RecommendationWizard } from "@/components/dashboard/recommendation-wizard";
@@ -26,6 +24,8 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/login");
+
+      return;
     }
   }, [user, loading, router]);
 
@@ -124,8 +124,15 @@ export default function DashboardPage() {
           </SidebarBody>
         </Sidebar>
 
-        {/* Recommendation wizard — the pane's working content. */}
-        <DashboardPane />
+        {/* Recommendation wizard — the pane's working content (kept over
+            dashboard-view in the merge; the approved UX). */}
+        <main className="flex-1 h-full overflow-y-auto overflow-x-hidden min-w-0 bg-bg text-fg">
+          <div className="dark h-full" style={{ colorScheme: "dark" }}>
+            <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
+              <RecommendationWizard />
+            </div>
+          </div>
+        </main>
       </div>
     </div>
   );
@@ -145,25 +152,5 @@ const BrandLogo = () => {
         textClassName="text-white"
       />
     </Link>
-  );
-};
-
-const Logo = () => <BrandLogo />;
-const LogoIcon = () => <BrandLogo />;
-
-/*
- * The content pane. The shell around it is hardcoded dark (Aceternity frame),
- * while the app's stored theme may be light — so the dark token set is scoped
- * to this pane with a local .dark class rather than flipping the document.
- * Tokens cascade from the nearest .dark ancestor, making the wizard's
- * token-based surfaces resolve against the frame exactly as designed.
- */
-const DashboardPane = () => {
-  return (
-    <div className="dark flex flex-1 overflow-hidden" style={{ colorScheme: "dark" }}>
-      <div className="flex h-full w-full flex-1 flex-col rounded-tl-2xl border border-neutral-800/80 bg-[#161616] p-3 md:p-6 overflow-y-auto">
-        <RecommendationWizard />
-      </div>
-    </div>
   );
 };

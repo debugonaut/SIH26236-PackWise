@@ -102,6 +102,14 @@ function SparkleIcon() {
 /* Standalone Login Page Component (Strict 1 Viewport Height, Zero Scroll)     */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Where a signed-in user lands.
+ *
+ * Directs straight to the dashboard with the requirement builder tool
+ * and sidebar.
+ */
+const AFTER_SIGN_IN = "/dashboard";
+
 export default function LoginPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
@@ -125,7 +133,7 @@ export default function LoginPage() {
   // If already logged in, redirect to dashboard
   React.useEffect(() => {
     if (!authLoading && user) {
-      router.replace("/dashboard");
+      router.replace(AFTER_SIGN_IN);
     }
   }, [user, authLoading, router]);
 
@@ -186,7 +194,7 @@ export default function LoginPage() {
       } else {
         await loginWithEmail(email.trim(), password);
       }
-      router.push("/dashboard");
+      router.push(AFTER_SIGN_IN);
     } catch (err) {
       setAuthError(formatAuthError(err));
     } finally {
@@ -202,7 +210,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await loginWithGoogle();
-      router.push("/dashboard");
+      router.push(AFTER_SIGN_IN);
     } catch (err) {
       setAuthError(formatAuthError(err));
     } finally {
@@ -215,7 +223,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await loginWithGithub();
-      router.push("/dashboard");
+      router.push(AFTER_SIGN_IN);
     } catch (err) {
       setAuthError(formatAuthError(err));
     } finally {
@@ -228,7 +236,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await loginAsGuest();
-      router.push("/dashboard");
+      router.push(AFTER_SIGN_IN);
     } catch (err) {
       setAuthError(formatAuthError(err));
     } finally {

@@ -7,6 +7,25 @@ const nextConfig: NextConfig = {
   // Pins the workspace root, otherwise Turbopack walks up out of the repo
   // looking for a lockfile and warns about it.
   turbopack: { root: path.dirname(fileURLToPath(import.meta.url)) },
+  async redirects() {
+    return [
+      {
+        source: "/dashboard/requirement",
+        destination: "/dashboard",
+        permanent: true,
+      },
+      {
+        source: "/requirement",
+        destination: "/dashboard",
+        permanent: true,
+      },
+      {
+        source: "/requirements",
+        destination: "/dashboard",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
