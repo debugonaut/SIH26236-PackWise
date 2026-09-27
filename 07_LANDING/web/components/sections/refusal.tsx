@@ -6,7 +6,8 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Ban, CircleCheck, RefreshCw, ShieldAlert } from "@/components/ui/icon";
-import { refusal } from "@/lib/content";
+import { useTranslations } from "next-intl";
+import { useContent } from "@/lib/use-content";
 import { cn } from "@/lib/utils";
 
 const toneMap = {
@@ -16,10 +17,12 @@ const toneMap = {
 } as const;
 
 export function Refusal() {
+  const t = useTranslations("Refusal");
+  const { refusal } = useContent();
   return (
     <Section id="refusal">
       <SectionHeading
-        eyebrow="07 · Saying no"
+        eyebrow={t("eyebrow")}
         title={refusal.heading}
         lede={refusal.lede}
       />
@@ -38,7 +41,7 @@ export function Refusal() {
                 <Ban size={13} />
               </span>
               <span className="num text-[11px] tracking-[0.14em] text-error uppercase">
-                What most tools return
+                {t("whatMostReturn")}
               </span>
             </div>
             <pre className="num mt-4 overflow-x-auto rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[12px] text-fg-muted">
@@ -55,7 +58,7 @@ export function Refusal() {
                 <ShieldAlert size={13} />
               </span>
               <span className="num text-[11px] tracking-[0.14em] text-refuse uppercase">
-                What this system returns
+                {t("whatThisReturns")}
               </span>
               <Badge tone="refuse" className="ml-auto">
                 {refusal.good.status}
@@ -86,7 +89,7 @@ export function Refusal() {
       <div className="mt-14">
         <Reveal>
           <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-            Every possible outcome
+            {t("everyOutcome")}
           </p>
         </Reveal>
         <Stagger className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3" step={0.05}>
@@ -108,8 +111,7 @@ export function Refusal() {
         </Stagger>
         <Reveal delay={0.1}>
           <p className="mt-4 text-[12.5px] text-fg-subtle">
-            A refusal is a successful response, not a failed request. Six of these are refusals and
-            three are input errors, and they are handled differently on purpose.
+            {t("refusalNote")}
           </p>
         </Reveal>
       </div>

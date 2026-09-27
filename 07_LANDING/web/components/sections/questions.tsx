@@ -4,17 +4,20 @@ import * as React from "react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { Accordion } from "@/components/ui/accordion";
+import { useTranslations } from "next-intl";
 import { HelpCircle } from "@/components/ui/icon";
-import { faq, glossary } from "@/lib/content";
+import { useContent } from "@/lib/use-content";
 
 export function Questions() {
+  const t = useTranslations("Questions");
+  const { faq, glossary } = useContent();
   const items = faq.items.map((item) => ({ q: item.q, a: item.a }));
 
   return (
     <Section id="questions" className="border-t border-line">
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div className="lg:sticky lg:top-28">
-          <SectionHeading eyebrow="11 · Questions" title={faq.heading} lede="The eight we expect most often, answered in the same words we would use on a stand." />
+          <SectionHeading eyebrow={t("eyebrow")} title={faq.heading} lede={t("faqLede")} />
 
           <Reveal delay={0.15} className="mt-8">
             <div className="rounded-2xl border border-line bg-surface p-5">
@@ -23,7 +26,7 @@ export function Questions() {
                   <HelpCircle size={13} />
                 </span>
                 <span className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-                  Plain words for the jargon
+                  {t("glossaryLabel")}
                 </span>
               </div>
               <dl className="mt-4 flex flex-col divide-y divide-line">

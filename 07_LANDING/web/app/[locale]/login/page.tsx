@@ -15,6 +15,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { cn } from "@/lib/utils";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 import { useAuth } from "@/components/providers/auth-provider";
+import { useTranslations } from "next-intl";
 import {
   loginWithEmail,
   registerWithEmail,
@@ -113,6 +114,7 @@ const AFTER_SIGN_IN = "/dashboard";
 export default function LoginPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
+  const t = useTranslations("Login");
 
   const [mode, setMode] = React.useState<"signup" | "login">("signup");
   const [showPassword, setShowPassword] = React.useState(false);
@@ -285,7 +287,7 @@ export default function LoginPage() {
                 key={index}
                 type="button"
                 onClick={() => api?.scrollTo(index)}
-                aria-label={`Go to slide ${index + 1}`}
+                aria-label={t("goToSlide", { index: index + 1 })}
                 className={cn(
                   "h-1 rounded-full transition-all duration-300 cursor-pointer shadow-md",
                   currentSlide === index
@@ -306,7 +308,7 @@ export default function LoginPage() {
         <div className="flex items-center justify-between shrink-0">
           <Link
             href="/"
-            aria-label="PackWise Home"
+            aria-label={t("backToHome")}
             className="hover:opacity-85 transition inline-block"
           >
             <BrandLockup />
@@ -319,12 +321,12 @@ export default function LoginPage() {
           {/* Header */}
           <div className="mb-4 sm:mb-5">
             <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-fg leading-snug">
-              {mode === "signup" ? "Create an account" : "Welcome back"}
+              {mode === "signup" ? t("createAccount") : t("welcomeBack")}
             </h1>
             <p className="mt-1 text-xs text-fg-muted">
               {mode === "signup" ? (
                 <>
-                  Already have an account?{" "}
+                  {t("haveAccount")}{" "}
                   <button
                     type="button"
                     onClick={() => {
@@ -333,12 +335,12 @@ export default function LoginPage() {
                     }}
                     className="text-accent hover:text-accent-deep font-semibold underline underline-offset-4 transition cursor-pointer"
                   >
-                    Log in
+                    {t("logIn")}
                   </button>
                 </>
               ) : (
                 <>
-                  Don&apos;t have an account?{" "}
+                  {t("noAccount")}{" "}
                   <button
                     type="button"
                     onClick={() => {
@@ -347,7 +349,7 @@ export default function LoginPage() {
                     }}
                     className="text-accent hover:text-accent-deep font-semibold underline underline-offset-4 transition cursor-pointer"
                   >
-                    Sign up
+                    {t("signUp")}
                   </button>
                 </>
               )}
@@ -369,7 +371,7 @@ export default function LoginPage() {
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <label htmlFor="firstName" className="sr-only">
-                    First Name
+                    {t("firstName")}
                   </label>
                   <input
                     id="firstName"
@@ -377,14 +379,14 @@ export default function LoginPage() {
                     required
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    placeholder="First name"
+                    placeholder={t("firstName")}
                     disabled={submitting}
                     className="w-full rounded-lg border border-line bg-surface-2/70 px-3.5 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted/60 outline-none transition focus:border-accent focus:ring-1 focus:ring-accent/20 disabled:opacity-50"
                   />
                 </div>
                 <div>
                   <label htmlFor="lastName" className="sr-only">
-                    Last Name
+                    {t("lastName")}
                   </label>
                   <input
                     id="lastName"
@@ -392,7 +394,7 @@ export default function LoginPage() {
                     required
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    placeholder="Last name"
+                    placeholder={t("lastName")}
                     disabled={submitting}
                     className="w-full rounded-lg border border-line bg-surface-2/70 px-3.5 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted/60 outline-none transition focus:border-accent focus:ring-1 focus:ring-accent/20 disabled:opacity-50"
                   />
@@ -403,7 +405,7 @@ export default function LoginPage() {
             {/* Email */}
             <div>
               <label htmlFor="email" className="sr-only">
-                Email Address
+                {t("emailAddress")}
               </label>
               <input
                 id="email"
@@ -411,7 +413,7 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email address"
+                placeholder={t("emailAddress")}
                 disabled={submitting}
                 className="w-full rounded-lg border border-line bg-surface-2/70 px-3.5 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted/60 outline-none transition focus:border-accent focus:ring-1 focus:ring-accent/20 disabled:opacity-50"
               />
@@ -420,7 +422,7 @@ export default function LoginPage() {
             {/* Password with Eye Toggle */}
             <div className="relative">
               <label htmlFor="password" className="sr-only">
-                Password
+                {t("password")}
               </label>
               <input
                 id="password"
@@ -428,14 +430,14 @@ export default function LoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === "signup" ? "Create a password (min. 6 chars)" : "Password"}
+                placeholder={mode === "signup" ? t("createPassword") : t("password")}
                 disabled={submitting}
                 className="w-full rounded-lg border border-line bg-surface-2/70 px-3.5 py-2.5 pr-10 text-xs sm:text-sm text-fg placeholder:text-fg-muted/60 outline-none transition focus:border-accent focus:ring-1 focus:ring-accent/20 disabled:opacity-50"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? t("hidePassword") : t("showPassword")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg transition cursor-pointer"
               >
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -454,13 +456,13 @@ export default function LoginPage() {
                   className="size-3.5 rounded border-line bg-surface-2 text-accent accent-accent cursor-pointer"
                 />
                 <label htmlFor="terms" className="text-[11px] sm:text-xs text-fg-muted select-none cursor-pointer">
-                  I agree to the{" "}
+                  {t("agreeTo")}{" "}
                   <a
                     href="#terms"
                     onClick={(e) => e.preventDefault()}
                     className="text-fg font-medium underline underline-offset-2 hover:text-accent"
                   >
-                    Terms &amp; Conditions
+                    {t("terms")}
                   </a>
                 </label>
               </div>
@@ -472,7 +474,7 @@ export default function LoginPage() {
                     defaultChecked
                     className="size-3.5 rounded border-line bg-surface-2 text-accent accent-accent cursor-pointer"
                   />
-                  <span className="text-[11px] sm:text-xs">Remember me</span>
+                  <span className="text-[11px] sm:text-xs">{t("rememberMe")}</span>
                 </label>
                 <a
                   href="#forgot"
@@ -482,7 +484,7 @@ export default function LoginPage() {
                   }}
                   className="text-accent hover:text-accent-deep hover:underline text-[11px] sm:text-xs font-medium"
                 >
-                  Forgot password?
+                  {t("forgotPassword")}
                 </a>
               </div>
             )}
@@ -499,10 +501,10 @@ export default function LoginPage() {
                 )}
                 <span>
                   {submitting
-                    ? "Authenticating…"
+                    ? t("authenticating")
                     : mode === "signup"
-                    ? "Create account"
-                    : "Sign in"}
+                    ? t("createAccount")
+                    : t("logIn")}
                 </span>
               </button>
             </div>
@@ -514,7 +516,7 @@ export default function LoginPage() {
               <div className="w-full border-t border-line" />
             </div>
             <span className="relative bg-surface px-3 text-[11px] text-fg-muted">
-              {mode === "signup" ? "Or register with" : "Or sign in with"}
+              {mode === "signup" ? t("orRegister") : t("orSignIn")}
             </span>
           </div>
 
@@ -550,14 +552,14 @@ export default function LoginPage() {
               className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-accent/30 bg-accent/5 hover:bg-accent/10 text-fg text-xs font-medium transition cursor-pointer active:scale-95 disabled:opacity-50"
             >
               <SparkleIcon />
-              <span>Demo Credentials</span>
+              <span>{t("demoCredentials")}</span>
             </button>
           </div>
         </div>
 
         {/* Quiet Footer */}
         <div className="text-center text-[11px] text-fg-muted/60 shrink-0">
-          By signing up, you agree to our Terms of Service &amp; Privacy Policy.
+          {t("footer")}
         </div>
       </div>
     </div>

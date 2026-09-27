@@ -6,11 +6,14 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Activity, ArrowDown, TriangleAlert } from "@/components/ui/icon";
-import { sensitivity } from "@/lib/content";
+import { useTranslations } from "next-intl";
+import { useContent } from "@/lib/use-content";
 import { cn } from "@/lib/utils";
 import { ENTER, FLUID } from "@/components/ui/reveal";
 
 export function Sensitivity() {
+  const t = useTranslations("Sensitivity");
+  const { sensitivity } = useContent();
   const [delta, setDelta] = React.useState(0);
   const flipped = delta <= -sensitivity.criticality;
   const winner = flipped ? sensitivity.flipped : sensitivity.baseline;
@@ -24,7 +27,7 @@ export function Sensitivity() {
   return (
     <Section id="sensitivity" className="border-y border-line bg-bg-subtle">
       <SectionHeading
-        eyebrow="06 · Sensitivity"
+        eyebrow={t("eyebrow")}
         title={sensitivity.heading}
         lede={sensitivity.lede}
       />
@@ -34,7 +37,7 @@ export function Sensitivity() {
           <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-                Weight given to water vapour resistance
+                {t("weightLabel")}
               </span>
               <Badge tone={flipped ? "refuse" : "neutral"}>
                 {delta > 0 ? "+" : ""}
@@ -85,7 +88,7 @@ export function Sensitivity() {
               </span>
               <div className="min-w-0 flex-1">
                 <span className="num text-[10px] tracking-[0.16em] text-fg-subtle uppercase">
-                  Top ranked material
+                  {t("topRanked")}
                 </span>
                 <div className="mt-0.5 flex items-center gap-3">
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -105,7 +108,7 @@ export function Sensitivity() {
                       changed
                     </Badge>
                   ) : (
-                    <Badge tone="ok">stable</Badge>
+                    <Badge tone="ok">{t("stable")}</Badge>
                   )}
                 </div>
               </div>
@@ -130,7 +133,7 @@ export function Sensitivity() {
           <Reveal delay={0.1}>
             <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
               <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-                Four documented methods, aggregated
+                {t("fourMethods")}
               </p>
               <ul className="mt-4 flex flex-col divide-y divide-line overflow-hidden rounded-xl border border-line">
                 {sensitivity.methods.map((method, index) => (
@@ -172,7 +175,7 @@ export function Sensitivity() {
           <Reveal delay={0.16}>
             <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
               <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-                Which input decides the answer
+                {t("whichInput")}
               </p>
               <ol className="mt-4 flex flex-col gap-2.5">
                 {sensitivity.order.map((criterion, index) => (

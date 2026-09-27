@@ -8,7 +8,8 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { Parallax } from "@/components/ui/parallax";
 import { Counter } from "@/components/ui/counter";
 import { ArrowRight, Droplets, Wind } from "@/components/ui/icon";
-import { arithmetic } from "@/lib/content";
+import { useTranslations } from "next-intl";
+import { useContent } from "@/lib/use-content";
 import { cn } from "@/lib/utils";
 
 /** Logarithmic, so a 68× margin and a 6× margin are both legible. Labelled as such. */
@@ -25,6 +26,8 @@ const oxygenTrail = [
 ];
 
 export function Example() {
+  const t = useTranslations("Example");
+  const { arithmetic } = useContent();
   const rows = arithmetic.verdict.rows.map((row) => ({
     ...row,
     ratio: row.wvtr / arithmetic.verdict.required,
@@ -33,7 +36,7 @@ export function Example() {
   return (
     <Section id="example">
       <SectionHeading
-        eyebrow="03 · Worked example"
+        eyebrow={t("eyebrow")}
         title={arithmetic.heading}
         lede={arithmetic.lede}
       />
@@ -51,7 +54,7 @@ export function Example() {
           <Reveal>
             <Card className="bg-surface-2">
               <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-                The formula, in full
+                {t("formulaLabel")}
               </p>
               <p className="num mt-3 rounded-xl border border-line bg-surface px-3.5 py-3 text-[12.5px] leading-relaxed text-fg">
                 {arithmetic.formula}
@@ -108,8 +111,7 @@ export function Example() {
             </h3>
             <p className="mt-1.5 text-[13px] text-fg-subtle">
               Requirement is{" "}
-              <span className="num text-fg">{arithmetic.verdict.required} g/m²/day</span>. Bar length
-              is the margin, on a logarithmic scale.
+              <span className="num text-fg">{arithmetic.verdict.required} g/m²/day</span>. {t("barLengthNote")}
             </p>
           </Reveal>
 
@@ -179,7 +181,7 @@ export function Example() {
               <Wind size={13} />
             </span>
             <h3 className="text-sm font-semibold text-fg sm:text-base">
-              The same arithmetic for oxygen, and you can check it by hand
+              {t("oxygenTitle")}
             </h3>
           </div>
           <div className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
@@ -207,18 +209,14 @@ export function Example() {
             ))}
           </div>
           <p className="mt-5 max-w-3xl text-[13px] leading-relaxed text-fg-muted">
-            The correlation assumes oxidation is the only end of shelf life, and that the product
-            consumes oxygen immediately so the driving force stays constant. If oxygen builds up in
-            a headspace instead, the model over-predicts. That assumption is stated on every answer
-            that uses it.
+            {t("oxygenDisclaimer")}
           </p>
         </div>
       </Reveal>
 
       <Container className="px-0">
         <p className="mt-6 text-[13px] text-fg-subtle">
-          This is the difference a computed requirement makes. A material name would not have told
-          you any of it.
+          {t("closingNote")}
         </p>
       </Container>
     </Section>

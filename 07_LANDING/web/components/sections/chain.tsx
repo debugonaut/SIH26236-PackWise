@@ -2,18 +2,21 @@
 
 import * as React from "react";
 import { motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import { Container, Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { useSectionProgress } from "@/components/ui/parallax";
 import { Info } from "@/components/ui/icon";
-import { chain } from "@/lib/content";
+import { useContent } from "@/lib/use-content";
 
 export function Chain() {
   const { ref, progress } = useSectionProgress<HTMLDivElement>();
+  const t = useTranslations("Chain");
+  const { chain } = useContent();
 
   return (
     <Section id="how" className="border-y border-line bg-bg-subtle">
-      <SectionHeading eyebrow="02 · How it works" title={chain.heading} lede={chain.lede} />
+      <SectionHeading eyebrow={t("eyebrow")} title={chain.heading} lede={chain.lede} />
 
       <div ref={ref} className="relative mt-16">
         {/* Desktop connector: draws itself as the section is read. */}
@@ -62,7 +65,7 @@ export function Chain() {
             <Info size={14} />
           </span>
           <p className="text-sm leading-relaxed text-fg-muted">
-            <span className="font-medium text-fg">Why step two matters. </span>
+            <span className="font-medium text-fg">{t("whyStepTwoMatters")}</span>
             {chain.gapNote}
           </p>
         </div>
@@ -70,8 +73,7 @@ export function Chain() {
 
       <Container className="px-0">
         <p className="mt-6 text-[13px] text-fg-subtle">
-          The requirement is the durable output. A supplier changes, a grade changes, a price
-          changes — a required WVTR does not.
+          {t("footerNote")}
         </p>
       </Container>
     </Section>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname as useNextPathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { usePathname as useLocalePathname } from "@/i18n/routing";
 import { useAuth } from "@/components/providers/auth-provider";
 
 export type ScrollNavLink = { label: string; href: string };
@@ -22,6 +24,22 @@ const DEFAULT_LINKS: ScrollNavLink[] = [
   { label: "Limits", href: "#limits" },
   { label: "Questions", href: "#questions" },
 ];
+
+/*
+ * The current locale as a URL prefix: "" for the default locale (en) and
+ * "/hi", "/bn", … otherwise. Keeps every anchor inside the active locale.
+ */
+function useLocalePrefix(): string {
+  const rawPathname = useNextPathname();
+  const match = /^\/([a-z]{2})(?=\/|$)/.exec(rawPathname ?? "");
+  if (match) {
+    const [, locale] = match;
+    if ((["en", "hi", "bn", "te", "mr", "ta", "gu", "kn", "ml", "pa"] as string[]).includes(locale)) {
+      return `/${locale}`;
+    }
+  }
+  return "";
+}
 
 function GithubIcon() {
   return (
@@ -51,12 +69,22 @@ export function MorphingScrollNavbar({
       Packaging<span>Advisor</span>
     </>
   ),
-  links = DEFAULT_LINKS,
   githubUrl = "https://github.com",
   socialUrl = "https://x.com",
   actionSlot,
-}: MorphingScrollNavbarProps) {
+}: Omit<MorphingScrollNavbarProps, "links">) {
   const { user } = useAuth();
+  const t = useTranslations("Nav");
+  
+  const links: ScrollNavLink[] = [
+    { label: t("problem"), href: "#problem" },
+    { label: t("howItWorks"), href: "#how" },
+    { label: t("example"), href: "#example" },
+    { label: t("evidence"), href: "#evidence" },
+    { label: t("limits"), href: "#limits" },
+    { label: t("questions"), href: "#questions" },
+  ];
+
   const [atTop, setAtTop] = useState(true);
   const [direction, setDirection] = useState<"up" | "down">("up");
   const [progress, setProgress] = useState(0);
@@ -101,8 +129,16 @@ export function MorphingScrollNavbar({
     };
   }, [links]);
 
-  const pathname = usePathname();
+  const pathname = useLocalePathname();
+  /**
+   * Locale-aware hrefs: the locale prefix (/en, /hi, …) has to survive moving
+   * between the landing page, the login view and the dashboard. `pathname`
+   * from next-intl's navigation is already locale-stripped, so prefixing the
+   * anchors with the current prefix keeps every link inside one locale.
+   */
+  const localePrefix = useLocalePrefix();
   const isLoginPage = pathname === "/login";
+  const withLocale = (href: string) => `${localePrefix}${href}`;
 
   const floating = !atTop;
   const compact = floating && direction === "down";
@@ -116,14 +152,14 @@ export function MorphingScrollNavbar({
         aria-label="Primary navigation"
       >
         <div className="msn-shell">
-          <a className="msn-brand" href={isLoginPage ? "/" : "#top"} aria-label="Go to top">
+          <a className="msn-brand" href={isLoginPage ? withLocale("/") : "#top"} aria-label={t("backToHome")}>
             {brand}
           </a>
           <div className="msn-links">
             {links.map((link) => (
               <a
                 aria-current={activeHref === link.href ? "location" : undefined}
-                href={isLoginPage ? `/${link.href}` : link.href}
+                href={isLoginPage ? withLocale(link.href) : link.href}
                 key={link.href}
               >
                 {link.label}
@@ -137,35 +173,35 @@ export function MorphingScrollNavbar({
               href={githubUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Open GitHub in a new tab"
+              aria-label={t("githubAriaLabel")}
             >
               <GithubIcon />
               <span>GitHub</span>
             </a>
             <a
               className="msn-button msn-demo"
-              href={isLoginPage ? "/#calculator" : "#calculator"}
+              href={isLoginPage ? withLocale("/#calculator") : "#calculator"}
             >
-              <span>Try Demo</span>
+              <span>{t("tryDemo")}</span>
             </a>
             {user ? (
               <a
                 className="msn-button msn-signin bg-accent text-white hover:bg-accent/90 border-transparent shadow-sm flex items-center gap-1.5"
-                href="/dashboard"
+                href={withLocale("/dashboard")}
               >
                 <span className="size-1.5 rounded-full bg-white animate-pulse" />
-                <span>Dashboard</span>
+                <span>{t("dashboard")}</span>
               </a>
             ) : isLoginPage ? (
-              <a className="msn-button" href="/">
-                <span>Back to Home</span>
+              <a className="msn-button" href={withLocale("/")}>
+                <span>{t("backToHome")}</span>
               </a>
             ) : (
               <a
                 className="msn-button msn-signin bg-accent text-white hover:bg-accent/90 border-transparent shadow-sm"
-                href="/login"
+                href={withLocale("/login")}
               >
-                <span>Sign In</span>
+                <span>{t("signIn")}</span>
               </a>
             )}
           </div>

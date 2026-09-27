@@ -1,0 +1,691 @@
+{
+  "Nav": {
+    "dashboard": "ഡാഷ്ബോർഡ്",
+    "tryDemo": "ഡെമോ കാണുക",
+    "backToHome": "ഹോമിലേക്ക്",
+    "signIn": "സൈൻ ഇൻ",
+    "problem": "പ്രശ്നം",
+    "howItWorks": "എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+    "example": "ഉദാഹരണം",
+    "evidence": "തെളിവ്",
+    "limits": "പരിമിതികൾ",
+    "questions": "ചോദ്യങ്ങൾ",
+    "skipToContent": "ഉള്ളടക്കത്തിലേക്ക് പോകുക",
+    "langLabel": "🌐 ഭാഷ",
+    "githubAriaLabel": "GitHub പുതിയ ടാബിൽ തുറക്കുക"
+  },
+  "Hero": {
+    "thumbDescription": "സാന്ദ്രീകരണം മൂലമുള്ള ചീഞ്ഞൽ തടയാൻ <span>250 ഗ്രാം</span> സ്ട്രോബെറി പാക്കിന് >3,200 <unit>cm³/m²/day</unit> OTR & ആന്റി-ഫോഗ് മൈക്രോ-പെർഫറേറ്റഡ് ഫിലിം വേണം.",
+    "headline": [
+      "ഒരു സംഖ്യ",
+      "നിങ്ങളുടെ പാക്കേജിംഗ്",
+      "പൂർത്തിയാക്കണം",
+      "റോൾ വാങ്ങുന്നതിന്",
+      "മുമ്പ്"
+    ],
+    "description": "Fresh strawberries continue respiring after harvest. In standard barrier film, condensation or anaerobic fermentation destroys the punnet in 48 hours.",
+    "freshCommodity": "Fresh Commodity",
+    "packDescription": "A 250 g strawberry pack needs micro-perforated film with >3,200 cm³/m²/day OTR & anti-fog to prevent condensation rot.",
+    "specifyWord": "നിർണയിക്കുക",
+    "barrierWord": "ബാരിയർ",
+    "foodsCovered": "Foods covered, from an archived national table.",
+    "sameArithmetic": "A farmer and a converter get the same arithmetic",
+    "launchPlatform": "പ്ലാറ്റ്‌ഫോം ആരംഭിക്കുക",
+    "tryLiveDemo": "ലൈവ് ഡെമോ കാണുക",
+    "farmer": "കർഷകൻ",
+    "smallProducer": "ചെറുകിട ഉൽപ്പാദകൻ",
+    "researcher": "ഗവേഷകൻ",
+    "converter": "കൺവെർട്ടർ",
+    "packAlt": "A clear plastic clamshell tray of fresh strawberries, photographed from above on a white studio background.",
+    "thumbAlt": "Fresh strawberry punnet",
+    "foodsCount": "528"
+  },
+  "Tagline": {
+    "eyebrow": "The one sentence version",
+    "body": "Everything below this line is the working out: what we compute, where every number comes from, and what we still cannot do.",
+    "thesis": "ഇന്ന് തിരഞ്ഞെടുപ്പ് പരിചിതമായ ഒരു ഉൽപ്പന്നവുമായി താരതമ്യം ചെയ്താണ്. സ്പെസിഫിക്കേഷൻ കണക്കിന്റെ അടിസ്ഥാനത്തിലായിരിക്കണം."
+  },
+  "Problem": {
+    "eyebrow": "01 · പ്രശ്നം",
+    "title": "പാക്കേജിംഗ് ഊഹത്താൽ തിരഞ്ഞെടുക്കുന്നു. ഭക്ഷണം ഗതാഗതത്തിൽ ചീഞ്ഞുപോകുന്നു.",
+    "lede": "When barrier permeability doesn't match food respiration, moisture and oxygen destroy shelf life in days.",
+    "standardLabel": "Standard",
+    "ldpeDay4": "25µ LDPE · Day 4",
+    "engineeredLabel": "Engineered",
+    "bioBarrierDay28": "Bio-Barrier · Day 28",
+    "stat1Value": "30–40%",
+    "stat1Label": "Perishables lost before mandi",
+    "stat2Value": "₹89,000 Cr",
+    "stat2Label": "Annual food processing loss",
+    "stat3Value": "6 Vectors",
+    "stat3Label": "Moisture, O₂, microbes, texture, shelf life"
+  },
+  "Chain": {
+    "eyebrow": "02 · എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+    "whyStepTwoMatters": "Why step two matters. ",
+    "footerNote": "The requirement is the durable output. A supplier changes, a grade changes, a price changes — a required WVTR does not."
+  },
+  "Calculator": {
+    "title": "ലൈവ് ബാരിയർ സ്പെസിഫിക്കേഷൻ എഞ്ചിൻ",
+    "description": "Move the sliders to compute gas & moisture barrier limits and test film compatibility.",
+    "tag": "സ്ലൈഡറുകൾ നീക്കുക"
+  },
+  "Example": {
+    "eyebrow": "03 · Worked example",
+    "formulaLabel": "The formula, in full",
+    "requirementIs": "Requirement is",
+    "barLengthNote": "Bar length is the margin, on a logarithmic scale.",
+    "vendorRange": "vendor range",
+    "oxygenTitle": "The same arithmetic for oxygen, and you can check it by hand",
+    "step": "Step",
+    "oxygenDisclaimer": "The correlation assumes oxidation is the only end of shelf life, and that the product consumes oxygen immediately so the driving force stays constant. If oxygen builds up in a headspace instead, the model over-predicts. That assumption is stated on every answer that uses it.",
+    "closingNote": "This is the difference a computed requirement makes. A material name would not have told you any of it."
+  },
+  "BarrierRidges": {
+    "tag": "Three measured films",
+    "title": "One line they all miss",
+    "description": "Each ridge is a film measured at 38 °C and 90 % relative humidity. Height is the measured rate from the requirement to the worst film, so taller means more permeable. The dashed line is what the biscuit pack actually needs.",
+    "barrierSpectrum": "Barrier spectrum",
+    "foodPackaging": "Food packaging · measured values",
+    "requirement": "Requirement",
+    "everyFilmAbove": "every film here is above this line",
+    "panelTitle": "Everything on this shelf is above the line.",
+    "panelDescription": "A plain PET film is six to ten times too permeable for that biscuit pack. No lookup table produces this fact. Only the arithmetic does.",
+    "seeCalculation": "See the calculation",
+    "scrollToCompare": "Scroll to compare"
+  },
+  "Conditions": {
+    "eyebrow": "04 · Why conditions matter",
+    "higher": "Higher",
+    "lower": "Lower",
+    "reportedValue": "reported value",
+    "unit": "g/m²/day",
+    "whereFrom": "Where the difference comes from",
+    "tags": [
+      "temperature",
+      "relative humidity",
+      "driving force",
+      "test method"
+    ],
+    "tagsNote": "These four travel with every value in the database, as required fields. A value without them is rejected rather than stored."
+  },
+  "Provenance": {
+    "eyebrow": "05 · Where the numbers come from",
+    "level": "Level",
+    "whatYouSee": "what you see",
+    "howLabelled": "How each input is labelled",
+    "labelsNote": "A measurement and an estimate never look alike in an answer. That distinction is the whole reason the labelling exists."
+  },
+  "Sensitivity": {
+    "eyebrow": "06 · Sensitivity",
+    "weightLabel": "Weight given to water vapour resistance",
+    "flipsHere": "flips here",
+    "sliderAriaLabel": "Change the weight given to water vapour resistance",
+    "lessWeight": "less weight on moisture",
+    "moreWeight": "more weight on moisture",
+    "topRanked": "Top ranked material",
+    "changed": "changed",
+    "stable": "stable",
+    "flipWarning": "Reducing the water vapour weight by {criticality}% flips the top pick from {baseline} to {flipped}. The system returns this figure on every recommendation.",
+    "fourMethods": "Four documented methods, aggregated",
+    "disagrees": "disagrees",
+    "final": "final",
+    "whichInput": "Which input decides the answer"
+  },
+  "Refusal": {
+    "eyebrow": "07 · Saying no",
+    "whatMostReturn": "What most tools return",
+    "whatThisReturns": "What this system returns",
+    "everyOutcome": "Every possible outcome",
+    "refusalNote": "A refusal is a successful response, not a failed request. Six of these are refusals and three are input errors, and they are handled differently on purpose."
+  },
+  "Personas": {
+    "eyebrow": "08 · Who it is for",
+    "canTellUs": "What you can tell us",
+    "mightBeMissing": "What might be missing",
+    "getAnyway": "What you get anyway",
+    "footerNote": "The four groups differ in what they can supply, so they hit different screens. The design goal is that nobody reaches a dead end without being told what to do next."
+  },
+  "Coverage": {
+    "eyebrow": "09 · The evidence base",
+    "correctnessLabel": "How correctness is shown",
+    "correctnessBody": "There is no accuracy percentage anywhere in this project, because the problem statement specifies no metric and there is no classifier here. Correctness is demonstrated by reproducing nine published results, each with an expected value and a stated tolerance.",
+    "notHereLabel": "What is deliberately not here",
+    "notHereBody": "No synthetic property values. No interpolated numbers presented as measured. No accuracy figure for a system that has not been built. Machine learning appears only where it estimates a missing value, and it is always labelled as an estimate with its model and interval attached."
+  },
+  "Limits": {
+    "eyebrow": "10 · Limits",
+    "whatWeClaim": "What we claim",
+    "whatWeDoNotClaim": "What we do not claim",
+    "nineLimits": "The nine limits, itemised",
+    "nineLimitsNote": "Every one of these is stated in the output, at the point of use.",
+    "disclaimerFooter": "A demonstration that refuses correctly on an unsupported commodity is more convincing than one that answers everywhere."
+  },
+  "Questions": {
+    "eyebrow": "11 · Questions",
+    "faqLede": "The eight we expect most often, answered in the same words we would use on a stand.",
+    "glossaryLabel": "Plain words for the jargon"
+  },
+  "Closing": {
+    "decisionSupport": "decision support",
+    "platformModules": "Platform Modules",
+    "interactiveCalculator": "Interactive Calculator",
+    "spoilageProblem": "01 · Spoilage Problem",
+    "howPermeability": "02 · How Permeability Works",
+    "strawberryProof": "Strawberry Proof Case",
+    "barrierRidgeCurves": "Barrier Ridge Curves",
+    "scienceStandards": "Science & Standards",
+    "storageRespiration": "Storage & Respiration",
+    "sensitivityAnalysis": "Sensitivity Analysis",
+    "refusalContract": "Refusal Contract (R-01..09)",
+    "foodsCovered": "528 Foods Covered",
+    "glossaryFaq": "Glossary & FAQ",
+    "verificationAccess": "Verification & Access",
+    "verificationNote": "Derived from ASTM F1249/D3985 test methods. Zero black-box guesswork.",
+    "launchPlatform": "പ്ലാറ്റ്‌ഫോം ആരംഭിക്കുക",
+    "brandDescription": "Deterministic decision support for food barrier packaging. Compute WVTR, OTR, and shelf-life constraints from published empirical standards.",
+    "sihPlatform": "SIH26236 Solution Platform",
+    "deterministicOffline": "Deterministic & Offline-Ready",
+    "builtForSIH": "Built for SIH26236 Problem Statement",
+    "signIn": "സൈൻ ഇൻ",
+    "backToTop": "മുകളിലേക്ക് പോകുക"
+  },
+  "Content": {
+    "project": {
+      "tagline": "From a food commodity and a storage condition to a packaging specification",
+      "thesis": "Selection today runs on analogy to a familiar product. The specification should run on arithmetic.",
+      "subtitle": "An intelligent packaging recommendation system for SIH26236"
+    },
+    "chain": {
+      "heading": "What the system does, in four steps",
+      "lede": "Nothing here is a lookup table. Each step is computed from the one before it, and the arithmetic is shown to you.",
+      "steps": [
+        {
+          "n": "01",
+          "title": "Your product and your storage",
+          "plain": "You tell us the food, the target shelf life, and the temperature and humidity it will be kept at."
+        },
+        {
+          "n": "02",
+          "title": "The required specification",
+          "plain": "We calculate the maximum amount of moisture and oxygen the packaging may let through. This is the real answer — it works with any supplier."
+        },
+        {
+          "n": "03",
+          "title": "Which materials can deliver it",
+          "plain": "Every material in the database is tested against that ceiling. Ones that cannot do it are removed and told why, with the size of the gap."
+        },
+        {
+          "n": "04",
+          "title": "A ranked shortlist and a structure",
+          "plain": "The survivors are ranked by four documented methods. Then a layer structure and thickness is assembled, and we name which layer does the work."
+        }
+      ],
+      "gapNote": "Today these two halves live in separate literatures. The physics papers work out what a film must do, assuming you already chose it. The selection papers rank materials, assuming you already know the requirement. The step in the middle — going from your product to the requirement — is the part that was missing."
+    },
+    "arithmetic": {
+      "heading": "The whole calculation, on one screen",
+      "lede": "This is the moisture example from the documentation. You can check it with a calculator.",
+      "product": "200 g biscuit pack · 2 % to 4 % moisture · 180 days · 437 cm² of film",
+      "formula": "required WVTR = product mass × (critical moisture − initial moisture) ÷ (film area × shelf life)",
+      "steps": [
+        {
+          "label": "Moisture the product may take in",
+          "work": "200 g × (4 % − 2 %)"
+        },
+        {
+          "label": "Film area",
+          "work": "437 cm²"
+        },
+        {
+          "label": "Target shelf life",
+          "work": "given"
+        },
+        {
+          "label": "Required WVTR",
+          "work": "4.0 ÷ (0.0437 × 180)"
+        }
+      ],
+      "verdict": {
+        "heading": "Now test ordinary Indian packaging films against it",
+        "punchline": "A plain PET film is six to ten times too permeable for that biscuit pack. No lookup table produces this fact. Only the arithmetic does."
+      }
+    },
+    "conditions": {
+      "heading": "Why we ask for the temperature and humidity",
+      "lede": "Two credible, published values for the same polymer at the same thickness disagree by more than a factor of four. Here is why that happens and why it matters to you.",
+      "pair": {
+        "label": "LDPE film, 40 µm thick",
+        "a": {
+          "source": "Measured to ASTM E96",
+          "condition": "38 °C, 90 % relative humidity"
+        },
+        "b": {
+          "source": "National laboratory report",
+          "condition": "25 °C, saturated vapour basis"
+        }
+      },
+      "causes": [
+        {
+          "label": "Different driving force",
+          "plain": "The water vapour pressure pushing through the film was different in the two tests."
+        },
+        {
+          "label": "Different temperature",
+          "plain": "Warmer film lets more through. Thirteen degrees changes the answer substantially."
+        }
+      ],
+      "conclusion": "So every value in the database carries its temperature, its humidity and its driving force as required fields. Not because it is tidy — because without them the system is wrong by a factor of four on the most common polymer."
+    },
+    "provenance": {
+      "heading": "Every number can be traced back",
+      "lede": "Click any value in this system and it opens up. Here is the chain for one real requirement.",
+      "chain": [
+        {
+          "level": "The value you see",
+          "detail": "0.51 g/m²/day · required ceiling · 2 significant figures"
+        },
+        {
+          "level": "The formula that produced it",
+          "detail": "PHYSICS_SPEC §2.2 — moisture mass balance"
+        },
+        {
+          "level": "Every input, labelled",
+          "detail": "product mass 200 g · initial moisture 0.02 g/g · critical moisture 0.04 g/g · area 0.0437 m² · shelf life 180 days"
+        },
+        {
+          "level": "Where each input came from",
+          "detail": "request · user supplied · literature (source R03) · request · request"
+        },
+        {
+          "level": "The source record behind it",
+          "detail": "citation · table or equation · grade A/B/C · file checksum"
+        }
+      ],
+      "rule": "The point of the tool is that you can recompute the answer. Showing you 0.51 without showing you the inputs throws away the reason to trust it.",
+      "badges": [
+        {
+          "label": "Measured",
+          "plain": "Taken from a laboratory measurement"
+        },
+        {
+          "label": "Estimated",
+          "plain": "Produced by a model, shown with its uncertainty"
+        },
+        {
+          "label": "Your input",
+          "plain": "You supplied this value"
+        },
+        {
+          "label": "Literature",
+          "plain": "Published value for this commodity"
+        }
+      ]
+    },
+    "sensitivity": {
+      "heading": "Which of your numbers decides the answer",
+      "lede": "This is the first question a packaging engineer asks, and no product returns it. Drag the slider and watch the recommendation change.",
+      "note": "One method disagrees, and our output shows it. Averaging the dissent away would hide the fact that the answer depends on the method — and on the weights.",
+      "survival": {
+        "heading": "Does the top pick survive re-weighting?",
+        "body": "If it does not, the response says so. A recommendation whose winner changes when the weights move is a statement about the weights, not about the material."
+      }
+    },
+    "refusal": {
+      "heading": "When we cannot answer, we say so",
+      "lede": "The people this tool is built for are the people least likely to know their product's critical moisture content. So the interesting case is the one where the system cannot compute an answer.",
+      "claim": "We refuse, and we name the measurement that would unblock it.",
+      "bad": {
+        "note": "This teaches the user nothing."
+      },
+      "good": {
+        "status": "R-02 · a required product value is missing",
+        "fields": [
+          {
+            "key": "What is missing",
+            "value": "The moisture level at which the product fails"
+          },
+          {
+            "key": "Why it is needed",
+            "value": "For a dry, low fat product the shelf life is limited by moisture gain. How much moisture the product can absorb before quality fails sets the ceiling on the film."
+          },
+          {
+            "key": "How to supply it",
+            "value": "A moisture sorption isotherm test at the storage temperature gives it directly. A published value for the same commodity also works."
+          },
+          {
+            "key": "What it would unblock",
+            "value": "The moisture limited shelf life calculation"
+          },
+          {
+            "key": "What was not assumed",
+            "value": "No default moisture value was substituted. No property was estimated."
+          },
+          {
+            "key": "What can still be computed",
+            "value": "The oxygen limited shelf life can be worked out if you supply an oxygen tolerance."
+          }
+        ]
+      },
+      "states": [
+        {
+          "code": "R-01",
+          "label": "Answer produced"
+        },
+        {
+          "code": "R-02",
+          "label": "A product value is missing"
+        },
+        {
+          "code": "R-03",
+          "label": "No respiration data for this produce"
+        },
+        {
+          "code": "R-04",
+          "label": "No material meets the requirement"
+        },
+        {
+          "code": "R-05",
+          "label": "Material property missing at this condition"
+        },
+        {
+          "code": "R-06",
+          "label": "Two requirements cannot both hold"
+        },
+        {
+          "code": "R-07",
+          "label": "A value is outside its possible range"
+        },
+        {
+          "code": "R-08",
+          "label": "A value has no unit, or is impossible"
+        },
+        {
+          "code": "R-09",
+          "label": "A formula would be used outside its tested range"
+        }
+      ],
+      "why": [
+        "A made up default here is a confident, specific, wrong number handed to somebody who cannot detect it.",
+        "Counting refusals tells us which measurement to go and find next. It turns our data gaps into a to do list instead of a hidden weakness."
+      ]
+    },
+    "personas": {
+      "heading": "Built for four kinds of user",
+      "lede": "These groups can supply different amounts of information. The system is designed to be useful at every level, including when you can supply very little.",
+      "items": [
+        {
+          "who": "Small food business or startup",
+          "can": "The product, the shelf life you want, the storage temperature",
+          "gap": "You may not know the moisture level at which your product fails",
+          "help": "You get told exactly which measurement is missing, why it matters, and what it would unlock. You are not given a guess."
+        },
+        {
+          "who": "Farmer or producer group",
+          "can": "The crop, the storage temperature",
+          "gap": "Respiration rate is usually unknown",
+          "help": "Where a published source defines a class for that crop, a class value is offered — and clearly labelled as a class value, never as your measurement."
+        },
+        {
+          "who": "Researcher",
+          "can": "Everything, including overrides",
+          "gap": "None",
+          "help": "The full derivation is returned: the formula, every input, where each came from, and the result before rounding."
+        },
+        {
+          "who": "Packaging converter or supplier",
+          "can": "Film data, thickness options",
+          "gap": "Property rows may not exist at the required condition",
+          "help": "Values without a stated test method and test conditions are rejected. You are told which rows to supply and at what conditions."
+        }
+      ]
+    },
+    "coverage": {
+      "heading": "What is behind the answers",
+      "lede": "These are measured facts about the evidence base, not performance claims.",
+      "stats": [
+        {
+          "label": "food components",
+          "detail": "Indian Food Composition Tables, archived"
+        },
+        {
+          "label": "foods covered",
+          "detail": "Same source"
+        },
+        {
+          "label": "sources archived",
+          "detail": "Checksum verified, access status recorded"
+        },
+        {
+          "label": "results reproduced",
+          "detail": "Each with an expected value and tolerance"
+        },
+        {
+          "label": "material families",
+          "detail": "All named in the problem statement"
+        },
+        {
+          "label": "numbered requirements",
+          "detail": "20 functional, 14 non functional"
+        },
+        {
+          "label": "documented limits",
+          "detail": "Stated on this page, not hidden"
+        },
+        {
+          "label": "selection methods",
+          "detail": "Aggregated by degree of membership"
+        }
+      ]
+    },
+    "limits": {
+      "heading": "What this cannot do",
+      "lede": "A tool that hides its limits cannot be checked. These are ours, and they are on the front page rather than in a footnote.",
+      "claimed": [
+        "The required WVTR and OTR are computed from your product, and the arithmetic reproduces a published correlation.",
+        "A ranked shortlist across all seven material families the problem statement names.",
+        "A fresh produce equilibrium prediction that is checked against a measured value.",
+        "A rank sensitivity figure, and the name of the binding constraint."
+      ],
+      "notClaimed": [
+        "That a packaged product will last as predicted. No physical testing was done.",
+        "That the property values match the specific film you will buy.",
+        "Behaviour at humidities or temperatures outside the archived data.",
+        "A life cycle assessment, or a food contact clearance."
+      ],
+      "items": [
+        {
+          "id": "L-1",
+          "title": "Detailed property data covers three polymers",
+          "plain": "LDPE is fully covered. Six of the seven families the problem statement names are partial, and each one carries a completeness flag you will see on screen."
+        },
+        {
+          "id": "L-2",
+          "title": "Values exist at a few temperatures, not as a curve",
+          "plain": "Results between the two measured temperatures are reasonable. Beyond them we say we are extrapolating. Humidity dependence is not modelled at all, and we say that rather than guess it."
+        },
+        {
+          "id": "L-3",
+          "title": "Product properties exist for a handful of foods",
+          "plain": "This is our largest limit, and it is exactly why the refusal screens exist. We would rather ask than invent."
+        },
+        {
+          "id": "L-4",
+          "title": "Respiration data is for one crop",
+          "plain": "The fresh produce path is fully demonstrated for guava and parameterised for nothing else."
+        },
+        {
+          "id": "L-5",
+          "title": "Tiny holes and defects are not modelled",
+          "plain": "A single pinhole can let through more than a good film blocks. For high barrier recommendations, treat the prediction as an upper bound."
+        },
+        {
+          "id": "L-6",
+          "title": "Cost data is not in the sources we hold",
+          "plain": "Cost is entered by hand with a date and a named source. We will not tell you what something costs."
+        },
+        {
+          "id": "L-7",
+          "title": "Sustainability is a family level rating",
+          "plain": "A published five point grading scale, with its basis stated. On a biobased film it is a five. That is a rating, not an environmental assessment."
+        },
+        {
+          "id": "L-8",
+          "title": "Validation is arithmetic, not physical testing",
+          "plain": "No film was measured and no package was stored during this project. We state that plainly."
+        },
+        {
+          "id": "L-9",
+          "title": "No food contact clearance",
+          "plain": "Food contact approval depends on the grade, the migration testing and your jurisdiction. We flag the constraint and name the regime. We do not clear a material."
+        }
+      ],
+      "disclaimer": "Values shown are published figures at the stated test conditions. They are not measurements of your actual film."
+    },
+    "faq": {
+      "heading": "Questions we expect",
+      "items": [
+        {
+          "q": "Where is the accuracy percentage?",
+          "a": "There is no classifier here, this is a calculation, and the problem statement specifies no metric. Correctness is demonstrated by reproducing published results: nine targets, each with an expected value and a stated tolerance."
+        },
+        {
+          "q": "Where is the machine learning?",
+          "a": "In two slots behind the calculation core: estimating a missing product property or film property. It is always returned as a labelled estimate with its model and its uncertainty. It is not in the decision path, because a learned answer cannot be recomputed by you."
+        },
+        {
+          "q": "Isn't this just a lookup table?",
+          "a": "No. A lookup table returns a film for a food. This returns the requirement the film has to meet, computed from your shelf life, your pack area, your product mass and your storage conditions. Change any one of those and the requirement changes."
+        },
+        {
+          "q": "What if I don't know my critical moisture content?",
+          "a": "The system refuses, tells you why that value decides the answer, and tells you that a moisture sorption test supplies it. We do not guess it."
+        },
+        {
+          "q": "Why is there data for only a few plastics?",
+          "a": "Because a value without a stated test method and test conditions is not usable. Two credible published values for the same polymer differ by 4.2 times. We would rather flag the gap than import a supplier number and call it measured."
+        },
+        {
+          "q": "Can it tell me which film to buy?",
+          "a": "It tells you the specification to buy to. The commercial decision stays with you, and saying so is more useful than pretending otherwise."
+        },
+        {
+          "q": "Does it work without internet?",
+          "a": "Yes. The data is local and there is no network dependency when you make a request. That is also what makes the answer reproducible."
+        },
+        {
+          "q": "What is the single best thing about it?",
+          "a": "You can check the answer. Every number comes with its formula and its inputs, so a recommendation can be recomputed by hand, or by a second supplier."
+        }
+      ]
+    },
+    "closing": {
+      "heading": "Try it with your own product",
+      "lede": "Bring whatever you know. We will tell you the requirement, and if we need one more measurement from you, we will say which one and why.",
+      "primary": "Work out my requirement",
+      "secondary": "Read the refusal examples"
+    },
+    "glossary": [
+      {
+        "term": "WVTR",
+        "plain": "How much water vapour passes through the film"
+      },
+      {
+        "term": "OTR",
+        "plain": "How much oxygen passes through the film"
+      },
+      {
+        "term": "CTR",
+        "plain": "How much carbon dioxide passes through the film"
+      },
+      {
+        "term": "Barrier",
+        "plain": "How well the film keeps air and moisture out"
+      },
+      {
+        "term": "Requirement",
+        "plain": "What the packaging has to achieve for your product"
+      },
+      {
+        "term": "Shelf life",
+        "plain": "How long the food stays good"
+      },
+      {
+        "term": "Sorption isotherm",
+        "plain": "A laboratory test showing how much moisture a food absorbs at a given humidity"
+      }
+    ]
+  },
+  "Login": {
+    "createAccount": "അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+    "welcomeBack": "വീണ്ടും സ്വാഗതം",
+    "haveAccount": "ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ?",
+    "logIn": "ലോഗിൻ ചെയ്യുക",
+    "noAccount": "അക്കൗണ്ട് ഇല്ലേ?",
+    "signUp": "സൈൻ അപ്പ് ചെയ്യുക",
+    "firstName": "ആദ്യ നാമം",
+    "lastName": "അവസാന നാമം",
+    "emailAddress": "ഇമെയിൽ വിലാസം",
+    "password": "പാസ്‌വേഡ്",
+    "createPassword": "പാസ്‌വേഡ് സൃഷ്ടിക്കുക (കുറഞ്ഞത് 6 അക്ഷരം)",
+    "hidePassword": "പാസ്‌വേഡ് മറയ്ക്കുക",
+    "showPassword": "പാസ്‌വേഡ് കാണിക്കുക",
+    "agreeTo": "ഞാൻ സമ്മതിക്കുന്നു",
+    "terms": "നിബന്ധനകൾ",
+    "rememberMe": "എന്നെ ഓർത്തിരിക്കുക",
+    "forgotPassword": "പാസ്‌വേഡ് മറന്നോ?",
+    "authenticating": "ആധികാരികത പരിശോധിക്കുന്നു…",
+    "orRegister": "അല്ലെങ്കിൽ ഇതുവഴി രജിസ്റ്റർ ചെയ്യുക",
+    "orSignIn": "അല്ലെങ്കിൽ ഇതുവഴി സൈൻ ഇൻ ചെയ്യുക",
+    "demoCredentials": "ഡെമോ വിവരങ്ങൾ",
+    "footer": "സൈൻ അപ്പ് ചെയ്യുന്നതിലൂടെ നിങ്ങൾ ഞങ്ങളുടെ സേവന നിബന്ധനകളും സ്വകാര്യതാ നയവും അംഗീകരിക്കുന്നു.",
+    "goToSlide": "സ്ലൈഡിലേക്ക് പോകുക",
+    "backToHome": "ഹോമിലേക്ക്"
+  },
+  "Dashboard": {
+    "steps": {
+      "commodity": "ഭക്ഷ്യ വസ്തു",
+      "storage": "സംഭരണം",
+      "package": "പാക്കേജിംഗ്",
+      "preferences": "മുൻഗണനകൾ"
+    },
+    "commodity": {
+      "label": "ഭക്ഷ്യ വസ്തു",
+      "searchHint": "ഇംഗ്ലീഷ് അല്ലെങ്കിൽ മലയാളത്തിൽ തിരയുക — “കദളി” അല്ലെങ്കിൽ “biscuit” ശ്രമിക്കുക",
+      "searchPlaceholder": "ഭക്ഷ്യ വസ്തു തിരയുക…",
+      "change": "മാറ്റുക",
+      "noMatch": "പട്ടികയിൽ ഇല്ല — “snack” പോലുള്ള വിഭാഗം ശ്രമിക്കുക",
+      "validated": "സാധുത പരിശോധിച്ചത്",
+      "onFile": "ഈർപ്പവും കൊഴുപ്പും രേഖപ്പെടുത്തി",
+      "respiring": "ശ്വസിക്കുന്നു"
+    },
+    "fields": {
+      "moisture": "ഈർപ്പം",
+      "fat": "കൊഴുപ്പ് / എണ്ണ",
+      "respiration": "ശ്വസന നിരക്ക്",
+      "criticalMoisture": "നിർണായക ഈർപ്പം",
+      "shelfLife": "ഷെൽഫ് ലൈഫ്",
+      "storageTemp": "സംഭരണ താപനില",
+      "relativeHumidity": "ആപേക്ഷിക ഈർപ്പം",
+      "storageType": "സംഭരണ തരം",
+      "transport": "ഗതാഗത സമയം",
+      "fillWeight": "നിറയ്ക്കൽ ഭാരം",
+      "permeableArea": "തുളച്ചുകടക്കുന്ന വിസ്തീർണ്ണം",
+      "freeVolume": "സ്വതന്ത്ര വ്യാപ്തം",
+      "prioritise": "മുൻഗണന നൽകുക",
+      "perforation": "സൂക്ഷ്മ-ദ്വാരം അനുവദനീയം"
+    },
+    "nav": {
+      "back": "പിന്നിലേക്ക്",
+      "continue": "തുടരുക",
+      "review": "അഭ്യർത്ഥന അവലോകനം ചെയ്യുക",
+      "savedAsYouType": "ടൈപ്പ് ചെയ്യുമ്പോൾ തന്നെ സംരക്ഷിക്കുന്നു"
+    },
+    "hints": {
+      "commodity": "പേരിലൂടെ ഏത് ഭക്ഷ്യ വസ്തുവും തിരയുക. ഘടന മൂല്യങ്ങൾ IFCT 2017 പട്ടികയിൽ നിന്നാണ്; മികച്ച സംഖ്യകൾ ഉണ്ടെങ്കിൽ തിരുത്താവുന്നതാണ്.",
+      "storage": "എത്ര കാലം, എവിടെ? ഇവയാണ് ആവശ്യകത നിർണ്ണയിക്കുന്നത്: ഷെൽഫ് ലൈഫ്, താപനില, ഈർപ്പം, ഗതാഗത സമയം.",
+      "package": "തടസ്സങ്ങൾ പ്രവർത്തിക്കുന്ന പാക്കിന്റെ ജ്യാമിതി, എഞ്ചിൻ പ്രതീക്ഷിക്കുന്ന ഏകകങ്ങളിൽ.",
+      "preferences": "നിങ്ങൾക്ക് എന്താണ് പ്രധാനം? ഇവിടെ ഓരോന്നിനും ഒരു സ്ഥിരസ്ഥിതിയുണ്ട്."
+    }
+  }
+}

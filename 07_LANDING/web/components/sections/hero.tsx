@@ -9,10 +9,11 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { Tag } from "@/components/ui/tag";
-import { hero, project } from "@/lib/content";
+import { project } from "@/lib/content";
 import { CircleCheck, Factory, Layers, Microscope, Tractor } from "@/components/ui/icon";
 import { FLUID } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
@@ -70,15 +71,9 @@ function Drift({
 /* Content                                                                     */
 /* -------------------------------------------------------------------------- */
 
-const HEADLINE = ["One number", "your pack", "must meet", "before you", "buy a roll"];
-
 /** The four people this tool is for, in the order the page argues for them. */
-const audiences = [
-  { Icon: Tractor, label: "Farmer" },
-  { Icon: Factory, label: "Small producer" },
-  { Icon: Microscope, label: "Researcher" },
-  { Icon: Layers, label: "Converter" },
-];
+const audienceIcons = [Tractor, Factory, Microscope, Layers];
+const audienceKeys = ["farmer", "smallProducer", "researcher", "converter"] as const;
 
 
 
@@ -93,6 +88,9 @@ const PACK_POSITION = "50% 53%";
 /* -------------------------------------------------------------------------- */
 
 export function Hero() {
+  const t = useTranslations("Hero");
+  const headline = [0,1,2,3,4].map(i => t(`headline.${i}`));
+  const audiences = audienceKeys.map((key, i) => ({ Icon: audienceIcons[i], label: t(key) }));
   const stage = React.useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: stage,
@@ -124,7 +122,7 @@ export function Hero() {
           >
             <StackedHeadline />
             <p className="mt-3.5 text-[12px] leading-relaxed text-fg/80 sm:text-[12.5px]">
-              Fresh strawberries continue respiring after harvest. In standard barrier film, condensation or anaerobic fermentation destroys the punnet in 48 hours.
+              {t("description")}
             </p>
           </Drift>
 
@@ -150,7 +148,7 @@ export function Hero() {
                   src="/hero-strawberry.avif"
                   width={776}
                   height={947}
-                  alt="A clear plastic clamshell tray of fresh strawberries, photographed from above on a white studio background."
+                  alt={t("packAlt")}
                   className="absolute inset-0 h-full w-full object-cover mix-blend-multiply"
                   style={{ objectPosition: PACK_POSITION }}
                 />
@@ -171,17 +169,19 @@ export function Hero() {
                   src="/hero-strawberry.avif"
                   width={776}
                   height={947}
-                  alt="Fresh strawberry punnet"
+                  alt={t("thumbAlt")}
                   aria-hidden
                   className="h-[5.5rem] w-full object-cover mix-blend-multiply lg:h-[6.5rem]"
                   style={{ objectPosition: THUMB_POSITION }}
                 />
               </div>
               <div className="mt-3 text-center">
-                <span className="tag text-accent font-medium">Fresh Commodity</span>
+                <span className="tag text-accent font-medium">{t("freshCommodity")}</span>
                 <p className="mt-1 text-[12px] leading-snug text-balance text-fg-muted">
-                  A 250 g strawberry pack needs micro-perforated film with <span className="num font-semibold text-accent">&gt;3,200</span>{" "}
-                  <span className="num">cm³/m²/day</span> OTR & anti-fog to prevent condensation rot.
+                  {t.rich("thumbDescription", {
+                    span: (chunks) => <span className="num font-semibold text-accent">{chunks}</span>,
+                    unit: (chunks) => <span className="num">{chunks}</span>
+                  })}
                 </p>
               </div>
             </div>
@@ -192,8 +192,8 @@ export function Hero() {
             aria-hidden
             className="pointer-events-none mt-10 flex select-none items-end justify-between lg:contents"
           >
-            <GiantWord progress={progress} word="Specify" distance={16} side="left" />
-            <GiantWord progress={progress} word="Barrier" distance={26} side="right" />
+            <GiantWord progress={progress} word={t("specifyWord")} distance={16} side="left" />
+            <GiantWord progress={progress} word={t("barrierWord")} distance={26} side="right" />
           </div>
 
           {/* What is behind the answers, and the one thing to do next. */}
@@ -221,15 +221,15 @@ export function Hero() {
                 ))}
               </ul>
 
-              <p className="num mt-3 text-3xl font-semibold tracking-tight text-fg">528</p>
+              <p className="num mt-3 text-3xl font-semibold tracking-tight text-fg">{t("foodsCount")}</p>
               <p className="mt-1 text-[12.5px] leading-snug text-fg-muted">
-                Foods covered, from an archived national table.
+                {t("foodsCovered")}
               </p>
 
               <div className="mt-3 flex items-start gap-2 border-t border-line pt-3">
                 <CircleCheck size={13} className="mt-0.5 shrink-0 text-ok" />
                 <span className="text-[12px] leading-snug font-medium text-fg">
-                  A farmer and a converter get the same arithmetic
+                  {t("sameArithmetic")}
                 </span>
               </div>
             </div>
@@ -238,10 +238,10 @@ export function Hero() {
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 w-full lg:contents">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto lg:absolute lg:bottom-[7%] lg:left-1/2 lg:-translate-x-1/2 lg:z-30">
               <Button href="/login" size="lg" showArrow className="w-full sm:w-auto">
-                Launch Platform
+                {t("launchPlatform")}
               </Button>
               <Button href="#calculator" variant="secondary" size="lg" className="w-full sm:w-auto">
-                Try Live Demo
+                {t("tryLiveDemo")}
               </Button>
             </div>
           </div>
@@ -304,10 +304,12 @@ function GiantWord({
  */
 function StackedHeadline() {
   const reduced = useReducedMotion();
+  const t = useTranslations("Hero");
+  const lines = [0,1,2,3,4].map(i => t(`headline.${i}`));
 
   return (
     <h1 className="mt-3.5 text-[1.4rem] font-bold uppercase leading-[1.06] tracking-[-0.02em] text-fg sm:text-[1.6rem] lg:text-[1.85rem]">
-      {HEADLINE.map((line, index) =>
+      {lines.map((line, index) =>
         reduced ? (
           <span key={line} className="block">
             {line}

@@ -3,21 +3,24 @@
 import * as React from "react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
+import { useTranslations } from "next-intl";
 import { Factory, Layers, Microscope, Tractor } from "@/components/ui/icon";
-import { personas } from "@/lib/content";
+import { useContent } from "@/lib/use-content";
 
 const icons = [Factory, Tractor, Microscope, Layers];
 
 const rows = [
-  { key: "What you can tell us", field: "can" as const },
-  { key: "What might be missing", field: "gap" as const },
-  { key: "What you get anyway", field: "help" as const },
+  { key: "canTellUs" as const, field: "can" as const },
+  { key: "mightBeMissing" as const, field: "gap" as const },
+  { key: "getAnyway" as const, field: "help" as const },
 ];
 
 export function Personas() {
+  const t = useTranslations("Personas");
+  const { personas } = useContent();
   return (
     <Section id="personas" className="border-y border-line bg-bg-subtle">
-      <SectionHeading eyebrow="08 · Who it is for" title={personas.heading} lede={personas.lede} />
+      <SectionHeading eyebrow={t("eyebrow")} title={personas.heading} lede={personas.lede} />
 
       <Stagger className="mt-12 grid gap-5 sm:grid-cols-2" step={0.09}>
         {personas.items.map((persona, index) => {
@@ -36,7 +39,7 @@ export function Personas() {
                   {rows.map((row) => (
                     <div key={row.key} className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-3">
                       <dt className="text-[11px] leading-snug tracking-wide text-fg-subtle uppercase">
-                        {row.key}
+                        {t(row.key)}
                       </dt>
                       <dd className="text-[13px] leading-relaxed text-fg-muted">
                         {persona[row.field]}
@@ -51,8 +54,7 @@ export function Personas() {
       </Stagger>
 
       <p className="mt-6 text-[13px] leading-relaxed text-fg-subtle">
-        The four groups differ in what they can supply, so they hit different screens. The design
-        goal is that nobody reaches a dead end without being told what to do next.
+        {t("footerNote")}
       </p>
     </Section>
   );
