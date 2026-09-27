@@ -19,6 +19,7 @@ import {
   type CommodityCategory,
 } from "@/lib/commodities";
 import { commodityImageSrc } from "@/lib/image-source";
+import { loadMarketIndex, marketSubtitle, searchMarket, type MarketProduct } from "@/lib/market-index";
 import type { RecommendRequest } from "@/lib/api";
 import { Check, Sprout, Thermometer, Layers, Gauge } from "@/components/ui/icon";
 
@@ -96,6 +97,30 @@ const STEP_HINTS: Record<string, string> = {
 /* Commodity combobox — search with thumbnails, keyboard navigation           */
 /* ------------------------------------------------------------------------- */
 
+/* ------------------------------------------------------------------------- */
+/* Selection model — a catalogue commodity or a retail SKU from the market    */
+/* ------------------------------------------------------------------------- */
+
+/** A picked row, whichever catalogue it came from. `market:` prefix = OFF SKU. */
+type Picked =
+  | { kind: "catalogue"; id: string; row: Commodity }
+  | { kind: "market"; code: string; row: MarketProduct };
+
+function resolvePicked(value: string, market: MarketProduct[] | null): Picked | null {
+  if (!value) return null;
+  if (value.startsWith("market:")) {
+    const code = value.slice("market:".length);
+    const row = market?.find((product) => product.code === code);
+    return row ? { kind: "market", code, row } : null;
+  }
+  const row = findCommodityById(value);
+  return row ? { kind: "catalogue", id: value, row } : null;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Commodity combobox — search with thumbnails, keyboard navigation           */
+/* ------------------------------------------------------------------------- */
+
 function CommodityCombobox({
   value,
   onChange,
@@ -107,11 +132,27 @@ function CommodityCombobox({
   const [open, setOpen] = React.useState(false);
   const [highlight, setHighlight] = React.useState(0);
   const boxRef = React.useRef<HTMLDivElement>(null);
+  const [marketIndex, setMarketIndex] = React.useState<Awaited<ReturnType<typeof loadMarketIndex>> | null>(null);
 
-  const selected = value ? findCommodityById(value) : undefined;
-  const results = React.useMemo(
-    () => (query.trim() ? searchCommodities(query, 8) : COMMODITIES.slice(0, 8)),
+  // The market index is fetched lazily on first open: the wizard must not pay
+  // the ~2.9 MB cost before the user asks for it, and a localStorage-restored
+  // market selection needs it to render its row.
+  React.useEffect(() => {
+    if (!open || marketIndex) return;
+    loadMarketIndex().then(setMarketIndex).catch(() => setMarketIndex(null));
+  }, [open, marketIndex]);
+
+  const picked = resolvePicked(value, marketIndex?.entries ?? null);
+  const selected = picked?.kind === "catalogue" ? picked.row : undefined;
+  const selectedMarket = picked?.kind === "market" ? picked.row : undefined;
+
+  const catalogueResults = React.useMemo(
+    () => (query.trim() ? searchCommodities(query, 4) : COMMODITIES.slice(0, 4)),
     [query],
+  );
+  const marketResults = React.useMemo(
+    () => (marketIndex ? searchMarket(marketIndex, query, 10) : []),
+    [marketIndex, query],
   );
 
   React.useEffect(() => {
@@ -122,11 +163,17 @@ function CommodityCombobox({
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  const pick = (row: Commodity) => {
-    onChange(row.id);
-    setQuery("");
-    setOpen(false);
-  };
+  /** Keyboard list order: catalogue rows first, then market rows. */
+  const flatResults: { key: string; pick: () => void }[] = [
+    ...catalogueResults.map((row) => ({
+      key: row.id,
+      pick: () => { onChange(row.id); setQuery(""); setOpen(false); },
+    })),
+    ...marketResults.map((row) => ({
+      key: `market:${row.code}`,
+      pick: () => { onChange(`market:${row.code}`); setQuery(""); setOpen(false); },
+    })),
+  ];
 
   return (
     <div ref={boxRef} className="relative flex flex-col gap-2">
@@ -137,16 +184,28 @@ function CommodityCombobox({
         </span>
       </label>
       <div className="relative">
-        {selected && !open ? (
+        {picked && !open ? (
           <div className="flex items-center gap-3 rounded-lg border border-accent/50 bg-accent-soft p-2">
             <Thumb
-              src={commodityImageSrc(selected.id, selected.name, 36)}
-              alt={selected.name}
+              src={
+                selected
+                  ? commodityImageSrc(selected.id, selected.name, 36)
+                  : (selectedMarket?.image ?? null)
+              }
+              alt={selected?.name ?? selectedMarket?.name ?? ""}
               size={36}
             />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-fg">{selected.name}</p>
-              <p className="truncate text-[11px] text-fg-subtle">{commoditySubtitle(selected)}</p>
+              <p className="truncate text-[13px] font-semibold text-fg">
+                {selected?.name ?? selectedMarket?.name}
+              </p>
+              <p className="truncate text-[11px] text-fg-subtle">
+                {selected
+                  ? commoditySubtitle(selected)
+                  : selectedMarket
+                    ? `${marketSubtitle(selectedMarket)} · from the market catalogue`
+                    : ""}
+              </p>
             </div>
             <button
               type="button"
@@ -175,13 +234,13 @@ function CommodityCombobox({
             onKeyDown={(event) => {
               if (event.key === "ArrowDown") {
                 event.preventDefault();
-                setHighlight((h) => Math.min(results.length - 1, h + 1));
+                setHighlight((h) => Math.min(flatResults.length - 1, h + 1));
               } else if (event.key === "ArrowUp") {
                 event.preventDefault();
                 setHighlight((h) => Math.max(0, h - 1));
-              } else if (event.key === "Enter" && open && results[highlight]) {
+              } else if (event.key === "Enter" && open && flatResults[highlight]) {
                 event.preventDefault();
-                pick(results[highlight]);
+                flatResults[highlight].pick();
               } else if (event.key === "Escape") {
                 setOpen(false);
               }
@@ -199,17 +258,19 @@ function CommodityCombobox({
               exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
               className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-80 overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-xl"
             >
-              {results.length === 0 && (
+              {flatResults.length === 0 && (
                 <li className="px-3 py-4 text-center text-[12px] text-fg-subtle">
-                  No match in the catalogue — try a category like &ldquo;snack&rdquo;
+                  {marketIndex
+                    ? "No match in the catalogue or the market — try a brand like “Parle” or a food like “biscuit”"
+                    : "Loading the market catalogue…"}
                 </li>
               )}
-              {results.map((row, index) => (
+              {catalogueResults.map((row, index) => (
                 <li key={row.id} role="option" aria-selected={index === highlight}>
                   <button
                     type="button"
                     onMouseEnter={() => setHighlight(index)}
-                    onClick={() => pick(row)}
+                    onClick={() => { onChange(row.id); setQuery(""); setOpen(false); }}
                     className={cn(
                       "flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors",
                       index === highlight ? "bg-accent-soft" : "hover:bg-surface-2",
@@ -234,6 +295,45 @@ function CommodityCombobox({
                         respiring
                       </span>
                     )}
+                  </button>
+                </li>
+              ))}
+              {marketResults.length > 0 && (
+                <li aria-hidden className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-subtle">
+                  From the market — {marketResults.length} of {marketIndex?.count?.toLocaleString() ?? "…"} real packs
+                </li>
+              )}
+              {marketResults.map((row, marketIndex2) => (
+                <li
+                  key={`market:${row.code}`}
+                  role="option"
+                  aria-selected={catalogueResults.length + marketIndex2 === highlight}
+                >
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHighlight(catalogueResults.length + marketIndex2)}
+                    onClick={() => { onChange(`market:${row.code}`); setQuery(""); setOpen(false); }}
+                    className={cn(
+                      "flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors",
+                      catalogueResults.length + marketIndex2 === highlight
+                        ? "bg-accent-soft"
+                        : "hover:bg-surface-2",
+                    )}
+                  >
+                    <Thumb src={row.image} alt={row.name} size={36} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-medium text-fg">
+                        {row.name}
+                      </span>
+                      <span className="block truncate text-[11px] text-fg-subtle">
+                        {marketSubtitle(row)}
+                        {" · "}
+                        {row.fatPct != null ? `fat ${row.fatPct} g · ` : ""}archetype defaults
+                      </span>
+                    </span>
+                    <span className="shrink-0 rounded-full border border-line bg-surface-2 px-2 py-0.5 text-[10px] font-medium text-fg-muted">
+                      {row.arch}
+                    </span>
                   </button>
                 </li>
               ))}
@@ -372,10 +472,8 @@ function stepError(index: number, data: WizardData): string | null {
   }
 }
 
-function buildRequest(data: WizardData): RecommendRequest {
-  const commodity = findCommodityById(data.commodityId);
-  const category: CommodityCategory = commodity?.category ?? "snack";
-  const defaults = CATEGORY_DEFAULTS[category];
+function buildRequest(data: WizardData, market: MarketProduct[] | null): RecommendRequest {
+  const picked = resolvePicked(data.commodityId, market);
   const numOr = (v: string, fallback: number) => {
     const n = Number(v);
     return Number.isFinite(n) && v.trim() !== "" ? n : fallback;
@@ -385,17 +483,31 @@ function buildRequest(data: WizardData): RecommendRequest {
     return Number.isFinite(n) && v.trim() !== "" ? n : null;
   };
 
+  /** Composition sources: market SKU → archetype defaults; catalogue → IFCT. */
+  const moistureFallback =
+    picked?.kind === "market" ? picked.row.moisturePct : (picked?.row.moisturePct ?? 5);
+  const fatFallback =
+    picked?.kind === "market"
+      ? (picked.row.fatPct ?? 0)
+      : (picked?.kind === "catalogue" ? (picked.row.fatPct ?? CATEGORY_DEFAULTS[picked.row.category].fatPct) : 0);
+  const name =
+    picked?.kind === "market"
+      ? `${picked.row.brand ? `${picked.row.brand.split(",")[0].trim()} ` : ""}${picked.row.name}`
+      : (picked?.row.name ?? "Generic Commodity");
+  const respires =
+    picked?.kind === "market" ? picked.row.respires : isProduceCategory((picked?.kind === "catalogue" ? picked.row.category : "snack"));
+  const respirationFallback =
+    picked?.kind === "market" ? picked.row.respirationRate : (picked?.kind === "catalogue" ? (picked.row.respirationRate ?? 0) : 0);
+
   return {
-    commodity_name: commodity?.name ?? "Generic Commodity",
-    moisture_pct: numOrNull(data.moisturePct) ?? commodity?.moisturePct ?? defaults.moisturePct,
+    commodity_name: name,
+    moisture_pct: numOrNull(data.moisturePct) ?? moistureFallback,
     critical_moisture_pct: numOrNull(data.criticalMoisturePct),
-    fat_oil_pct: numOrNull(data.fatPct) ?? commodity?.fatPct ?? defaults.fatPct,
+    fat_oil_pct: numOrNull(data.fatPct) ?? fatFallback,
     ph: 6.5,
-    respiration_rate: isProduceCategory(category)
-      ? numOr(data.respirationRate, commodity?.respirationRate ?? 0)
-      : 0,
+    respiration_rate: respires ? numOr(data.respirationRate, respirationFallback) : 0,
     desired_shelf_life_days: numOr(data.shelfLifeDays, 90),
-    storage_temp_c: numOr(data.storageTempC, 25),
+    storage_temp_c: numOr(data.storageTempC, picked?.kind === "market" ? picked.row.storageHintC : 25),
     relative_humidity_pct: numOr(data.relativeHumidityPct, 65),
     storage_type: data.storageType,
     transport_duration_hrs: numOr(data.transportHours, 24),
@@ -414,6 +526,19 @@ export function RecommendationWizard() {
   const [current, setCurrent] = React.useState(0);
   const [data, setData] = React.useState<WizardData>(INITIAL_DATA);
   const [restored, setRestored] = React.useState(false);
+  const [marketEntries, setMarketEntries] = React.useState<MarketProduct[] | null>(null);
+
+  // The market index is needed by buildRequest even when the dropdown is closed
+  // (a restored selection, or a request built after picking and closing).
+  React.useEffect(() => {
+    let active = true;
+    loadMarketIndex()
+      .then((index) => active && setMarketEntries(index.entries))
+      .catch(() => active && setMarketEntries(null));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   React.useEffect(() => {
     try {
@@ -443,9 +568,26 @@ export function RecommendationWizard() {
   const set = <K extends keyof WizardData>(key: K, value: WizardData[K]) =>
     setData((d) => ({ ...d, [key]: value }));
 
-  /** Picking a commodity autofills composition from the catalogue (disclosed). */
+  /**
+   * Picking a row autofills composition — from the IFCT catalogue, or from the
+   * market SKU's label fat plus its archetype defaults (disclosed as such).
+   */
   const pickCommodity = (id: string) => {
     set("commodityId", id);
+    if (id.startsWith("market:")) {
+      const row = marketEntries?.find((product) => product.code === id.slice("market:".length));
+      if (!row) return;
+      setData((d) => ({
+        ...d,
+        commodityId: id,
+        moisturePct: String(row.moisturePct),
+        fatPct: row.fatPct != null ? String(row.fatPct) : d.fatPct,
+        criticalMoisturePct: row.criticalMoisturePct != null ? String(row.criticalMoisturePct) : d.criticalMoisturePct,
+        respirationRate: row.respires ? String(row.respirationRate) : "",
+        storageTempC: String(row.storageHintC),
+      }));
+      return;
+    }
     const row = findCommodityById(id);
     if (!row) return;
     setData((d) => ({
@@ -462,7 +604,10 @@ export function RecommendationWizard() {
   const atEnd = current === STEPS.length - 1;
   const submitted = atEnd && error === null && data.commodityId !== "";
   const step = STEPS[current];
-  const request = React.useMemo(() => buildRequest(data), [data]);
+  const request = React.useMemo(
+    () => buildRequest(data, marketEntries),
+    [data, marketEntries],
+  );
 
   const goNext = () => {
     if (error) return;
