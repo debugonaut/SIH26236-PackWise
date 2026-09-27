@@ -59,7 +59,7 @@ Full rules: `02_ENGINEERING/PROVENANCE_POLICY.md`. The short form:
 
 The handover artifact is `02_ENGINEERING/API_CONTRACT.md`: it defines the request and response data,
 including the structured rationale the interface needs in order to explain a recommendation — and
-defines nothing about how that is presented.
+defines nothing about how that is presented. 3D
 
 ## 4. How to read this folder
 
