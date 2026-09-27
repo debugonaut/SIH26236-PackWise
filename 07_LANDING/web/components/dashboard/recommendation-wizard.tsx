@@ -18,7 +18,7 @@ import {
   type Commodity,
   type CommodityCategory,
 } from "@/lib/commodities";
-import { commodityImage } from "@/lib/images";
+import { commodityImageSrc } from "@/lib/image-source";
 import type { RecommendRequest } from "@/lib/api";
 import { Check, Sprout, Thermometer, Layers, Gauge } from "@/components/ui/icon";
 
@@ -139,7 +139,11 @@ function CommodityCombobox({
       <div className="relative">
         {selected && !open ? (
           <div className="flex items-center gap-3 rounded-lg border border-accent/50 bg-accent-soft p-2">
-            <Thumb src={commodityImage(selected.id)} alt={selected.name} size={36} />
+            <Thumb
+              src={commodityImageSrc(selected.id, selected.name, 36)}
+              alt={selected.name}
+              size={36}
+            />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-semibold text-fg">{selected.name}</p>
               <p className="truncate text-[11px] text-fg-subtle">{commoditySubtitle(selected)}</p>
@@ -211,7 +215,11 @@ function CommodityCombobox({
                       index === highlight ? "bg-accent-soft" : "hover:bg-surface-2",
                     )}
                   >
-                    <Thumb src={commodityImage(row.id)} alt={row.name} size={36} />
+                    <Thumb
+                      src={commodityImageSrc(row.id, row.name, 36)}
+                      alt={row.name}
+                      size={36}
+                    />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13px] font-medium text-fg">
                         {row.name}

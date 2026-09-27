@@ -12,8 +12,9 @@ import {
   type MaterialItem,
   type EliminatedItem,
 } from "@/lib/api";
-import { materialImage } from "@/lib/images";
+import { materialImageSrc } from "@/lib/image-source";
 import { Thumb } from "@/components/dashboard/thumb";
+import { MaterialStack } from "@/components/dashboard/material-stack";
 import { Check, CircleCheck, TriangleAlert } from "@/components/ui/icon";
 
 /* ---------------------------------------------------------------------------
@@ -46,7 +47,12 @@ function MaterialCard({ item, index }: { item: MaterialItem; index: number }) {
       className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface-2/80 p-4"
     >
       <div className="flex items-start gap-3">
-        <Thumb src={materialImage(item.name)} alt={item.common_name} size={44} />
+        <Thumb
+          src={materialImageSrc(item.name, 44)}
+          alt={item.common_name}
+          size={44}
+          fallback={<MaterialStack name={item.name} size={44} />}
+        />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-semibold text-fg-subtle">#{item.rank}</span>
