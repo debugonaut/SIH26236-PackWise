@@ -33,6 +33,29 @@ CREATE_STATEMENTS: list[str] = [
     """,
 
     # -----------------------------------------------------------------
+    # materials (Phase 1 core packaging materials table)
+    # -----------------------------------------------------------------
+    """
+    CREATE TABLE IF NOT EXISTS materials (
+        id                      INTEGER PRIMARY KEY AUTOINCREMENT,
+        name                    TEXT    NOT NULL UNIQUE,
+        otr_min                 REAL    NOT NULL,
+        otr_max                 REAL    NOT NULL,
+        otr_unit                TEXT    NOT NULL,
+        wvtr_min                REAL    NOT NULL,
+        wvtr_max                REAL    NOT NULL,
+        wvtr_unit               TEXT    NOT NULL,
+        thickness_min_microns   REAL    NOT NULL,
+        thickness_max_microns   REAL    NOT NULL,
+        cost_per_sqm_inr_approx REAL    NOT NULL,
+        sustainability_tag      TEXT    NOT NULL,
+        fat_resistance          TEXT    NOT NULL CHECK (fat_resistance IN ('good', 'poor')),
+        confidence_grade        TEXT    NOT NULL CHECK (confidence_grade IN ('validated', 'indicative')),
+        source_citation         TEXT    NOT NULL
+    )
+    """,
+
+    # -----------------------------------------------------------------
     # material
     # -----------------------------------------------------------------
     """
@@ -187,6 +210,7 @@ CREATE_STATEMENTS: list[str] = [
 ]
 
 INDEX_STATEMENTS: list[str] = [
+    "CREATE INDEX IF NOT EXISTS ix_materials_name ON materials(name)",
     "CREATE INDEX IF NOT EXISTS ix_mp_material  ON material_property(material_id)",
     "CREATE INDEX IF NOT EXISTS ix_mp_property  ON material_property(property)",
     "CREATE INDEX IF NOT EXISTS ix_cp_commodity ON commodity_property(commodity_id)",

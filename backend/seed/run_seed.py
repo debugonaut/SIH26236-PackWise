@@ -23,6 +23,7 @@ from seed.commodities import (
     COMMODITIES_FULL, COMMODITY_PROPERTIES_FULL,
     COMMODITIES_PARTIAL, COMMODITY_PROPERTIES_PARTIAL,
 )
+from seed.seed_materials import seed_materials
 
 
 def _insert(conn: sqlite3.Connection, table: str, rows: list[dict]) -> int:
@@ -41,6 +42,7 @@ def run(db_path: Path = DB_PATH) -> None:
     conn = init_db(db_path)
     conn.execute("PRAGMA foreign_keys = ON")
 
+    n_mat_core = seed_materials(conn)
     n_src  = _insert(conn, "source",              SOURCES)
     n_mat  = _insert(conn, "material",             MATERIALS)
     n_mp   = _insert(conn, "material_property",    MATERIAL_PROPERTIES)
@@ -60,6 +62,7 @@ def run(db_path: Path = DB_PATH) -> None:
     print("=" * 60)
     print("SIH26236 seed complete")
     print("=" * 60)
+    print(f"  core packaging materials   : {n_mat_core}")
     print(f"  sources inserted           : {n_src}")
     print(f"  materials inserted         : {n_mat}")
     print(f"  material_property rows     : {n_mp}")
