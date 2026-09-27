@@ -542,7 +542,7 @@ export default function LoginPage() {
               className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-accent/30 bg-accent/5 hover:bg-accent/10 text-fg text-xs font-medium transition cursor-pointer active:scale-95 disabled:opacity-50"
             >
               <SparkleIcon />
-              <span>Instant Guest Access (1-Click Demo)</span>
+              <span>Demo Credentials</span>
             </button>
           </div>
         </div>
