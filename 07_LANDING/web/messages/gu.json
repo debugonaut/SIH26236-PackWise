@@ -200,7 +200,9 @@
     "deterministicOffline": "Deterministic & Offline-Ready",
     "builtForSIH": "Built for SIH26236 Problem Statement",
     "signIn": "સાઇન ઇન",
-    "backToTop": "ઉપર જાઓ"
+    "backToTop": "ઉપર જાઓ",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
   },
   "Content": {
     "project": {
@@ -652,7 +654,11 @@
     "demoCredentials": "ડેમો ઓળખપત્રો",
     "footer": "સાઇન અપ કરીને તમે અમારી સેવાની શરતો અને ગોપનીયતા નીતિ સાથે સંમત થાઓ છો.",
     "goToSlide": "સ્લાઇડ પર જાઓ",
-    "backToHome": "ઘરે પાછા"
+    "backToHome": "ઘરે પાછા",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "and": "and",
+    "footerLegal": "By signing up or signing in, you agree to our"
   },
   "Dashboard": {
     "steps": {

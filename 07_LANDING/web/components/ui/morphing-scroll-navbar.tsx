@@ -99,8 +99,10 @@ export function MorphingScrollNavbar({
    * anchors with the current prefix keeps every link inside one locale.
    */
   const localePrefix = useLocalePrefix();
+  const isHome = pathname === "/" || pathname === "";
   const isLoginPage = pathname === "/login";
   const localized = (href: string) => withLocale(localePrefix, href);
+  const toSection = (hash: string) => (isHome ? hash : localized("/" + hash));
 
   const floating = !atTop;
   const compact = floating && direction === "down";
@@ -114,14 +116,14 @@ export function MorphingScrollNavbar({
         aria-label="Primary navigation"
       >
         <div className="msn-shell">
-          <a className="msn-brand" href={isLoginPage ? localized("/") : "#top"} aria-label={t("backToHome")}>
+          <a className="msn-brand" href={isHome ? "#top" : localized("/")} aria-label={t("backToHome")}>
             {brand}
           </a>
           <div className="msn-links">
             {links.map((link) => (
               <a
-                aria-current={activeHref === link.href ? "location" : undefined}
-                href={isLoginPage ? localized(link.href) : link.href}
+                aria-current={isHome && activeHref === link.href ? "location" : undefined}
+                href={toSection(link.href)}
                 key={link.href}
               >
                 {link.label}
@@ -132,7 +134,7 @@ export function MorphingScrollNavbar({
             {actionSlot}
             <a
               className="msn-button msn-demo"
-              href={isLoginPage ? localized("/#calculator") : "#calculator"}
+              href={toSection("#calculator")}
             >
               <span>{t("tryDemo")}</span>
             </a>

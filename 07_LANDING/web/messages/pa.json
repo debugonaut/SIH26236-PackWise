@@ -200,7 +200,9 @@
     "deterministicOffline": "Deterministic & Offline-Ready",
     "builtForSIH": "Built for SIH26236 Problem Statement",
     "signIn": "ਸਾਈਨ ਇਨ",
-    "backToTop": "ਉੱਪਰ ਜਾਓ"
+    "backToTop": "ਉੱਪਰ ਜਾਓ",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
   },
   "Content": {
     "project": {
@@ -652,7 +654,11 @@
     "demoCredentials": "ਡੈਮੋ ਜਾਣਕਾਰੀ",
     "footer": "ਸਾਈਨ ਅੱਪ ਕਰਕੇ ਤੁਸੀਂ ਸਾਡੀਆਂ ਸੇਵਾ ਸ਼ਰਤਾਂ ਅਤੇ ਪਰਦੇਦਾਰੀ ਨੀਤੀ ਨਾਲ ਸਹਿਮਤ ਹੋ।",
     "goToSlide": "ਸਲਾਈਡ ਤੇ ਜਾਓ",
-    "backToHome": "ਘਰ ਵਾਪਸ"
+    "backToHome": "ਘਰ ਵਾਪਸ",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "and": "and",
+    "footerLegal": "By signing up or signing in, you agree to our"
   },
   "Dashboard": {
     "steps": {

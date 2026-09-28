@@ -216,7 +216,15 @@ export function Closing() {
               <span>{t("builtForSIH")}</span>
             </div>
             
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
+              <Link href="/terms" className="hover:text-accent transition">
+                {t("terms")}
+              </Link>
+              <span className="text-line-strong">·</span>
+              <Link href="/privacy" className="hover:text-accent transition">
+                {t("privacy")}
+              </Link>
+              <span className="text-line-strong">·</span>
               <Link href="/login" className="hover:text-fg transition">
                 {t("signIn")}
               </Link>

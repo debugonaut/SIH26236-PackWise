@@ -200,7 +200,9 @@
     "deterministicOffline": "नियतात्मक और ऑफ़लाइन-तैयार",
     "builtForSIH": "SIH26236 समस्या कथन के लिए निर्मित",
     "signIn": "साइन इन",
-    "backToTop": "ऊपर जाएँ"
+    "backToTop": "ऊपर जाएँ",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
   },
   "Content": {
     "project": {
@@ -652,7 +654,11 @@
     "demoCredentials": "डेमो क्रेडेंशियल",
     "footer": "साइन अप करके आप हमारी सेवा की शर्तों और गोपनीयता नीति से सहमत होते हैं।",
     "goToSlide": "स्लाइड पर जाएँ",
-    "backToHome": "होम पर वापस"
+    "backToHome": "होम पर वापस",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "and": "and",
+    "footerLegal": "By signing up or signing in, you agree to our"
   },
   "Dashboard": {
     "steps": {
