@@ -1,19 +1,19 @@
 "use client";
 
 import * as React from "react";
-import { Container, Section, SectionHeading } from "@/components/ui/section";
+import { Section, SectionHeading } from "@/components/ui/section";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
-import { Store, Tractor, FlaskConical, Factory } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
+import { Factory, Layers, Microscope, Tractor } from "@/components/ui/icon";
 import { useContent } from "@/lib/use-content";
 
-const icons = [Store, Tractor, FlaskConical, Factory];
+const icons = [Factory, Tractor, Microscope, Layers];
 
 const rows = [
-  { key: "canTellUs", field: "can" },
-  { key: "mightBeMissing", field: "gap" },
-  { key: "getAnyway", field: "help" },
-] as const;
+  { key: "canTellUs" as const, field: "can" as const },
+  { key: "mightBeMissing" as const, field: "gap" as const },
+  { key: "getAnyway" as const, field: "help" as const },
+];
 
 export function Personas() {
   const t = useTranslations("Personas");
@@ -41,7 +41,7 @@ export function Personas() {
                       <dt className="text-[11px] leading-snug tracking-wide text-fg-subtle uppercase">
                         {t(row.key)}
                       </dt>
-                      <dd className="text-[13px] leading-snug text-fg-muted">
+                      <dd className="text-[13px] leading-relaxed text-fg-muted">
                         {persona[row.field]}
                       </dd>
                     </div>
@@ -53,7 +53,7 @@ export function Personas() {
         })}
       </Stagger>
 
-      <p className="mt-6 text-[13px] leading-snug text-fg-subtle">
+      <p className="mt-6 text-[13px] leading-relaxed text-fg-subtle">
         {t("footerNote")}
       </p>
     </Section>
