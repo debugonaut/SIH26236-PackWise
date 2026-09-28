@@ -29,6 +29,7 @@ import {
   Layers as LayersIcon,
   Leaf as LeafIcon,
   ListChecks as ListChecksIcon,
+  Lock as LockIcon,
   Menu as MenuIcon,
   Microscope as MicroscopeIcon,
   Minus as MinusIcon,
@@ -105,6 +106,7 @@ export const Translator = pin(LanguagesIcon, "Translator");
 export const Layers = pin(LayersIcon, "Layers");
 export const Leaf = pin(LeafIcon, "Leaf");
 export const ListChecks = pin(ListChecksIcon, "ListChecks");
+export const Lock = pin(LockIcon, "Lock");
 export const Menu = pin(MenuIcon, "Menu");
 export const Microscope = pin(MicroscopeIcon, "Microscope");
 export const Minus = pin(MinusIcon, "Minus");

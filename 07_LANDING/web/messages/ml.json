@@ -200,7 +200,9 @@
     "deterministicOffline": "Deterministic & Offline-Ready",
     "builtForSIH": "Built for SIH26236 Problem Statement",
     "signIn": "സൈൻ ഇൻ",
-    "backToTop": "മുകളിലേക്ക് പോകുക"
+    "backToTop": "മുകളിലേക്ക് പോകുക",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
   },
   "Content": {
     "project": {
@@ -652,7 +654,11 @@
     "demoCredentials": "ഡെമോ വിവരങ്ങൾ",
     "footer": "സൈൻ അപ്പ് ചെയ്യുന്നതിലൂടെ നിങ്ങൾ ഞങ്ങളുടെ സേവന നിബന്ധനകളും സ്വകാര്യതാ നയവും അംഗീകരിക്കുന്നു.",
     "goToSlide": "സ്ലൈഡിലേക്ക് പോകുക",
-    "backToHome": "ഹോമിലേക്ക്"
+    "backToHome": "ഹോമിലേക്ക്",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "and": "and",
+    "footerLegal": "By signing up or signing in, you agree to our"
   },
   "Dashboard": {
     "steps": {

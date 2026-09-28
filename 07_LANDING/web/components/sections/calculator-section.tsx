@@ -11,7 +11,7 @@ export function CalculatorSection() {
   return (
     <div id="calculator" className="relative z-10 scroll-mt-24">
       <Container className="pt-8 pb-14 lg:pb-16">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-8">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 pt-2">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-fg sm:text-2xl">
               {t("title")}

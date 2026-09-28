@@ -19,7 +19,7 @@ export function Personas() {
   const t = useTranslations("Personas");
   const { personas } = useContent();
   return (
-    <Section id="personas" className="border-y border-line bg-bg-subtle">
+    <Section id="personas" tone="accent-tint">
       <SectionHeading eyebrow={t("eyebrow")} title={personas.heading} lede={personas.lede} />
 
       <Stagger className="mt-12 grid gap-5 sm:grid-cols-2" step={0.09}>

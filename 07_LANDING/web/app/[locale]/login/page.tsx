@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useRouter } from "next/navigation";
 import Autoplay from "embla-carousel-autoplay";
 import {
@@ -456,14 +456,7 @@ export default function LoginPage() {
                   className="size-3.5 rounded border-line bg-surface-2 text-accent accent-accent cursor-pointer"
                 />
                 <label htmlFor="terms" className="text-[11px] sm:text-xs text-fg-muted select-none cursor-pointer">
-                  {t("agreeTo")}{" "}
-                  <a
-                    href="#terms"
-                    onClick={(e) => e.preventDefault()}
-                    className="text-fg font-medium underline underline-offset-2 hover:text-accent"
-                  >
-                    {t("terms")}
-                  </a>
+                  {t("agreeTo")} {t("terms")} {t("and")} {t("privacyPolicy")}
                 </label>
               </div>
             ) : (
@@ -557,9 +550,32 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Quiet Footer */}
-        <div className="text-center text-[11px] text-fg-muted/60 shrink-0">
-          {t("footer")}
+        {/* Quiet Footer: Single Terms & Privacy Links */}
+        <div className="text-center text-[11px] text-fg-muted/75 shrink-0 space-y-1.5 pb-2">
+          <p>
+            {t("footerLegal")}{" "}
+            <Link
+              href="/terms"
+              target="_blank"
+              className="text-fg font-medium underline underline-offset-2 hover:text-accent transition"
+            >
+              {t("termsOfService")}
+            </Link>{" "}
+            {t("and")}{" "}
+            <Link
+              href="/privacy"
+              target="_blank"
+              className="text-fg font-medium underline underline-offset-2 hover:text-accent transition"
+            >
+              {t("privacyPolicy")}
+            </Link>
+            .
+          </p>
+          <div>
+            <Link href="/" className="text-fg-subtle hover:text-fg transition text-[11px]">
+              ← {t("backToHome")}
+            </Link>
+          </div>
         </div>
       </div>
     </div>

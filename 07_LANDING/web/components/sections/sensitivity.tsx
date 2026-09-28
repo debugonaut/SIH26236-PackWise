@@ -25,7 +25,7 @@ export function Sensitivity() {
   const valuePct = ((delta - min) / (max - min)) * 100;
 
   return (
-    <Section id="sensitivity" className="border-y border-line bg-bg-subtle">
+    <Section id="sensitivity" tone="accent-tint">
       <SectionHeading
         eyebrow={t("eyebrow")}
         title={sensitivity.heading}

@@ -9,7 +9,7 @@ import { Compare } from "@/components/ui/compare";
 export function Problem() {
   const t = useTranslations("Problem");
   return (
-    <Section id="problem" tone="subtle" className="py-7 sm:py-9 lg:py-11">
+    <Section id="problem" tone="base" className="py-7 sm:py-9 lg:py-11">
       {/* Universally Viewport-Calibrated Heading */}
       <div className="mx-auto max-w-3xl text-center">
         <SectionHeading

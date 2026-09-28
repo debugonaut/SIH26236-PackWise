@@ -13,7 +13,7 @@ export function Conditions() {
   const t = useTranslations("Conditions");
   const { conditions } = useContent();
   return (
-    <Section id="conditions" className="border-y border-line bg-bg-subtle">
+    <Section id="conditions" tone="accent-tint">
       <SectionHeading
         eyebrow={t("eyebrow")}
         title={conditions.heading}

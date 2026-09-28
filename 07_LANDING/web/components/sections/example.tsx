@@ -38,7 +38,7 @@ export function Example() {
   }));
 
   return (
-    <Section id="example">
+    <Section id="example" tone="accent-tint">
       <SectionHeading
         eyebrow={t("eyebrow")}
         title={arithmetic.heading}

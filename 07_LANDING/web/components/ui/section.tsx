@@ -18,13 +18,14 @@ export function Section({
   className?: string;
   children: React.ReactNode;
   bleed?: boolean;
-  tone?: "base" | "subtle" | "surface" | "contrast";
+  tone?: "base" | "subtle" | "surface" | "contrast" | "accent-tint";
 }) {
   const toneClasses = {
     base: "bg-transparent",
     subtle: "bg-bg-subtle/70 border-y border-line/60",
     surface: "bg-surface-2/60 border-y border-line/70",
     contrast: "bg-surface border-y border-line shadow-xs",
+    "accent-tint": "section-glow-tint border-y border-accent-tint-border",
   }[tone];
 
   return (

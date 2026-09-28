@@ -39,6 +39,9 @@
   --accent-soft: rgba(222, 42, 31, 0.09);
   --accent-deep: #a81c13;
   --accent-fg: #fffaf8;
+  --accent-tint: color-mix(in srgb, var(--accent) 5.5%, var(--bg));
+  --accent-tint-subtle: color-mix(in srgb, var(--accent) 2.8%, var(--bg));
+  --accent-tint-border: color-mix(in srgb, var(--accent) 16%, var(--line));
 
   --ok: #1c6b47;
   --ok-soft: rgba(28, 107, 71, 0.1);
@@ -83,6 +86,9 @@
   --accent-soft: rgba(255, 74, 61, 0.13);
   --accent-deep: #7d1a12;
   --accent-fg: #fff;
+  --accent-tint: color-mix(in srgb, var(--accent) 7.5%, var(--bg));
+  --accent-tint-subtle: color-mix(in srgb, var(--accent) 3.8%, var(--bg));
+  --accent-tint-border: color-mix(in srgb, var(--accent) 24%, var(--line));
 
   --ok: #3fbf87;
   --ok-soft: rgba(63, 191, 135, 0.13);
@@ -122,6 +128,9 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-deep: var(--accent-deep);
   --color-accent-fg: var(--accent-fg);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-tint-subtle: var(--accent-tint-subtle);
+  --color-accent-tint-border: var(--accent-tint-border);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-refuse: var(--refuse);
@@ -315,4 +324,16 @@ html.lenis body {
   background-color: var(--line-strong);
   border-radius: 999px;
   border: 3px solid var(--bg);
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient glow & backdrop for alternating tinted landing page sections
+   Light pink/red wash with subtle radial lighting to enhance whitespace
+--------------------------------------------------------------------------- */
+.section-glow-tint {
+  position: relative;
+  background-color: var(--accent-tint);
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 75%),
+    radial-gradient(ellipse 65% 45% at 85% 100%, color-mix(in srgb, var(--accent) 4.5%, transparent) 0%, transparent 70%);
 }

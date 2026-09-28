@@ -200,7 +200,9 @@
     "deterministicOffline": "Deterministic & Offline-Ready",
     "builtForSIH": "Built for SIH26236 Problem Statement",
     "signIn": "உள்நுழை",
-    "backToTop": "மேலே செல்"
+    "backToTop": "மேலே செல்",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
   },
   "Content": {
     "project": {
@@ -652,7 +654,11 @@
     "demoCredentials": "சோதனை விவரங்கள்",
     "footer": "பதிவு செய்வதன் மூலம் எங்கள் சேவை விதிமுறைகள் & தனியுரிமைக் கொள்கைக்கு நீங்கள் சம்மதிக்கிறீர்கள்.",
     "goToSlide": "ஸ்லைடுக்குச் செல்",
-    "backToHome": "முகப்புக்கு"
+    "backToHome": "முகப்புக்கு",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "and": "and",
+    "footerLegal": "By signing up or signing in, you agree to our"
   },
   "Dashboard": {
     "steps": {
