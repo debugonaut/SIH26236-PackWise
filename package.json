@@ -6,6 +6,6 @@
     "dev": "npm --prefix 07_LANDING/web run dev",
     "build": "npm --prefix 07_LANDING/web run build",
     "start": "npm --prefix 07_LANDING/web run start",
-    "backend": "cd backend && .venv/bin/uvicorn main:app --reload --port 8000"
+    "backend": "cd backend && ./.venv/bin/uvicorn main:app --reload --host 127.0.0.1 --port 8000"
   }
 }
