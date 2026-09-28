@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/providers/auth-provider";
 import { CircleCheck, ShieldAlert, XCircle } from "@/components/ui/icon";
 
@@ -13,11 +14,11 @@ import { CircleCheck, ShieldAlert, XCircle } from "@/components/ui/icon";
    mean showing fields that write nowhere.
 --------------------------------------------------------------------------- */
 
-const PROVIDER_LABELS: Record<string, string> = {
-  password: "Email and password",
-  "google.com": "Google",
-  "github.com": "GitHub",
-  anonymous: "Guest session",
+const PROVIDER_KEYS: Record<string, string> = {
+  password: "providerPassword",
+  "google.com": "providerGoogle",
+  "github.com": "providerGithub",
+  anonymous: "providerGuest",
 };
 
 function stamp(value: string | undefined): string | null {
@@ -47,17 +48,18 @@ function Section({ title, note, children }: { title: string; note?: string; chil
 
 export default function ProfilePage() {
   const { user, logout } = useAuth();
+  const t = useTranslations("Dashboard.profile");
   const [signingOut, setSigningOut] = React.useState(false);
 
   if (!user) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
-        <p className="text-[13px] text-fg-muted">Loading the session…</p>
+        <p className="text-[13px] text-fg-muted">{t("loading")}</p>
       </div>
     );
   }
 
-  const name = user.displayName || user.email?.split("@")[0] || "Guest Evaluator";
+  const name = user.displayName || user.email?.split("@")[0] || t("guestName");
   const providers = user.providerData
     .map((entry) => entry.providerId)
     .filter((id, index, all) => id && all.indexOf(id) === index);
@@ -76,7 +78,9 @@ export default function ProfilePage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-6 sm:px-6">
       <header className="flex flex-col gap-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">Account</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+          {t("eyebrow")}
+        </p>
         <div className="flex items-center gap-3.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -88,59 +92,53 @@ export default function ProfilePage() {
           />
           <div className="min-w-0">
             <h1 className="truncate text-xl font-semibold tracking-tight text-fg">{name}</h1>
-            <p className="truncate text-[12.5px] text-fg-muted">{user.email ?? "No email on this account"}</p>
+            <p className="truncate text-[12.5px] text-fg-muted">{user.email ?? t("noEmail")}</p>
           </div>
         </div>
       </header>
 
-      <Section
-        title="Identity"
-        note="Read live from Firebase Authentication. PackWise keeps no profile record of its own."
-      >
-        <Row label="Display name" value={user.displayName ?? "—"} />
-        <Row label="Email" value={user.email ?? "—"} />
+      <Section title={t("identity")} note={t("identityNote")}>
+        <Row label={t("displayName")} value={user.displayName ?? "—"} />
+        <Row label={t("email")} value={user.email ?? "—"} />
         <Row
-          label="Email verified"
+          label={t("emailVerified")}
           value={
             user.emailVerified ? (
               <span className="inline-flex items-center gap-1.5 text-ok">
                 <CircleCheck size={13} strokeWidth={2} />
-                verified
+                {t("verified")}
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-refuse">
                 <XCircle size={13} strokeWidth={2} />
-                not verified
+                {t("notVerified")}
               </span>
             )
           }
         />
         <Row
-          label="Sign-in method"
+          label={t("signInMethod")}
           value={
             providers.length
-              ? providers.map((id) => PROVIDER_LABELS[id] ?? id).join(", ")
-              : "unknown"
+              ? providers.map((id) => t(PROVIDER_KEYS[id] ?? id)).join(", ")
+              : t("unknown")
           }
         />
         <Row
-          label="User ID"
+          label={t("userId")}
           value={<span className="select-all tabular-nums text-[11.5px]">{user.uid}</span>}
         />
       </Section>
 
-      <Section title="Session">
-        <Row label="Account created" value={created ?? "—"} />
-        <Row label="Last sign-in" value={lastSignIn ?? "—"} />
+      <Section title={t("session")}>
+        <Row label={t("accountCreated")} value={created ?? "—"} />
+        <Row label={t("lastSignIn")} value={lastSignIn ?? "—"} />
       </Section>
 
       {user.isAnonymous ? (
         <p className="flex items-start gap-2 rounded-xl border border-refuse/40 bg-refuse-soft p-3.5 text-[12px] leading-relaxed text-fg-muted">
           <ShieldAlert size={15} strokeWidth={1.8} className="mt-0.5 shrink-0 text-refuse" />
-          <span>
-            This is a guest session. It carries no email and cannot be recovered on another device —
-            everything tied to it disappears when you sign out.
-          </span>
+          <span>{t("guestWarning")}</span>
         </p>
       ) : null}
 
@@ -151,11 +149,9 @@ export default function ProfilePage() {
           disabled={signingOut}
           className="rounded-lg border border-line bg-surface-2 px-4 py-2 text-xs font-semibold text-fg-muted transition-colors hover:border-line-strong hover:text-fg disabled:opacity-50"
         >
-          {signingOut ? "Signing out…" : "Sign out"}
+          {signingOut ? t("signingOut") : t("signOut")}
         </button>
-        <span className="text-[11.5px] text-fg-subtle">
-          Signing out returns you to the login page.
-        </span>
+        <span className="text-[11.5px] text-fg-subtle">{t("signOutNote")}</span>
       </div>
     </div>
   );

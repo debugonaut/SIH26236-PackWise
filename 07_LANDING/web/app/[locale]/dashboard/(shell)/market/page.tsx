@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Thumb } from "@/components/dashboard/thumb";
 
 /* ---------------------------------------------------------------------------
@@ -64,6 +65,7 @@ const prettyTag = (tag: string) =>
     .replace(/-/g, " ");
 
 function CategorySection({ category }: { category: CategoryBaseline }) {
+  const t = useTranslations("Dashboard.market");
   const [open, setOpen] = React.useState(false);
   const shown = open ? category.items : category.items.slice(0, 8);
 
@@ -73,12 +75,14 @@ function CategorySection({ category }: { category: CategoryBaseline }) {
         <div className="flex items-baseline gap-2.5">
           <h2 className="text-sm font-semibold tracking-tight text-fg">{category.label}</h2>
           <span className="num text-[11px] text-fg-subtle">
-            {category.products} products · {category.withPackagingData} with pack data
+            {t("products", { count: category.products })} ·{" "}
+            {t("withPackData", { count: category.withPackagingData })}
           </span>
         </div>
         {category.typicalFatPct != null && (
           <span className="text-[11px] text-fg-subtle">
-            median fat <span className="num text-fg-muted">{category.typicalFatPct} g/100 g</span>
+            {t("medianFat")}{" "}
+            <span className="num text-fg-muted">{category.typicalFatPct} g/100 g</span>
           </span>
         )}
       </div>
@@ -112,7 +116,7 @@ function CategorySection({ category }: { category: CategoryBaseline }) {
               <span className="block truncate text-[10px] text-fg-subtle/80">
                 {item.materials.length
                   ? item.materials.map(prettyTag).slice(0, 2).join(" + ")
-                  : "pack not recorded"}
+                  : t("packNotRecorded")}
               </span>
             </span>
           </li>
@@ -125,7 +129,7 @@ function CategorySection({ category }: { category: CategoryBaseline }) {
           onClick={() => setOpen((value) => !value)}
           className="self-start rounded-lg border border-line bg-surface px-3 py-1.5 text-[11px] font-semibold text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
         >
-          {open ? "Show fewer" : `Show all ${category.items.length} packs`}
+          {open ? t("showFewer") : t("showAll", { count: category.items.length })}
         </button>
       )}
     </section>
@@ -133,6 +137,7 @@ function CategorySection({ category }: { category: CategoryBaseline }) {
 }
 
 export default function MarketPage() {
+  const t = useTranslations("Dashboard.market");
   const [catalogue, setCatalogue] = React.useState<Catalogue | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [group, setGroup] = React.useState<string>("all");
@@ -147,10 +152,8 @@ export default function MarketPage() {
         response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)),
       )
       .then(setCatalogue)
-      .catch((reason: Error) =>
-        setError(`No catalogue yet (${reason.message}). Run scripts/fetch-market.mjs first.`),
-      );
-  }, []);
+      .catch((reason: Error) => setError(t("loadError", { reason: reason.message })));
+  }, [t]);
 
   const groups = React.useMemo(() => {
     if (!catalogue) return [];
@@ -178,25 +181,21 @@ export default function MarketPage() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
       <header className="flex flex-col gap-2">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-          Market baseline · Open Food Facts
+          {t("eyebrow")}
         </p>
         <h1 className="text-xl font-semibold tracking-tight">
           {catalogue
-            ? `${catalogue.totals.products.toLocaleString()} Indian retail packs`
-            : "Loading the market catalogue…"}
+            ? t("titleCount", { count: catalogue.totals.products.toLocaleString() })
+            : t("loading")}
         </h1>
-        <p className="max-w-3xl text-[12.5px] leading-relaxed text-fg-muted">
-          What Indian food packaging is actually made of, category by category — the bar our
-          recommendations stand next to. Product photographs are the real front-of-pack images,
-          served by Open Food Facts and licensed CC-BY-SA; packaging facts come from the same
-          records. Packaging data is user-contributed and sparse for some categories, which the
-          counts below disclose rather than hide.
-        </p>
+        <p className="max-w-3xl text-[12.5px] leading-relaxed text-fg-muted">{t("lede")}</p>
         {catalogue && (
           <p className="num text-[11px] text-fg-subtle">
-            {catalogue.totals.withImage.toLocaleString()} with photos ·{" "}
-            {catalogue.totals.withPackagingMaterial.toLocaleString()} with recorded pack
-            materials · generated {new Date(catalogue.generated).toLocaleDateString()}
+            {t("stats", {
+              photos: catalogue.totals.withImage.toLocaleString(),
+              materials: catalogue.totals.withPackagingMaterial.toLocaleString(),
+              date: new Date(catalogue.generated).toLocaleDateString(),
+            })}
           </p>
         )}
         {error && (
@@ -210,7 +209,7 @@ export default function MarketPage() {
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search a product or brand…"
+          placeholder={t("searchPlaceholder")}
           className="h-10 w-64 rounded-lg border border-line bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle/60 focus:border-accent/60 focus:outline-none"
         />
         <div className="flex flex-wrap gap-1.5">
@@ -225,7 +224,7 @@ export default function MarketPage() {
                   : "rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg"
               }
             >
-              {value === "all" ? "All" : value}
+              {value === "all" ? t("all") : value}
             </button>
           ))}
         </div>
@@ -233,7 +232,7 @@ export default function MarketPage() {
 
       {catalogue && visible.length === 0 && (
         <p className="rounded-xl border border-line bg-surface p-4 text-[12.5px] text-fg-muted">
-          Nothing matches “{query}” in this slice of the catalogue.
+          {t("nothingMatches", { query })}
         </p>
       )}
 
@@ -241,23 +240,21 @@ export default function MarketPage() {
         {visible.map((category) => (
           <CategorySection key={category.tag} category={category} />
         ))}
-      </div>
-
-      <footer className="border-t border-line pt-4 text-[11px] leading-relaxed text-fg-subtle">
-        {catalogue?.attribution}{" "}
-        <a
-          href={catalogue?.sourceUrl ?? "https://world.openfoodfacts.org"}
-          target="_blank"
-          rel="noreferrer"
-          className="font-semibold text-fg-muted underline decoration-line underline-offset-2 hover:text-fg"
-        >
-          Open Food Facts
-        </a>{" "}
-        — database {catalogue?.dataLicense ?? "ODbL 1.0"}, photos{" "}
-        {catalogue?.imageLicense ?? "CC-BY-SA"}. Full per-product credits in{" "}
-        <span className="font-medium">public/data/market/CREDITS.md</span>. Derived numbers are
-        themselves ODbL; share adaptations alike.
-      </footer>
+      </div>        <footer className="border-t border-line pt-4 text-[11px] leading-relaxed text-fg-subtle">
+          {catalogue?.attribution}{" "}
+          <a
+            href={catalogue?.sourceUrl ?? "https://world.openfoodfacts.org"}
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-fg-muted underline decoration-line underline-offset-2 hover:text-fg"
+          >
+            Open Food Facts
+          </a>{" "}
+          {t("footerNote", {
+            database: catalogue?.dataLicense ?? "ODbL 1.0",
+            photos: catalogue?.imageLicense ?? "CC-BY-SA",
+          })}
+        </footer>
     </div>
   );
 }

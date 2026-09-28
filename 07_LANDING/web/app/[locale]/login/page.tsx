@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Link } from "@/i18n/routing";
-import { useRouter } from "next/navigation";
+/* next-intl's router, not next/navigation's: a plain push("/dashboard") would
+ * drop the locale prefix, so someone signing in from /hi/login landed on
+ * /en/dashboard in English. */
+import { Link, useRouter } from "@/i18n/routing";
 import Autoplay from "embla-carousel-autoplay";
 import {
   Carousel,
@@ -12,6 +14,7 @@ import {
 } from "@/components/ui/carousel";
 import { Eye, EyeOff } from "@/components/ui/icon";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { cn } from "@/lib/utils";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -26,22 +29,17 @@ import {
 
 /* -------------------------------------------------------------------------- */
 /* High Quality Carousel Slides (No text overlays)                            */
+/*                                                                            */
+/* The alts are message keys rather than strings: a screen-reader user on /hi  */
+/* should not be read a description of the photograph in a language they did   */
+/* not ask for.                                                               */
 /* -------------------------------------------------------------------------- */
 
 const SLIDES = [
-  {
-    image: "/images/packaging-pantry-pexels.jpg",
-    alt: "Protective food packaging with sealed dry goods, canned preserves, and barrier films",
-  },
-  {
-    image: "/images/pexels-polina-packaging.jpg",
-    alt: "Fresh produce sealed in stretch barrier wrap on packaging tray",
-  },
-  {
-    image: "/images/premium-packaging.jpg",
-    alt: "Sustainable eco-friendly kraft paperboard food packaging and barrier window containers",
-  },
-];
+  { image: "/images/packaging-pantry-pexels.jpg", altKey: "slide1Alt" },
+  { image: "/images/pexels-polina-packaging.jpg", altKey: "slide2Alt" },
+  { image: "/images/premium-packaging.jpg", altKey: "slide3Alt" },
+] as const;
 
 /* -------------------------------------------------------------------------- */
 /* Social SVG Icons                                                            */
@@ -153,32 +151,33 @@ export default function LoginPage() {
     };
   }, [api]);
 
-  // Clean error mapper
+  // Clean error mapper. Firebase's own messages are English only, so the codes
+  // are translated here and the provider text is used solely as a last resort.
   const formatAuthError = (err: unknown): string => {
     if (typeof err === "object" && err !== null && "code" in err) {
       const code = String((err as { code: string }).code);
       switch (code) {
         case "auth/email-already-in-use":
-          return "An account with this email address already exists. Try signing in.";
+          return t("errEmailInUse");
         case "auth/invalid-credential":
         case "auth/wrong-password":
         case "auth/user-not-found":
-          return "Invalid email or password. Please verify your credentials.";
+          return t("errInvalidCredential");
         case "auth/weak-password":
-          return "Password is too short. Please use at least 6 characters.";
+          return t("errWeakPassword");
         case "auth/unauthorized-domain":
-          return "This domain is not authorized in Firebase Console (Authentication > Settings > Authorized Domains).";
+          return t("errUnauthorizedDomain");
         case "auth/operation-not-allowed":
-          return "This sign-in provider (e.g. GitHub) has not been enabled in Firebase Console yet.";
+          return t("errOperationNotAllowed");
         case "auth/account-exists-with-different-credential":
-          return "An account already exists with the same email using a different sign-in method.";
+          return t("errAccountExists");
         case "auth/popup-blocked":
-          return "Sign-in popup was blocked by your browser. Please allow popups for this site.";
+          return t("errPopupBlocked");
         default:
-          return (err as { message?: string }).message || "Authentication failed. Please try again.";
+          return (err as { message?: string }).message || t("errGeneric");
       }
     }
-    return "An unexpected error occurred. Please try again.";
+    return t("errUnexpected");
   };
 
   /* -------------------------------------------------------------------------- */
@@ -271,7 +270,7 @@ export default function LoginPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={slide.image}
-                  alt={slide.alt}
+                  alt={t(slide.altKey)}
                   className="w-full h-full object-cover select-none"
                 />
               </CarouselItem>
@@ -304,8 +303,8 @@ export default function LoginPage() {
       {/* RIGHT HALF: Dedicated Auth Form (Strict 1 Viewport Height On Desktop) */}
       {/* -------------------------------------------------------------------- */}
       <div className="min-h-screen min-h-[100dvh] lg:h-full lg:max-h-screen bg-surface flex flex-col justify-between px-5 sm:px-10 lg:px-14 py-4 sm:py-6 relative border-l border-line order-1 lg:order-2 overflow-y-auto lg:overflow-hidden select-text">
-        {/* Top Bar: Brand Logo + ThemeToggle */}
-        <div className="flex items-center justify-between shrink-0">
+        {/* Top Bar: Brand Logo + LanguageSwitcher + ThemeToggle */}
+        <div className="flex items-center justify-between gap-2 shrink-0">
           <Link
             href="/"
             aria-label={t("backToHome")}
@@ -313,7 +312,10 @@ export default function LoginPage() {
           >
             <BrandLockup />
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
         </div>
 
         {/* Center Container: Auth Form */}
@@ -473,7 +475,7 @@ export default function LoginPage() {
                   href="#forgot"
                   onClick={(e) => {
                     e.preventDefault();
-                    setAuthError("Password reset service is connected. Enter your email above and contact administrator.");
+                    setAuthError(t("resetNotice"));
                   }}
                   className="text-accent hover:text-accent-deep hover:underline text-[11px] sm:text-xs font-medium"
                 >

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import React, { useState, createContext, useContext } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -171,10 +171,11 @@ export const SidebarLink = ({
 }) => {
   const { open, animate } = useSidebar();
 
-  /* Internal routes travel through the client router: a plain anchor would
+  /* Internal routes travel through next-intl's Link: a plain anchor would
      reload the document, which tears down and rebuilds the rail the moment you
      navigate — the exact flicker that made the sidebar look like it was
-     disappearing. Hash links (#logout) stay real anchors. */
+     disappearing — and would also drop the locale prefix, sending a reader who
+     chose Hindi back to /en. Hash links (#logout) stay real anchors. */
   const isRoute = link.href.startsWith("/");
   const rowClass = cn(
     "flex items-center justify-start gap-2 group/sidebar rounded-lg py-2 pr-2 cursor-pointer transition-colors",
