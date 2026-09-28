@@ -70,8 +70,8 @@
   },
   "Calculator": {
     "title": "Live Barrier Specification Engine",
-    "description": "Move the sliders to compute gas & moisture barrier limits and test film compatibility.",
-    "tag": "Move the sliders"
+    "description": "Drag the sliders — the requirement and film verdicts update live.",
+    "tag": "Try it live"
   },
   "Example": {
     "eyebrow": "03 · Worked example",
@@ -107,26 +107,26 @@
     "scrollToCompare": "Scroll to compare"
   },
   "Conditions": {
-    "eyebrow": "04 · Why conditions matter",
+    "eyebrow": "03 · Why conditions matter",
     "higher": "Higher",
     "lower": "Lower",
     "reportedValue": "reported value",
     "unit": "g/m²/day",
-    "whereFrom": "Where the difference comes from",
+    "whereFrom": "Where the 4.2× comes from",
     "tags": [
       "temperature",
       "relative humidity",
       "driving force",
       "test method"
     ],
-    "tagsNote": "These four travel with every value in the database, as required fields. A value without them is rejected rather than stored."
+    "tagsNote": "Required fields — a value without them is rejected, not stored."
   },
   "Provenance": {
-    "eyebrow": "05 · Where the numbers come from",
+    "eyebrow": "04 · Where the numbers come from",
     "level": "Level",
     "whatYouSee": "what you see",
     "howLabelled": "How each input is labelled",
-    "labelsNote": "A measurement and an estimate never look alike in an answer. That distinction is the whole reason the labelling exists."
+    "labelsNote": "A measurement and an estimate never look alike."
   },
   "Sensitivity": {
     "eyebrow": "06 · Sensitivity",
@@ -149,32 +149,32 @@
     "whatMostReturn": "What most tools return",
     "whatThisReturns": "What this system returns",
     "everyOutcome": "Every possible outcome",
-    "refusalNote": "A refusal is a successful response, not a failed request. Six of these are refusals and three are input errors, and they are handled differently on purpose."
+    "refusalNote": "A refusal is a successful response — six refusals, three input errors, handled differently on purpose."
   },
   "Personas": {
-    "eyebrow": "08 · Who it is for",
+    "eyebrow": "05 · Who it is for",
     "canTellUs": "What you can tell us",
     "mightBeMissing": "What might be missing",
     "getAnyway": "What you get anyway",
-    "footerNote": "The four groups differ in what they can supply, so they hit different screens. The design goal is that nobody reaches a dead end without being told what to do next."
+    "footerNote": "Nobody reaches a dead end without being told what to do next."
   },
   "Coverage": {
-    "eyebrow": "09 · The evidence base",
+    "eyebrow": "06 · The evidence base",
     "correctnessLabel": "How correctness is shown",
-    "correctnessBody": "There is no accuracy percentage anywhere in this project, because the problem statement specifies no metric and there is no classifier here. Correctness is demonstrated by reproducing nine published results, each with an expected value and a stated tolerance.",
+    "correctnessBody": "No accuracy percentage: there is no classifier and no specified metric. Correctness is shown by reproducing nine published results, each with an expected value and tolerance.",
     "notHereLabel": "What is deliberately not here",
-    "notHereBody": "No synthetic property values. No interpolated numbers presented as measured. No accuracy figure for a system that has not been built. Machine learning appears only where it estimates a missing value, and it is always labelled as an estimate with its model and interval attached."
+    "notHereBody": "No synthetic or interpolated values passed off as measured. No accuracy figure for an unbuilt system. ML only estimates a missing value, always labelled with its model and interval."
   },
   "Limits": {
     "eyebrow": "10 · Limits",
     "whatWeClaim": "What we claim",
     "whatWeDoNotClaim": "What we do not claim",
     "nineLimits": "The nine limits, itemised",
-    "nineLimitsNote": "Every one of these is stated in the output, at the point of use.",
-    "disclaimerFooter": "A demonstration that refuses correctly on an unsupported commodity is more convincing than one that answers everywhere."
+    "nineLimitsNote": "Each is stated in the output, at the point of use.",
+    "disclaimerFooter": "Refusing correctly is more convincing than answering everywhere."
   },
   "Questions": {
-    "eyebrow": "11 · Questions",
+    "eyebrow": "07 · Questions",
     "faqLede": "The eight we expect most often, answered in the same words we would use on a stand.",
     "glossaryLabel": "Plain words for the jargon"
   },

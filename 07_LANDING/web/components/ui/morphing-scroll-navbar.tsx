@@ -19,9 +19,7 @@ export type MorphingScrollNavbarProps = {
 const DEFAULT_LINKS: ScrollNavLink[] = [
   { label: "Problem", href: "#problem" },
   { label: "How it works", href: "#how" },
-  { label: "Example", href: "#example" },
   { label: "Evidence", href: "#evidence" },
-  { label: "Limits", href: "#limits" },
   { label: "Questions", href: "#questions" },
 ];
 

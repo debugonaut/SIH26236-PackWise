@@ -8,6 +8,7 @@ import {
   Ban as BanIcon,
   Beaker as BeakerIcon,
   BookOpen as BookOpenIcon,
+  Calendar as CalendarIcon,
   Check as CheckIcon,
   ChevronDown as ChevronDownIcon,
   ChevronRight as ChevronRightIcon,
@@ -35,6 +36,8 @@ import {
   Minus as MinusIcon,
   Moon as MoonIcon,
   Package as PackageIcon,
+  Pause as PauseIcon,
+  Play as PlayIcon,
   RefreshCw as RefreshCwIcon,
   Ruler as RulerIcon,
   Scale as ScaleIcon,
@@ -84,6 +87,7 @@ export const ArrowUpRight = pin(ArrowUpRightIcon, "ArrowUpRight");
 export const Ban = pin(BanIcon, "Ban");
 export const Beaker = pin(BeakerIcon, "Beaker");
 export const BookOpen = pin(BookOpenIcon, "BookOpen");
+export const Calendar = pin(CalendarIcon, "Calendar");
 export const Check = pin(CheckIcon, "Check");
 export const ChevronDown = pin(ChevronDownIcon, "ChevronDown");
 export const ChevronRight = pin(ChevronRightIcon, "ChevronRight");
@@ -112,6 +116,8 @@ export const Microscope = pin(MicroscopeIcon, "Microscope");
 export const Minus = pin(MinusIcon, "Minus");
 export const Moon = pin(MoonIcon, "Moon");
 export const Package = pin(PackageIcon, "Package");
+export const Pause = pin(PauseIcon, "Pause");
+export const Play = pin(PlayIcon, "Play");
 export const RefreshCw = pin(RefreshCwIcon, "RefreshCw");
 export const Ruler = pin(RulerIcon, "Ruler");
 export const Scale = pin(ScaleIcon, "Scale");

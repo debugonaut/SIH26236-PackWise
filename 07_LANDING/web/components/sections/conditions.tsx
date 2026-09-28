@@ -1,12 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
-import { useTranslations } from "next-intl";
-import { Section, SectionHeading } from "@/components/ui/section";
+import { Container, Section, SectionHeading } from "@/components/ui/section";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
-import { Counter } from "@/components/ui/counter";
-import { Thermometer, Droplets } from "@/components/ui/icon";
+import { Droplets, Thermometer } from "@/components/ui/icon";
+import { useTranslations } from "next-intl";
 import { useContent } from "@/lib/use-content";
 
 export function Conditions() {
@@ -24,60 +22,53 @@ export function Conditions() {
         <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
           {conditions.pair.label}
         </p>
+
+        {/* The two cards — same film, different conditions, 4.2x apart. */}
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {/* Indian standard */}
+          <div className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-7">
+            <div>
+              <span className="num text-[11px] tracking-[0.16em] text-accent uppercase">
+                {conditions.pair.left.condition}
+              </span>
+              <p className="mt-3 text-sm text-fg-muted">{conditions.pair.left.note}</p>
+            </div>
+            <div className="mt-8 flex items-baseline gap-2">
+              <span className="num text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+                {conditions.pair.left.value}
+              </span>
+              <span className="text-xs text-fg-subtle">{t("unit")}</span>
+              <span className="ml-auto rounded-md bg-accent-subtle px-2 py-0.5 text-[11px] font-medium text-accent">
+                {t("higher")}
+              </span>
+            </div>
+          </div>
+
+          {/* Temperate standard */}
+          <div className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-7">
+            <div>
+              <span className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
+                {conditions.pair.right.condition}
+              </span>
+              <p className="mt-3 text-sm text-fg-muted">{conditions.pair.right.note}</p>
+            </div>
+            <div className="mt-8 flex items-baseline gap-2">
+              <span className="num text-4xl font-semibold tracking-tight text-fg-muted sm:text-5xl">
+                {conditions.pair.right.value}
+              </span>
+              <span className="text-xs text-fg-subtle">{t("unit")}</span>
+              <span className="ml-auto rounded-md border border-line px-2 py-0.5 text-[11px] text-fg-subtle">
+                {t("lower")}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-4 text-[12px] text-fg-subtle">
+          Same BOPP film (20 µm). Left: 38 °C / 90 % RH (IS 1060). Right: 23 °C / 85 % RH (ASTM
+          E96). Ratio: 4.2×.
+        </p>
       </Reveal>
-
-      <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr]">
-        {[
-          { data: conditions.pair.a, tone: "error" as const, tag: t("higher") },
-          { data: conditions.pair.b, tone: "neutral" as const, tag: t("lower") },
-        ].map(({ data, tone, tag }, index) => (
-          <React.Fragment key={data.condition}>
-            <Reveal delay={index * 0.12}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 sm:p-6">
-                <div>
-                  <span
-                    className={
-                      tone === "error"
-                        ? "num rounded-full border border-error/35 bg-error-soft px-2.5 py-1 text-[10px] tracking-[0.14em] text-error uppercase"
-                        : "num rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[10px] tracking-[0.14em] text-fg-subtle uppercase"
-                    }
-                  >
-                    {tag} {t("reportedValue")}
-                  </span>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="num text-4xl font-semibold tracking-tight text-fg">
-                      <Counter value={data.value} decimals={2} />
-                    </span>
-                    <span className="num text-xs text-fg-subtle">{t("unit")}</span>
-                  </div>
-                </div>
-                <div className="mt-5 flex flex-col gap-1.5 border-t border-line pt-4">
-                  <span className="text-[13px] text-fg-muted">{data.source}</span>
-                  <span className="num text-[11px] text-fg-subtle">{data.condition}</span>
-                </div>
-              </div>
-            </Reveal>
-
-            {index === 0 ? (
-              <div className="flex items-center justify-center py-2 lg:py-0">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-20%" }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-                  className="relative flex items-center gap-3 rounded-full border border-refuse/35 bg-refuse-soft px-4 py-2 lg:flex-col lg:gap-2 lg:px-3 lg:py-4"
-                >
-                  <span className="hidden w-px flex-1 bg-refuse/30 lg:block lg:h-6" />
-                  <span className="num text-lg font-semibold text-refuse">
-                    {conditions.pair.ratio}
-                  </span>
-                  <span className="hidden w-px flex-1 bg-refuse/30 lg:block lg:h-6" />
-                </motion.div>
-              </div>
-            ) : null}
-          </React.Fragment>
-        ))}
-      </div>
 
       <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <Reveal>
@@ -108,7 +99,7 @@ export function Conditions() {
 
         <Reveal delay={0.15}>
           <div className="rounded-2xl border border-line-strong bg-surface-2 p-5 sm:p-6">
-            <p className="text-sm leading-relaxed text-fg sm:text-base">{conditions.conclusion}</p>
+            <p className="text-sm leading-snug text-fg sm:text-base">{conditions.conclusion}</p>
             <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-5">
               {[t("tags.0"), t("tags.1"), t("tags.2"), t("tags.3")].map((label) => (
                 <span

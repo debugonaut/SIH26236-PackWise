@@ -77,7 +77,7 @@ export function Refusal() {
                     <span className="text-[11.5px] leading-snug tracking-wide text-fg-subtle uppercase">
                       {field.key}
                     </span>
-                    <span className="text-[13px] leading-relaxed text-fg">{field.value}</span>
+                    <span className="text-[13px] leading-snug text-fg">{field.value}</span>
                   </div>
                 </StaggerItem>
               ))}
@@ -123,7 +123,7 @@ export function Refusal() {
               <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-accent">
                 {index === 0 ? <CircleCheck size={14} /> : <RefreshCw size={14} />}
               </span>
-              <p className="text-[13px] leading-relaxed text-fg-muted">{reason}</p>
+              <p className="text-[13px] leading-snug text-fg-muted">{reason}</p>
             </div>
           </Reveal>
         ))}

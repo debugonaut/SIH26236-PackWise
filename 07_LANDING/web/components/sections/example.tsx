@@ -216,7 +216,7 @@ export function Example() {
               </div>
             ))}
           </div>
-          <p className="mt-5 max-w-3xl text-[13px] leading-relaxed text-fg-muted">
+          <p className="mt-5 max-w-3xl text-[13px] leading-snug text-fg-muted">
             {t("oxygenDisclaimer")}
           </p>
         </div>

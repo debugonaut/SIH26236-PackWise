@@ -55,7 +55,7 @@ export function Provenance() {
                       ) : null}
                     </div>
                     <p className="mt-1.5 text-sm font-medium text-fg">{link.level}</p>
-                    <p className="num mt-2 text-[11.5px] leading-relaxed text-fg-muted">
+                    <p className="num mt-2 text-[11.5px] leading-snug text-fg-muted">
                       {link.detail}
                     </p>
                   </div>
@@ -68,7 +68,7 @@ export function Provenance() {
         <div className="flex flex-col gap-6 lg:sticky lg:top-28">
           <Reveal delay={0.1}>
             <div className="rounded-2xl border border-line-strong bg-surface-2 p-5 sm:p-6">
-              <p className="text-sm leading-relaxed text-fg sm:text-base">{provenance.rule}</p>
+              <p className="text-sm leading-snug text-fg sm:text-base">{provenance.rule}</p>
             </div>
           </Reveal>
 
@@ -92,7 +92,7 @@ export function Provenance() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[12px] leading-relaxed text-fg-subtle">
+              <p className="mt-3 text-[12px] leading-snug text-fg-subtle">
                 {t("labelsNote")}
               </p>
             </div>
