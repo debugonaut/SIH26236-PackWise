@@ -67,9 +67,11 @@ import os
 import shutil
 from contextlib import asynccontextmanager
 
+import tempfile
+
 def get_effective_db_path() -> Path:
-    """Finds or creates a writable SQLite DB at /tmp/sih26236.db."""
-    tmp_db = Path("/tmp/sih26236.db")
+    """Finds or creates a writable SQLite DB in the system temp directory."""
+    tmp_db = Path(tempfile.gettempdir()) / "sih26236.db"
     if tmp_db.exists() and tmp_db.stat().st_size > 0:
         return tmp_db
 
@@ -88,7 +90,7 @@ def get_effective_db_path() -> Path:
         except Exception:
             pass
 
-    # If no candidate DB file exists, create and seed /tmp/sih26236.db directly
+    # If no candidate DB file exists, create and seed directly
     try:
         conn = init_db(tmp_db)
         seed_materials(conn)

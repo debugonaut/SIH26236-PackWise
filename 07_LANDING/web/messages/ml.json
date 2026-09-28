@@ -152,14 +152,18 @@
     "refusalNote": "A refusal is a successful response, not a failed request. Six of these are refusals and three are input errors, and they are handled differently on purpose."
   },
   "Personas": {
-    "eyebrow": "08 · Who it is for",
+    "eyebrow": "03 · Who it is for",
     "canTellUs": "What you can tell us",
     "mightBeMissing": "What might be missing",
     "getAnyway": "What you get anyway",
-    "footerNote": "The four groups differ in what they can supply, so they hit different screens. The design goal is that nobody reaches a dead end without being told what to do next."
+    "footerNote": "The four groups differ in what they can supply, so they hit different screens. The design goal is that nobody reaches a dead end without being told what to do next.",
+    "tag1": "Food business",
+    "tag2": "Farm & producer",
+    "tag3": "Research",
+    "tag4": "Packaging supply"
   },
   "Coverage": {
-    "eyebrow": "09 · The evidence base",
+    "eyebrow": "04 · The evidence base",
     "correctnessLabel": "How correctness is shown",
     "correctnessBody": "There is no accuracy percentage anywhere in this project, because the problem statement specifies no metric and there is no classifier here. Correctness is demonstrated by reproducing nine published results, each with an expected value and a stated tolerance.",
     "notHereLabel": "What is deliberately not here",
