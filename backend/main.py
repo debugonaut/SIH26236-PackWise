@@ -63,14 +63,31 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+import os
+import shutil
 from contextlib import asynccontextmanager
+
+def get_effective_db_path() -> Path:
+    """Returns DB path, copying to /tmp if in a read-only serverless environment like Vercel."""
+    if os.environ.get("VERCEL") or not os.access(DB_PATH.parent, os.W_OK):
+        tmp_db = Path("/tmp/sih26236.db")
+        if not tmp_db.exists() or (DB_PATH.exists() and tmp_db.stat().st_size != DB_PATH.stat().st_size):
+            if DB_PATH.exists():
+                shutil.copy2(DB_PATH, tmp_db)
+        if tmp_db.exists():
+            return tmp_db
+    return DB_PATH
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Initialise SQLite database and ensure materials table exists and is seeded."""
-    conn = init_db(DB_PATH)
-    seed_materials(conn)
-    conn.close()
+    try:
+        target_path = get_effective_db_path()
+        conn = init_db(target_path)
+        seed_materials(conn)
+        conn.close()
+    except Exception as e:
+        logger.warning("DB init/seed skipped or read-only: %s", e)
     yield
 
 app = FastAPI(
@@ -91,7 +108,8 @@ app.add_middleware(
 
 def get_db_connection() -> sqlite3.Connection:
     """Helper to acquire a connection to the SQLite database."""
-    conn = sqlite3.connect(str(DB_PATH))
+    target_path = get_effective_db_path()
+    conn = sqlite3.connect(str(target_path))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
@@ -651,6 +669,18 @@ def evaluate_recommendation_logic(inputs: Dict[str, Any]) -> RecommendResponse:
 # -----------------------------------------------------------------------------
 # Endpoints
 # -----------------------------------------------------------------------------
+
+@app.get("/", tags=["infra"])
+def root():
+    """Root endpoint for status and documentation links."""
+    return {
+        "status": "online",
+        "service": "SIH26236 Food Packaging Recommendation Engine",
+        "version": "0.3.0",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
 
 @app.get("/health", tags=["infra"])
 def health():
