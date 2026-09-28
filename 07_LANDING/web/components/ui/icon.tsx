@@ -21,9 +21,11 @@ import {
   FileText as FileTextIcon,
   FlaskConical as FlaskConicalIcon,
   Gauge as GaugeIcon,
+  Globe as GlobeIcon,
   Hash as HashIcon,
   HelpCircle as HelpCircleIcon,
   Info as InfoIcon,
+  Languages as LanguagesIcon,
   Layers as LayersIcon,
   Leaf as LeafIcon,
   ListChecks as ListChecksIcon,
@@ -94,9 +96,12 @@ export const Factory = pin(FactoryIcon, "Factory");
 export const FileText = pin(FileTextIcon, "FileText");
 export const FlaskConical = pin(FlaskConicalIcon, "FlaskConical");
 export const Gauge = pin(GaugeIcon, "Gauge");
+export const Globe = pin(GlobeIcon, "Globe");
 export const Hash = pin(HashIcon, "Hash");
 export const HelpCircle = pin(HelpCircleIcon, "HelpCircle");
 export const Info = pin(InfoIcon, "Info");
+export const Languages = pin(LanguagesIcon, "Languages");
+export const Translator = pin(LanguagesIcon, "Translator");
 export const Layers = pin(LayersIcon, "Layers");
 export const Leaf = pin(LeafIcon, "Leaf");
 export const ListChecks = pin(ListChecksIcon, "ListChecks");

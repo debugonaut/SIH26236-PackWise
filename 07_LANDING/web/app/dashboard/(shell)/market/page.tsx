@@ -138,18 +138,9 @@ export default function MarketPage() {
   const [group, setGroup] = React.useState<string>("all");
   const [query, setQuery] = React.useState("");
 
-  React.useEffect(() => {
-    const stored = localStorage.getItem("sih26236-theme");
-    const wasDark = document.documentElement.classList.contains("dark");
-    document.documentElement.classList.add("dark");
-    document.documentElement.style.colorScheme = "dark";
-    return () => {
-      const backToDark = wasDark || stored === "dark";
-      document.documentElement.classList.toggle("dark", backToDark);
-      document.documentElement.style.colorScheme = backToDark ? "dark" : "light";
-    };
-  }, []);
-
+  /* No theme juggling here: the (shell) layout puts the dark scope on the pane
+     this page is rendered into, so the page must not also be flipping the
+     document's own theme on mount and back on unmount. */
   React.useEffect(() => {
     fetch("/data/market/market-catalogue.json")
       .then((response) =>
@@ -184,91 +175,89 @@ export default function MarketPage() {
   }, [catalogue, group, query]);
 
   return (
-    <div className="min-h-screen bg-field px-5 py-8 text-fg sm:px-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-        <header className="flex flex-col gap-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-            Market baseline · no auth · Open Food Facts
-          </p>
-          <h1 className="text-xl font-semibold tracking-tight">
-            {catalogue
-              ? `${catalogue.totals.products.toLocaleString()} Indian retail packs`
-              : "Loading the market catalogue…"}
-          </h1>
-          <p className="max-w-3xl text-[12.5px] leading-relaxed text-fg-muted">
-            What Indian food packaging is actually made of, category by category — the bar our
-            recommendations stand next to. Product photographs are the real front-of-pack images,
-            served by Open Food Facts and licensed CC-BY-SA; packaging facts come from the same
-            records. Packaging data is user-contributed and sparse for some categories, which the
-            counts below disclose rather than hide.
-          </p>
-          {catalogue && (
-            <p className="num text-[11px] text-fg-subtle">
-              {catalogue.totals.withImage.toLocaleString()} with photos ·{" "}
-              {catalogue.totals.withPackagingMaterial.toLocaleString()} with recorded pack
-              materials · generated {new Date(catalogue.generated).toLocaleDateString()}
-            </p>
-          )}
-          {error && (
-            <p className="rounded-lg border border-refuse/40 bg-refuse-soft px-3 py-2 text-[12px] text-refuse">
-              {error}
-            </p>
-          )}
-        </header>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search a product or brand…"
-            className="h-10 w-64 rounded-lg border border-line bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle/60 focus:border-accent/60 focus:outline-none"
-          />
-          <div className="flex flex-wrap gap-1.5">
-            {["all", ...groups].map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setGroup(value)}
-                className={
-                  group === value
-                    ? "rounded-full bg-accent px-3 py-1.5 text-[11px] font-semibold text-accent-fg"
-                    : "rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg"
-                }
-              >
-                {value === "all" ? "All" : value}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {catalogue && visible.length === 0 && (
-          <p className="rounded-xl border border-line bg-surface p-4 text-[12.5px] text-fg-muted">
-            Nothing matches “{query}” in this slice of the catalogue.
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
+      <header className="flex flex-col gap-2">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+          Market baseline · Open Food Facts
+        </p>
+        <h1 className="text-xl font-semibold tracking-tight">
+          {catalogue
+            ? `${catalogue.totals.products.toLocaleString()} Indian retail packs`
+            : "Loading the market catalogue…"}
+        </h1>
+        <p className="max-w-3xl text-[12.5px] leading-relaxed text-fg-muted">
+          What Indian food packaging is actually made of, category by category — the bar our
+          recommendations stand next to. Product photographs are the real front-of-pack images,
+          served by Open Food Facts and licensed CC-BY-SA; packaging facts come from the same
+          records. Packaging data is user-contributed and sparse for some categories, which the
+          counts below disclose rather than hide.
+        </p>
+        {catalogue && (
+          <p className="num text-[11px] text-fg-subtle">
+            {catalogue.totals.withImage.toLocaleString()} with photos ·{" "}
+            {catalogue.totals.withPackagingMaterial.toLocaleString()} with recorded pack
+            materials · generated {new Date(catalogue.generated).toLocaleDateString()}
           </p>
         )}
+        {error && (
+          <p className="rounded-lg border border-refuse/40 bg-refuse-soft px-3 py-2 text-[12px] text-refuse">
+            {error}
+          </p>
+        )}
+      </header>
 
-        <div className="flex flex-col gap-4">
-          {visible.map((category) => (
-            <CategorySection key={category.tag} category={category} />
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search a product or brand…"
+          className="h-10 w-64 rounded-lg border border-line bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle/60 focus:border-accent/60 focus:outline-none"
+        />
+        <div className="flex flex-wrap gap-1.5">
+          {["all", ...groups].map((value) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setGroup(value)}
+              className={
+                group === value
+                  ? "rounded-full bg-accent px-3 py-1.5 text-[11px] font-semibold text-accent-fg"
+                  : "rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg"
+              }
+            >
+              {value === "all" ? "All" : value}
+            </button>
           ))}
         </div>
-
-        <footer className="border-t border-line pt-4 text-[11px] leading-relaxed text-fg-subtle">
-          {catalogue?.attribution}{" "}
-          <a
-            href={catalogue?.sourceUrl ?? "https://world.openfoodfacts.org"}
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold text-fg-muted underline decoration-line underline-offset-2 hover:text-fg"
-          >
-            Open Food Facts
-          </a>{" "}
-          — database {catalogue?.dataLicense ?? "ODbL 1.0"}, photos{" "}
-          {catalogue?.imageLicense ?? "CC-BY-SA"}. Full per-product credits in{" "}
-          <span className="font-medium">public/data/market/CREDITS.md</span>. Derived numbers are
-          themselves ODbL; share adaptations alike.
-        </footer>
       </div>
+
+      {catalogue && visible.length === 0 && (
+        <p className="rounded-xl border border-line bg-surface p-4 text-[12.5px] text-fg-muted">
+          Nothing matches “{query}” in this slice of the catalogue.
+        </p>
+      )}
+
+      <div className="flex flex-col gap-4">
+        {visible.map((category) => (
+          <CategorySection key={category.tag} category={category} />
+        ))}
+      </div>
+
+      <footer className="border-t border-line pt-4 text-[11px] leading-relaxed text-fg-subtle">
+        {catalogue?.attribution}{" "}
+        <a
+          href={catalogue?.sourceUrl ?? "https://world.openfoodfacts.org"}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-fg-muted underline decoration-line underline-offset-2 hover:text-fg"
+        >
+          Open Food Facts
+        </a>{" "}
+        — database {catalogue?.dataLicense ?? "ODbL 1.0"}, photos{" "}
+        {catalogue?.imageLicense ?? "CC-BY-SA"}. Full per-product credits in{" "}
+        <span className="font-medium">public/data/market/CREDITS.md</span>. Derived numbers are
+        themselves ODbL; share adaptations alike.
+      </footer>
     </div>
   );
 }

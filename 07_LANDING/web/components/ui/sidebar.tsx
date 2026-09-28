@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import React, { useState, createContext, useContext } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -159,23 +160,29 @@ export const MobileSidebar = ({
 export const SidebarLink = ({
   link,
   className,
+  active = false,
   ...props
 }: {
   link: Links;
   className?: string;
+  /** Marks the row whose route is currently open. */
+  active?: boolean;
   onClick?: (e: React.MouseEvent) => void;
 }) => {
   const { open, animate } = useSidebar();
-  return (
-    <a
-      href={link.href}
-      onClick={link.onClick}
-      className={cn(
-        "flex items-center justify-start gap-2 group/sidebar py-2 cursor-pointer",
-        className
-      )}
-      {...props}
-    >
+
+  /* Internal routes travel through the client router: a plain anchor would
+     reload the document, which tears down and rebuilds the rail the moment you
+     navigate — the exact flicker that made the sidebar look like it was
+     disappearing. Hash links (#logout) stay real anchors. */
+  const isRoute = link.href.startsWith("/");
+  const rowClass = cn(
+    "flex items-center justify-start gap-2 group/sidebar rounded-lg py-2 pr-2 cursor-pointer transition-colors",
+    active ? "text-white" : "text-neutral-400 hover:text-neutral-200",
+    className
+  );
+  const inner = (
+    <>
       {link.icon}
 
       <motion.span
@@ -183,10 +190,39 @@ export const SidebarLink = ({
           display: animate ? (open ? "inline-block" : "none") : "inline-block",
           opacity: animate ? (open ? 1 : 0) : 1,
         }}
-        className="text-neutral-700 dark:text-neutral-200 text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0 font-medium"
+        className={cn(
+          "text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0 font-medium",
+          active ? "text-white" : "text-neutral-300"
+        )}
       >
         {link.label}
       </motion.span>
+    </>
+  );
+
+  if (isRoute) {
+    return (
+      <Link
+        href={link.href}
+        onClick={link.onClick}
+        aria-current={active ? "page" : undefined}
+        className={rowClass}
+        {...props}
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={link.href}
+      onClick={link.onClick}
+      aria-current={active ? "page" : undefined}
+      className={rowClass}
+      {...props}
+    >
+      {inner}
     </a>
   );
 };

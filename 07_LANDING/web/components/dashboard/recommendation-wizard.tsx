@@ -133,14 +133,32 @@ function CommodityCombobox({
   const [highlight, setHighlight] = React.useState(0);
   const boxRef = React.useRef<HTMLDivElement>(null);
   const [marketIndex, setMarketIndex] = React.useState<Awaited<ReturnType<typeof loadMarketIndex>> | null>(null);
+  const [marketFailed, setMarketFailed] = React.useState(false);
+  const [marketAttempt, setMarketAttempt] = React.useState(0);
 
   // The market index is fetched lazily on first open: the wizard must not pay
   // the ~2.9 MB cost before the user asks for it, and a localStorage-restored
   // market selection needs it to render its row.
+  //
+  // While it is in flight the dropdown shows a loading row. Without one, a
+  // catalogue-only list is indistinguishable from a working list that simply
+  // has no market match, which reads as "the market data is missing".
   React.useEffect(() => {
     if (!open || marketIndex) return;
-    loadMarketIndex().then(setMarketIndex).catch(() => setMarketIndex(null));
-  }, [open, marketIndex]);
+    let active = true;
+    setMarketFailed(false);
+    loadMarketIndex().then(
+      (index) => {
+        if (active) setMarketIndex(index);
+      },
+      () => {
+        if (active) setMarketFailed(true);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [open, marketIndex, marketAttempt]);
 
   const picked = resolvePicked(value, marketIndex?.entries ?? null);
   const selected = picked?.kind === "catalogue" ? picked.row : undefined;
@@ -262,7 +280,9 @@ function CommodityCombobox({
                 <li className="px-3 py-4 text-center text-[12px] text-fg-subtle">
                   {marketIndex
                     ? "No match in the catalogue or the market — try a brand like “Parle” or a food like “biscuit”"
-                    : "Loading the market catalogue…"}
+                    : marketFailed
+                      ? "The market catalogue did not load. The 44-row catalogue above still works."
+                      : "Loading the market catalogue…"}
                 </li>
               )}
               {catalogueResults.map((row, index) => (
@@ -298,9 +318,43 @@ function CommodityCombobox({
                   </button>
                 </li>
               ))}
-              {marketResults.length > 0 && (
-                <li aria-hidden className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-subtle">
-                  From the market — {marketResults.length} of {marketIndex?.count?.toLocaleString() ?? "…"} real packs
+              {/* The market section announces itself as soon as there are
+                  catalogue rows above it, so the list never silently reads as
+                  catalogue-only. */}
+              {(catalogueResults.length > 0 || marketResults.length > 0) && (
+                <li
+                  aria-hidden
+                  className="flex items-center justify-between gap-2 border-t border-line px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-subtle"
+                >
+                  <span>
+                    From the market
+                    {marketIndex
+                      ? ` — ${marketResults.length} of ${marketIndex.count.toLocaleString()} real packs`
+                      : ""}
+                  </span>
+                  {!marketIndex && !marketFailed && (
+                    <span className="flex items-center gap-1.5 normal-case tracking-normal">
+                      <span className="size-2.5 animate-spin rounded-full border-2 border-line border-t-accent" />
+                      loading
+                    </span>
+                  )}
+                </li>
+              )}
+              {marketFailed && catalogueResults.length > 0 && (
+                <li className="px-3 py-2">
+                  <button
+                    type="button"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => setMarketAttempt((n) => n + 1)}
+                    className="text-[11px] font-medium text-fg-muted underline decoration-dotted underline-offset-2 transition-colors hover:text-fg"
+                  >
+                    Market catalogue unavailable — retry
+                  </button>
+                </li>
+              )}
+              {marketIndex && marketResults.length === 0 && query.trim() !== "" && (
+                <li className="px-3 pb-2 text-[11px] text-fg-subtle">
+                  No market pack matches “{query.trim()}”
                 </li>
               )}
               {marketResults.map((row, marketIndex2) => (
@@ -575,17 +629,33 @@ export function RecommendationWizard() {
   const pickCommodity = (id: string) => {
     set("commodityId", id);
     if (id.startsWith("market:")) {
-      const row = marketEntries?.find((product) => product.code === id.slice("market:".length));
-      if (!row) return;
-      setData((d) => ({
-        ...d,
-        commodityId: id,
-        moisturePct: String(row.moisturePct),
-        fatPct: row.fatPct != null ? String(row.fatPct) : d.fatPct,
-        criticalMoisturePct: row.criticalMoisturePct != null ? String(row.criticalMoisturePct) : d.criticalMoisturePct,
-        respirationRate: row.respires ? String(row.respirationRate) : "",
-        storageTempC: String(row.storageHintC),
-      }));
+      const code = id.slice("market:".length);
+      const apply = (row: MarketProduct | undefined) => {
+        if (!row) return;
+        setData((d) => ({
+          ...d,
+          commodityId: id,
+          moisturePct: String(row.moisturePct),
+          fatPct: row.fatPct != null ? String(row.fatPct) : d.fatPct,
+          criticalMoisturePct: row.criticalMoisturePct != null ? String(row.criticalMoisturePct) : d.criticalMoisturePct,
+          respirationRate: row.respires ? String(row.respirationRate) : "",
+          storageTempC: String(row.storageHintC),
+        }));
+      };
+
+      const known = marketEntries?.find((product) => product.code === code);
+      if (known) {
+        apply(known);
+        return;
+      }
+
+      /* The eager mount-time load can fail while the dropdown's own lazy load
+         succeeds, which would leave this selection holding stale composition.
+         Ask the loader directly instead of returning silently — it re-fetches
+         after a failure. */
+      loadMarketIndex()
+        .then((index) => apply(index.entries.find((product) => product.code === code)))
+        .catch(() => undefined);
       return;
     }
     const row = findCommodityById(id);

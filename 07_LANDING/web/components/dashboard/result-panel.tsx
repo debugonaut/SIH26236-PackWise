@@ -8,6 +8,7 @@ import {
   isRefusal,
   prettyUnit,
   RequestFailure,
+  type FailureKind,
   type RecommendResponse,
   type MaterialItem,
   type EliminatedItem,
@@ -156,8 +157,10 @@ export function ResultPanel({
   const [state, setState] = React.useState<
     | { phase: "running" }
     | { phase: "done"; data: RecommendResponse }
-    | { phase: "error"; message: string }
+    | { phase: "error"; message: string; kind: FailureKind | "unknown" }
   >({ phase: "running" });
+  /** Bumping this re-runs the request without asking the user to re-enter data. */
+  const [attempt, setAttempt] = React.useState(0);
 
   React.useEffect(() => {
     const controller = new AbortController();
@@ -174,11 +177,12 @@ export function ResultPanel({
             error instanceof RequestFailure
               ? error.message
               : "Something went wrong talking to the engine.",
+          kind: error instanceof RequestFailure ? error.kind : "unknown",
         });
       },
     );
     return () => controller.abort();
-  }, [request]);
+  }, [request, attempt]);
 
   if (state.phase === "running") {
     return (
@@ -192,24 +196,53 @@ export function ResultPanel({
   }
 
   if (state.phase === "error") {
+    /* "We could not reach the engine" is almost always the engine being down,
+       not a bad input, so offer a retry first and keep the shell incantation to
+       development builds — a person judging the demo should not be told to run
+       uvicorn. */
+    /** No answer at all (down, refused, or too slow) — as opposed to a bad reply. */
+    const unreachable = state.kind === "network" || state.kind === "timeout";
     return (
       <div className="flex flex-col gap-4 p-5 sm:p-6">
         <div className="flex items-start gap-2.5 rounded-xl border border-refuse/40 bg-refuse-soft p-3.5">
           <TriangleAlert size={16} strokeWidth={1.8} className="mt-0.5 shrink-0 text-refuse" />
-          <p className="text-[13px] leading-relaxed text-fg-muted">
-            <span className="font-semibold text-fg">Engine problem.</span> {state.message} Start
-            the FastAPI backend ({" "}
-            <span className="font-mono text-[11px]">.venv/bin/uvicorn main:app --port 8000</span>{" "}
-            ) and retry — your inputs are saved.
-          </p>
+          <div className="flex flex-col gap-1">
+            <p className="text-[13px] leading-relaxed text-fg-muted">
+              <span className="font-semibold text-fg">Engine problem.</span> {state.message}
+            </p>
+            <p className="text-[12.5px] leading-relaxed text-fg-subtle">
+              {unreachable
+                ? "The recommendation service is not answering. Your inputs are saved — retry in a moment, or revise them."
+                : "Your inputs are saved — retry, or revise them."}
+              {process.env.NODE_ENV === "development" && unreachable && (
+                <>
+                  {" "}
+                  The engine is a separate process: run{" "}
+                  <code className="rounded border border-line bg-surface px-1 py-0.5 text-[11.5px] text-fg">
+                    npm run backend
+                  </code>{" "}
+                  once, leave it running, then retry.
+                </>
+              )}
+            </p>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => onRevise(0)}
-          className="self-start rounded-lg border border-line bg-surface-2 px-4 py-2 text-xs font-semibold text-fg-muted transition-colors hover:text-fg"
-        >
-          Revise inputs
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+            className="rounded-lg border border-accent/50 bg-accent-soft px-4 py-2 text-xs font-semibold text-fg transition-colors hover:border-accent"
+          >
+            Retry
+          </button>
+          <button
+            type="button"
+            onClick={() => onRevise(0)}
+            className="rounded-lg border border-line bg-surface-2 px-4 py-2 text-xs font-semibold text-fg-muted transition-colors hover:text-fg"
+          >
+            Revise inputs
+          </button>
+        </div>
       </div>
     );
   }

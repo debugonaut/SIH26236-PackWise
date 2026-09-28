@@ -20,7 +20,21 @@
 /* Endpoint                                                                    */
 /* -------------------------------------------------------------------------- */
 
-const RAW_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
+/**
+ * Where the browser sends the request. Two modes:
+ *
+ *   - **Same-origin proxy (default).** The browser POSTs to this app's own
+ *     `/api/engine/recommend`; `app/api/engine/[...path]/route.ts` forwards it
+ *     to the engine server-side. The browser never has to resolve a backend
+ *     host, so an unset engine address cannot break a deployment and there is
+ *     no cross-origin preflight left to fail.
+ *   - **Direct (opt-in).** Setting `NEXT_PUBLIC_API_BASE_URL` bypasses the
+ *     proxy and talks to that origin from the browser. Only useful when the
+ *     engine sends permissive CORS headers of its own.
+ */
+const PROXY_BASE = "/api/engine";
+
+const RAW_BASE = process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || PROXY_BASE;
 
 /** Trailing slashes are stripped so path joins are predictable. */
 export const API_BASE = RAW_BASE.replace(/\/+$/, "");
@@ -28,6 +42,9 @@ export const API_BASE = RAW_BASE.replace(/\/+$/, "");
 export const RECOMMEND_PATH = "/recommend";
 
 export const RECOMMEND_URL = `${API_BASE}${RECOMMEND_PATH}`;
+
+/** True while requests are relayed by this app rather than sent cross-origin. */
+export const USING_ENGINE_PROXY = API_BASE === PROXY_BASE;
 
 /* -------------------------------------------------------------------------- */
 /* Request                                                                     */
@@ -185,6 +202,35 @@ const MAX_DETAIL = 320;
 function clip(text: string) {
   const clean = text.replace(/\s+/g, " ").trim();
   return clean.length > MAX_DETAIL ? `${clean.slice(0, MAX_DETAIL)}…` : clean;
+}
+
+/**
+ * Reads the proxy's own failure envelope. The proxy answers
+ * `502 engine_unreachable` / `504 engine_timeout` when *it* could not get an
+ * answer from the engine, and that body is the only thing distinguishing a
+ * dead engine from an engine that replied badly — both are non-2xx responses
+ * by the time the browser sees them.
+ */
+function proxiedFailure(body: string): { kind: FailureKind; detail: string | null } | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    return null;
+  }
+  if (!isRecord(parsed)) return null;
+
+  const kind: FailureKind | null =
+    parsed.error === "engine_unreachable"
+      ? "network"
+      : parsed.error === "engine_timeout"
+        ? "timeout"
+        : null;
+  if (kind === null) return null;
+
+  const engine = typeof parsed.engine === "string" ? parsed.engine : "the engine";
+  const reason = typeof parsed.detail === "string" ? parsed.detail : "";
+  return { kind, detail: clip(`relayed to ${engine}${reason ? ` (${reason})` : ""}`) };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -422,6 +468,21 @@ export async function requestRecommendation(
     } catch {
       detail = null;
     }
+
+    /* Only the proxy speaks this envelope, so only trust it when the request
+       actually went through the proxy. */
+    const relayed = USING_ENGINE_PROXY && detail !== null ? proxiedFailure(detail) : null;
+    if (relayed !== null) {
+      throw new RequestFailure(
+        relayed.kind,
+        relayed.kind === "timeout"
+          ? "The engine did not answer in time."
+          : "We could not reach the calculation engine.",
+        relayed.detail,
+        response.status,
+      );
+    }
+
     throw new RequestFailure(
       "server",
       `The engine answered with HTTP ${response.status} instead of a recommendation.`,

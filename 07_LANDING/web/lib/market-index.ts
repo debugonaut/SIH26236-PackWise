@@ -51,12 +51,26 @@ type IndexPayload = {
 
 let cache: Promise<IndexPayload> | null = null;
 
-/** Fetch once per page load; the file is immutable content-hashed by Next. */
+/**
+ * Fetch once per page load; the file is immutable content-hashed by Next.
+ *
+ * A REJECTED promise is dropped from the cache. Caching the failure would be a
+ * trap: the wizard calls this from two effects, and a single blip (dev server
+ * restart, a dropped connection mid-download of ~2.9 MB) would otherwise poison
+ * every later attempt for the life of the tab, leaving the dropdown permanently
+ * catalogue-only and market selections silently unable to autofill composition.
+ * Re-fetching on the next call is cheap and self-healing.
+ */
 export function loadMarketIndex(): Promise<IndexPayload> {
-  cache ??= fetch(MARKET_INDEX_URL).then((response) => {
-    if (!response.ok) throw new Error(`market index HTTP ${response.status}`);
-    return response.json() as Promise<IndexPayload>;
-  });
+  cache ??= fetch(MARKET_INDEX_URL)
+    .then((response) => {
+      if (!response.ok) throw new Error(`market index HTTP ${response.status}`);
+      return response.json() as Promise<IndexPayload>;
+    })
+    .catch((error: unknown) => {
+      cache = null;
+      throw error;
+    });
   return cache;
 }
 
