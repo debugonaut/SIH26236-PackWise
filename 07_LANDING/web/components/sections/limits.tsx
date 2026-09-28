@@ -27,7 +27,7 @@ export function Limits() {
               {limits.claimed.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <CircleCheck size={14} className="mt-0.5 shrink-0 text-ok" />
-                  <span className="text-[13px] leading-relaxed text-fg-muted">{item}</span>
+                  <span className="text-[13px] leading-snug text-fg-muted">{item}</span>
                 </li>
               ))}
             </ul>
@@ -48,7 +48,7 @@ export function Limits() {
               {limits.notClaimed.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <XCircle size={14} className="mt-0.5 shrink-0 text-fg-subtle" />
-                  <span className="text-[13px] leading-relaxed text-fg-muted">{item}</span>
+                  <span className="text-[13px] leading-snug text-fg-muted">{item}</span>
                 </li>
               ))}
             </ul>
@@ -63,7 +63,7 @@ export function Limits() {
               The nine limits, itemised
             </p>
             <p className="text-[12px] text-fg-subtle">
-              Every one of these is stated in the output, at the point of use.
+              Each is stated in the output, at the point of use.
             </p>
           </div>
         </Reveal>
@@ -83,7 +83,7 @@ export function Limits() {
                   {limit.id}
                 </span>
                 <p className="text-[13.5px] leading-snug font-medium text-fg">{limit.title}</p>
-                <p className="text-[12px] leading-relaxed text-fg-subtle">{limit.plain}</p>
+                <p className="text-[12px] leading-snug text-fg-subtle">{limit.plain}</p>
               </motion.div>
             </StaggerItem>
           ))}
@@ -96,10 +96,9 @@ export function Limits() {
             <Info size={14} />
           </span>
           <div>
-            <p className="text-sm leading-relaxed font-medium text-fg">{limits.disclaimer}</p>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-fg-subtle">
-              A demonstration that refuses correctly on an unsupported commodity is more convincing
-              than one that answers everywhere.
+            <p className="text-sm leading-snug font-medium text-fg">{limits.disclaimer}</p>
+            <p className="mt-2 text-[12.5px] leading-snug text-fg-subtle">
+              Refusing correctly is more convincing than answering everywhere.
             </p>
           </div>
         </div>

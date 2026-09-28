@@ -14,7 +14,7 @@ export function Questions() {
     <Section id="questions" className="border-t border-line">
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div className="lg:sticky lg:top-28">
-          <SectionHeading eyebrow="11 · Questions" title={faq.heading} lede="The eight we expect most often, answered in the same words we would use on a stand." />
+          <SectionHeading eyebrow="07 · Questions" title={faq.heading} lede="The eight we expect most often, answered in the same words we would use on a stand." />
 
           <Reveal delay={0.15} className="mt-8">
             <div className="rounded-2xl border border-line bg-surface p-5">

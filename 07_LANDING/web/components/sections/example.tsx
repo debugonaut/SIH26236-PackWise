@@ -107,9 +107,9 @@ export function Example() {
               {arithmetic.verdict.heading}
             </h3>
             <p className="mt-1.5 text-[13px] text-fg-subtle">
-              Requirement is{" "}
-              <span className="num text-fg">{arithmetic.verdict.required} g/m²/day</span>. Bar length
-              is the margin, on a logarithmic scale.
+              Requirement{" "}
+              <span className="num text-fg">{arithmetic.verdict.required} g/m²/day</span> · bar =
+              margin, log scale
             </p>
           </Reveal>
 
@@ -179,7 +179,7 @@ export function Example() {
               <Wind size={13} />
             </span>
             <h3 className="text-sm font-semibold text-fg sm:text-base">
-              The same arithmetic for oxygen, and you can check it by hand
+              The same arithmetic for oxygen
             </h3>
           </div>
           <div className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
@@ -206,19 +206,16 @@ export function Example() {
               </div>
             ))}
           </div>
-          <p className="mt-5 max-w-3xl text-[13px] leading-relaxed text-fg-muted">
-            The correlation assumes oxidation is the only end of shelf life, and that the product
-            consumes oxygen immediately so the driving force stays constant. If oxygen builds up in
-            a headspace instead, the model over-predicts. That assumption is stated on every answer
-            that uses it.
+          <p className="mt-5 max-w-3xl text-[13px] leading-snug text-fg-muted">
+            Assumes oxidation is the only end of shelf life and constant oxygen uptake. Stated on
+            every answer that uses it.
           </p>
         </div>
       </Reveal>
 
       <Container className="px-0">
         <p className="mt-6 text-[13px] text-fg-subtle">
-          This is the difference a computed requirement makes. A material name would not have told
-          you any of it.
+          A material name would not have told you any of this.
         </p>
       </Container>
     </Section>

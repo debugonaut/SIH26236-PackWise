@@ -29,7 +29,7 @@ export function Coverage() {
 
       <div className="relative flex flex-col">
       <SectionHeading
-        eyebrow="09 · The evidence base"
+        eyebrow="06 · The evidence base"
         title={coverage.heading}
         lede={coverage.lede}
       />
@@ -64,21 +64,19 @@ export function Coverage() {
           <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
             How correctness is shown
           </p>
-          <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">
-            There is no accuracy percentage anywhere in this project, because the problem statement
-            specifies no metric and there is no classifier here. Correctness is demonstrated by
-            reproducing nine published results, each with an expected value and a stated tolerance.
+          <p className="mt-3 text-[13px] leading-snug text-fg-muted">
+            No accuracy percentage: there is no classifier and no specified metric. Correctness is
+            shown by reproducing nine published results, each with an expected value and tolerance.
           </p>
         </div>
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
             What is deliberately not here
           </p>
-          <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">
-            No synthetic property values. No interpolated numbers presented as measured.            No accuracy
-            figure for a system that has not been built. Machine learning appears only where it
-            estimates a missing value, and it is always labelled as an estimate with its model and
-            interval attached.
+          <p className="mt-3 text-[13px] leading-snug text-fg-muted">
+            No synthetic or interpolated values passed off as measured. No accuracy figure for an
+            unbuilt system. ML only estimates a missing value, always labelled with its model and
+            interval.
           </p>
         </div>
       </div>

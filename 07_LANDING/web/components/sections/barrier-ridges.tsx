@@ -270,7 +270,7 @@ export function BarrierRidges() {
                   table produces this fact. Only the arithmetic does.
                 </p>
               </div>
-              <Button href="#example" variant="secondary" hover="draw" showArrow>
+              <Button href="#calculator" variant="secondary" hover="draw" showArrow>
                 See the calculation
               </Button>
             </div>

@@ -12,7 +12,7 @@ export function Conditions() {
   return (
     <Section id="conditions" className="border-y border-line bg-bg-subtle">
       <SectionHeading
-        eyebrow="04 · Why conditions matter"
+        eyebrow="03 · Why conditions matter"
         title={conditions.heading}
         lede={conditions.lede}
       />
@@ -79,7 +79,7 @@ export function Conditions() {
       <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <Reveal>
           <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-            Where the difference comes from
+            Where the 4.2× comes from
           </p>
           <Stagger className="mt-4 flex flex-col divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
             {conditions.causes.map((cause, index) => (
@@ -105,7 +105,7 @@ export function Conditions() {
 
         <Reveal delay={0.15}>
           <div className="rounded-2xl border border-line-strong bg-surface-2 p-5 sm:p-6">
-            <p className="text-sm leading-relaxed text-fg sm:text-base">{conditions.conclusion}</p>
+            <p className="text-sm leading-snug text-fg sm:text-base">{conditions.conclusion}</p>
             <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-5">
               {["temperature", "relative humidity", "driving force", "test method"].map((label) => (
                 <span
@@ -117,8 +117,7 @@ export function Conditions() {
               ))}
             </div>
             <p className="mt-4 text-[12px] text-fg-subtle">
-              These four travel with every value in the database, as required fields. A value without
-              them is rejected rather than stored.
+              Required fields — a value without them is rejected, not stored.
             </p>
           </div>
         </Reveal>

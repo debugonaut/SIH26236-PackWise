@@ -17,7 +17,7 @@ const rows = [
 export function Personas() {
   return (
     <Section id="personas" className="border-y border-line bg-bg-subtle">
-      <SectionHeading eyebrow="08 · Who it is for" title={personas.heading} lede={personas.lede} />
+      <SectionHeading eyebrow="05 · Who it is for" title={personas.heading} lede={personas.lede} />
 
       <Stagger className="mt-12 grid gap-5 sm:grid-cols-2" step={0.09}>
         {personas.items.map((persona, index) => {
@@ -38,7 +38,7 @@ export function Personas() {
                       <dt className="text-[11px] leading-snug tracking-wide text-fg-subtle uppercase">
                         {row.key}
                       </dt>
-                      <dd className="text-[13px] leading-relaxed text-fg-muted">
+                      <dd className="text-[13px] leading-snug text-fg-muted">
                         {persona[row.field]}
                       </dd>
                     </div>
@@ -50,9 +50,8 @@ export function Personas() {
         })}
       </Stagger>
 
-      <p className="mt-6 text-[13px] leading-relaxed text-fg-subtle">
-        The four groups differ in what they can supply, so they hit different screens. The design
-        goal is that nobody reaches a dead end without being told what to do next.
+      <p className="mt-6 text-[13px] leading-snug text-fg-subtle">
+        Nobody reaches a dead end without being told what to do next.
       </p>
     </Section>
   );

@@ -13,10 +13,10 @@ export function CalculatorSection() {
               Live Barrier Specification Engine
             </h2>
             <p className="mt-1 text-sm text-fg-muted">
-              Move the sliders to compute gas & moisture barrier limits and test film compatibility.
+              Drag the sliders — the requirement and film verdicts update live.
             </p>
           </div>
-          <Tag>Move the sliders</Tag>
+          <Tag>Try it live</Tag>
         </div>
         <RequirementCalculator />
       </Container>

@@ -30,10 +30,10 @@ export function Closing() {
 
         <Reveal delay={0.15} className="mt-9">
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-            <Button href="#example" size="lg" showArrow className="w-full sm:w-auto">
+            <Button href="#calculator" size="lg" showArrow className="w-full sm:w-auto">
               {closing.primary}
             </Button>
-            <Button href="#refusal" size="lg" variant="outline" hover="draw" className="w-full sm:w-auto">
+            <Button href="#questions" size="lg" variant="outline" hover="draw" className="w-full sm:w-auto">
               {closing.secondary}
             </Button>
           </div>
@@ -104,7 +104,7 @@ export function Closing() {
                 </li>
                 <li>
                   <a
-                    href="#example"
+                    href="#evidence"
                     className="group inline-flex items-center gap-1.5 text-fg-muted hover:text-accent transition-colors"
                   >
                     <span className="h-px w-0 bg-accent transition-all duration-200 group-hover:w-2.5" />
@@ -140,25 +140,7 @@ export function Closing() {
                 </li>
                 <li>
                   <a
-                    href="#sensitivity"
-                    className="group inline-flex items-center gap-1.5 text-fg-muted hover:text-accent transition-colors"
-                  >
-                    <span className="h-px w-0 bg-accent transition-all duration-200 group-hover:w-2.5" />
-                    Sensitivity Analysis
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#refusal"
-                    className="group inline-flex items-center gap-1.5 text-fg-muted hover:text-accent transition-colors"
-                  >
-                    <span className="h-px w-0 bg-accent transition-all duration-200 group-hover:w-2.5" />
-                    Refusal Contract (R-01..09)
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#coverage"
+                    href="#evidence"
                     className="group inline-flex items-center gap-1.5 text-fg-muted hover:text-accent transition-colors"
                   >
                     <span className="h-px w-0 bg-accent transition-all duration-200 group-hover:w-2.5" />
