@@ -15,7 +15,7 @@ export function Chain() {
   const { chain } = useContent();
 
   return (
-    <Section id="how" className="border-y border-line bg-bg-subtle">
+    <Section id="how" tone="accent-tint">
       <SectionHeading eyebrow={t("eyebrow")} title={chain.heading} lede={chain.lede} />
 
       <div ref={ref} className="relative mt-16">

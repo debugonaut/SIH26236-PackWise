@@ -12,7 +12,7 @@ export function Limits() {
   const t = useTranslations("Limits");
   const { limits } = useContent();
   return (
-    <Section id="limits" className="border-t border-line">
+    <Section id="limits" tone="accent-tint">
       <SectionHeading eyebrow={t("eyebrow")} title={limits.heading} lede={limits.lede} />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">

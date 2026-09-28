@@ -178,7 +178,7 @@ export function BarrierRidges() {
   return (
     <section
       id="ridge"
-      className="relative border-y border-line bg-field-2/40 py-16 sm:py-20 lg:py-24"
+      className="relative bg-field-2/40 py-16 sm:py-20 lg:py-24"
     >
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4 pb-6">

@@ -18,7 +18,7 @@ export function TaglineBand() {
   const t = useTranslations("Tagline");
   const thesis = t.has("thesis") ? t("thesis") : project.thesis;
   return (
-    <section className="relative border-y border-line bg-bg-subtle py-24 sm:py-32">
+    <section className="relative border-y border-accent-tint-border section-glow-tint py-24 sm:py-32">
       <Container>
         <p className="num mb-8 text-[11px] tracking-[0.18em] text-fg-subtle uppercase">
           {t("eyebrow")}
