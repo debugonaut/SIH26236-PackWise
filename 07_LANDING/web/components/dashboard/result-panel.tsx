@@ -16,7 +16,8 @@ import {
 import { materialImageSrc } from "@/lib/image-source";
 import { Thumb } from "@/components/dashboard/thumb";
 import { MaterialStack } from "@/components/dashboard/material-stack";
-import { Check, CircleCheck, TriangleAlert } from "@/components/ui/icon";
+import { PackagePreview } from "@/components/dashboard/package-preview";
+import { Check, CircleCheck, Eye, TriangleAlert } from "@/components/ui/icon";
 
 /* ---------------------------------------------------------------------------
    ResultPanel — the showcase for what the engine returns.
@@ -39,7 +40,22 @@ function SpecChip({ label, value }: { label: string; value: string }) {
   );
 }
 
-function MaterialCard({ item, index }: { item: MaterialItem; index: number }) {
+function MaterialCard({
+  item,
+  index,
+  preview,
+  previewed,
+  onPreview,
+}: {
+  item: MaterialItem;
+  index: number;
+  /** The illustration drawn inside this card, above its own facts. */
+  preview?: React.ReactNode;
+  /** Whether the preview currently shows this card's material. */
+  previewed?: boolean;
+  /** Given to the alternatives: switches the preview over to this material. */
+  onPreview?: () => void;
+}) {
   return (
     <motion.li
       initial={{ opacity: 0, y: 10 }}
@@ -47,6 +63,8 @@ function MaterialCard({ item, index }: { item: MaterialItem; index: number }) {
       transition={{ duration: 0.25, delay: Math.min(index * 0.05, 0.3), ease: [0.16, 1, 0.3, 1] }}
       className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface-2/80 p-4"
     >
+      {preview}
+
       <div className="flex items-start gap-3">
         <Thumb
           src={materialImageSrc(item.name, 44)}
@@ -68,6 +86,22 @@ function MaterialCard({ item, index }: { item: MaterialItem; index: number }) {
           </div>
           <p className="mt-0.5 text-[12px] text-fg-subtle">{item.example_products}</p>
         </div>
+        {onPreview && (
+          <button
+            type="button"
+            onClick={onPreview}
+            aria-pressed={Boolean(previewed)}
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors",
+              previewed
+                ? "border-accent bg-accent-soft text-fg"
+                : "border-line bg-surface text-fg-muted hover:border-line-strong hover:text-fg",
+            )}
+          >
+            <Eye size={12} strokeWidth={1.8} />
+            {previewed ? "In preview" : "Preview"}
+          </button>
+        )}
       </div>
 
       <p className="text-[12.5px] leading-relaxed text-fg-muted">{item.reasoning}</p>
@@ -161,10 +195,15 @@ export function ResultPanel({
   >({ phase: "running" });
   /** Bumping this re-runs the request without asking the user to re-enter data. */
   const [attempt, setAttempt] = React.useState(0);
+  /** Which ranked material the picture above the list is showing. */
+  const [previewId, setPreviewId] = React.useState<number | null>(null);
+  const previewRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const controller = new AbortController();
     setState({ phase: "running" });
+    /* A new answer brings new ids, so an old selection points at nothing. */
+    setPreviewId(null);
     requestRecommendation(request, { signal: controller.signal }).then(
       (data) => {
         if (!controller.signal.aborted) setState({ phase: "done", data });
@@ -248,6 +287,28 @@ export function ResultPanel({
   }
 
   const { data } = state;
+
+  /* ----------------------------------------------------------- Pack preview
+
+     The picture is the top pick's, and picking an alternative moves it there
+     rather than drawing a second canvas. `previewId` can only ever hold an id
+     from this response, so a stale one falls back to the recommendation. */
+  const ranked = data.recommendation ? [data.recommendation, ...data.alternatives] : [];
+  const shown = ranked.find((item) => item.id === previewId) ?? data.recommendation;
+  const showingAlternative = Boolean(
+    shown && data.recommendation && shown.id !== data.recommendation.id,
+  );
+  const showInPreview = (id: number) => {
+    setPreviewId(id);
+    /* The picture sits above the list, so a tap further down has to bring it
+       back into view or the change happens off-screen. */
+    requestAnimationFrame(() =>
+      previewRef.current?.scrollIntoView({
+        block: "nearest",
+        behavior: reduced ? "auto" : "smooth",
+      }),
+    );
+  };
 
   /* ------------------------------------------------------------- Refusal */
   if (isRefusal(data) && data.refusal) {
@@ -393,9 +454,44 @@ export function ResultPanel({
             Recommended
           </p>
           <ol className="flex flex-col gap-2.5">
-            <MaterialCard item={data.recommendation} index={0} />
+            <MaterialCard
+              item={data.recommendation}
+              index={0}
+              preview={
+                shown && (
+                  <div ref={previewRef} className="flex flex-col gap-2">
+                    <PackagePreview material={shown.name} commonName={shown.common_name} />
+                    {showingAlternative && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2">
+                        <span className="text-[11.5px] leading-relaxed text-fg-muted">
+                          Showing the pack for alternative #{shown.rank}, {shown.common_name}. The
+                          top pick is{" "}
+                          <strong className="font-semibold text-fg">
+                            {data.recommendation?.common_name}
+                          </strong>
+                          .
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewId(null)}
+                          className="rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg"
+                        >
+                          Back to top pick
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+            />
             {data.alternatives.map((item, index) => (
-              <MaterialCard key={item.id} item={item} index={index + 1} />
+              <MaterialCard
+                key={item.id}
+                item={item}
+                index={index + 1}
+                previewed={shown?.id === item.id}
+                onPreview={() => showInPreview(item.id)}
+              />
             ))}
           </ol>
         </>

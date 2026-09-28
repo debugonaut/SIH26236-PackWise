@@ -271,6 +271,21 @@ export function Hero() {
  * frame the pack was photographed on and the pack drifts away from it, so it is
  * ink on the plate; the right word drops lower and stays on the page proper.
  * Sizes are fixed from `lg` because the stage stops growing at container width.
+ *
+ * That reading holds in the light theme, where the page is the same colour as
+ * the plate. In the dark theme it does not, because the word is flush to the
+ * stage's left edge: the frame only begins around 26 % in, so roughly half of
+ * "SPECIFY" — including the whole first syllable — crosses onto the page proper,
+ * where dark ink on a near-black field is invisible and the word appears cut in
+ * half. So the dark theme draws it in the theme's own foreground and lets
+ * `mix-blend-difference` do the rest: the same class of colour difference either
+ * way, white on the page and ink-inverted over the cream, legible across the
+ * whole word instead of only the half that happens to land on the pack.
+ *
+ * That override is spelled `lg:[.dark_&]` rather than the `dark:` variant on
+ * purpose. Both colours are one class deep, so they score the same specificity
+ * and the winner would come down to the order Tailwind happens to emit them in;
+ * naming the ancestor makes the intent — and the result — unambiguous.
  */
 function GiantWord({
   progress,
@@ -291,7 +306,7 @@ function GiantWord({
       className={cn(
         "display text-[clamp(1.9rem,10vw,3.25rem)] lg:text-[6.5rem]",
         side === "left"
-          ? "text-fg lg:absolute lg:bottom-[27%] lg:left-0 lg:text-plate-ink"
+          ? "text-fg lg:absolute lg:bottom-[27%] lg:left-0 lg:text-plate-ink lg:[.dark_&]:text-fg dark:mix-blend-difference"
           : "text-fg lg:absolute lg:right-0 lg:bottom-[18%]",
       )}
     >
