@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import localFont from "next/font/local";
-import "./globals.css";
+import "../globals.css";
 
 import { ThemeProvider, themeScript } from "@/components/theme/theme-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
@@ -15,12 +16,12 @@ import { project } from "@/lib/content";
 const googleSans = localFont({
   src: [
     {
-      path: "../public/fonts/google-sans.woff2",
+      path: "../../public/fonts/google-sans.woff2",
       weight: "400 700",
       style: "normal",
     },
     {
-      path: "../public/fonts/google-sans-italic.woff2",
+      path: "../../public/fonts/google-sans-italic.woff2",
       weight: "400 700",
       style: "italic",
     },
@@ -30,7 +31,7 @@ const googleSans = localFont({
 });
 
 const jetbrainsMono = localFont({
-  src: "../public/fonts/jetbrains-mono.woff2",
+  src: "../../public/fonts/jetbrains-mono.woff2",
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
@@ -67,27 +68,52 @@ export const viewport: Viewport = {
 };
 
 import { AuthProvider } from "@/components/providers/auth-provider";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { notFound } from "next/navigation";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ 
+  children,
+  params
+}: { 
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!routing.locales.includes(locale as any)) {
+    notFound();
+  }
+  const messages = await getMessages();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       suppressHydrationWarning
       className={`${googleSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        {/* Runs before paint so the page never flashes the wrong theme. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/*
+         * Runs before paint so the page never flashes the wrong theme. It goes
+         * through `next/script` rather than a bare <script>: React 19 only runs
+         * a bare tag on the server, so every client render logged a console
+         * error about scripts inside components never executing.
+         */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
       </head>
       <body className="font-sans antialiased">
-        <ThemeProvider>
-          <AuthProvider>
-            <SmoothScroll>
-              <SiteLayout>{children}</SiteLayout>
-            </SmoothScroll>
-            <NoiseOverlay />
-          </AuthProvider>
-        </ThemeProvider>
+        <NextIntlClientProvider messages={messages}>
+          <ThemeProvider>
+            <AuthProvider>
+              <SmoothScroll>
+                <SiteLayout>{children}</SiteLayout>
+              </SmoothScroll>
+              <NoiseOverlay />
+            </AuthProvider>
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

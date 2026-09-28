@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { usePathname as useLocalePathname } from "@/i18n/routing";
 import { useAuth } from "@/components/providers/auth-provider";
+import { useLocalePrefix, withLocale } from "@/lib/use-locale-prefix";
 
 export type ScrollNavLink = { label: string; href: string };
 
@@ -29,12 +31,22 @@ export function MorphingScrollNavbar({
       Packaging<span>Advisor</span>
     </>
   ),
-  links = DEFAULT_LINKS,
   githubUrl: _githubUrl,
   socialUrl: _socialUrl,
   actionSlot,
-}: MorphingScrollNavbarProps) {
+}: Omit<MorphingScrollNavbarProps, "links">) {
   const { user } = useAuth();
+  const t = useTranslations("Nav");
+  
+  const links: ScrollNavLink[] = [
+    { label: t("problem"), href: "#problem" },
+    { label: t("howItWorks"), href: "#how" },
+    { label: t("example"), href: "#example" },
+    { label: t("evidence"), href: "#evidence" },
+    { label: t("limits"), href: "#limits" },
+    { label: t("questions"), href: "#questions" },
+  ];
+
   const [atTop, setAtTop] = useState(true);
   const [direction, setDirection] = useState<"up" | "down">("up");
   const [progress, setProgress] = useState(0);
@@ -79,8 +91,16 @@ export function MorphingScrollNavbar({
     };
   }, [links]);
 
-  const pathname = usePathname();
+  const pathname = useLocalePathname();
+  /**
+   * Locale-aware hrefs: the locale prefix (/en, /hi, …) has to survive moving
+   * between the landing page, the login view and the dashboard. `pathname`
+   * from next-intl's navigation is already locale-stripped, so prefixing the
+   * anchors with the current prefix keeps every link inside one locale.
+   */
+  const localePrefix = useLocalePrefix();
   const isLoginPage = pathname === "/login";
+  const localized = (href: string) => withLocale(localePrefix, href);
 
   const floating = !atTop;
   const compact = floating && direction === "down";
@@ -94,14 +114,14 @@ export function MorphingScrollNavbar({
         aria-label="Primary navigation"
       >
         <div className="msn-shell">
-          <a className="msn-brand" href={isLoginPage ? "/" : "#top"} aria-label="Go to top">
+          <a className="msn-brand" href={isLoginPage ? localized("/") : "#top"} aria-label={t("backToHome")}>
             {brand}
           </a>
           <div className="msn-links">
             {links.map((link) => (
               <a
                 aria-current={activeHref === link.href ? "location" : undefined}
-                href={isLoginPage ? `/${link.href}` : link.href}
+                href={isLoginPage ? localized(link.href) : link.href}
                 key={link.href}
               >
                 {link.label}
@@ -112,28 +132,28 @@ export function MorphingScrollNavbar({
             {actionSlot}
             <a
               className="msn-button msn-demo"
-              href={isLoginPage ? "/#calculator" : "#calculator"}
+              href={isLoginPage ? localized("/#calculator") : "#calculator"}
             >
-              <span>Try Demo</span>
+              <span>{t("tryDemo")}</span>
             </a>
             {user ? (
               <a
                 className="msn-button msn-signin flex items-center gap-1.5"
-                href="/dashboard"
+                href={localized("/dashboard")}
               >
                 <span className="size-1.5 rounded-full bg-white animate-pulse" />
-                <span>Dashboard</span>
+                <span>{t("dashboard")}</span>
               </a>
             ) : isLoginPage ? (
-              <a className="msn-button" href="/">
-                <span>Back to Home</span>
+              <a className="msn-button" href={localized("/")}>
+                <span>{t("backToHome")}</span>
               </a>
             ) : (
               <a
                 className="msn-button msn-signin"
-                href="/login"
+                href={localized("/login")}
               >
-                <span>Sign In</span>
+                <span>{t("signIn")}</span>
               </a>
             )}
           </div>

@@ -3,7 +3,8 @@
 import * as React from "react";
 import { useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { usePathname, useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { Check, ChevronDown, Translator } from "@/components/ui/icon";
 
@@ -15,7 +16,7 @@ import { Check, ChevronDown, Translator } from "@/components/ui/icon";
 /* without having to read English first. The code is secondary information.    */
 /* --------------------------------------------------------------------------- */
 
-export const LANGUAGES = [
+const LANGUAGES = [
   { code: "en", name: "English" },
   { code: "hi", name: "हिन्दी" },
   { code: "bn", name: "বাংলা" },
@@ -28,59 +29,34 @@ export const LANGUAGES = [
   { code: "pa", name: "ਪੰਜਾਬੀ" },
 ] as const;
 
-export type LanguageCode = (typeof LANGUAGES)[number]["code"];
-
 /**
- * The language picker component.
+ * The language picker.
  *
- * Uses a translator SVG icon instead of a globe icon.
- * Features:
- *  - displays the translator SVG icon and current language;
- *  - switches locale with URL prefix updating when localized, plus cookie/storage persistence;
- *  - animated dropdown listbox with smooth motion, keyboard navigation, and outside-click dismissal.
+ * behaviour:
+ *  - shows the current locale's own name with a translator SVG icon;
+ *  - switches locale through next-intl's router, so the page, its messages and
+ *    the URL prefix all move together;
+ *  - closes on outside click and Escape, returns focus to the trigger, and is
+ *    fully keyboard navigable.
  */
 export function LanguageSwitcher({ className }: { className?: string }) {
+  const t = useTranslations("Nav");
+  const locale = useLocale();
   const router = useRouter();
-  const pathname = usePathname() || "";
+  const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
 
-  // Detect current locale from URL path e.g. /hi/login -> 'hi', or /mr -> 'mr'
-  const pathLocaleMatch = pathname.match(/^\/([a-z]{2})(?:\/|$)/);
-  const detectedLocale = pathLocaleMatch ? pathLocaleMatch[1] : null;
-
-  const [selectedLocale, setSelectedLocale] = React.useState<string>(detectedLocale || "en");
   const [open, setOpen] = React.useState(false);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
 
-  React.useEffect(() => {
-    if (detectedLocale && detectedLocale !== selectedLocale) {
-      setSelectedLocale(detectedLocale);
-    } else if (!detectedLocale && typeof window !== "undefined") {
-      const stored = localStorage.getItem("packwise-locale");
-      if (stored && LANGUAGES.some((l) => l.code === stored)) {
-        setSelectedLocale(stored);
-      }
-    }
-  }, [detectedLocale, selectedLocale]);
-
-  const current = LANGUAGES.find((lang) => lang.code === selectedLocale) ?? LANGUAGES[0];
+  const current = LANGUAGES.find((lang) => lang.code === locale) ?? LANGUAGES[0];
 
   const switchTo = (nextLocale: string) => {
     setOpen(false);
-    if (nextLocale === selectedLocale) return;
-
-    setSelectedLocale(nextLocale);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("packwise-locale", nextLocale);
-      document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
-    }
-
+    if (nextLocale === locale) return;
     startTransition(() => {
-      if (pathLocaleMatch) {
-        const remaining = pathname.replace(/^\/[a-z]{2}/, "") || "/";
-        router.replace(`/${nextLocale}${remaining === "/" ? "" : remaining}`);
-      }
+      router.replace(pathname, { locale: nextLocale });
     });
   };
 
@@ -121,9 +97,9 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         onKeyDown={onTriggerKeyDown}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Select language"
+        aria-label={t("langLabel")}
         className={cn(
-          "inline-flex h-9 sm:h-10 cursor-pointer select-none items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-[12.5px] sm:text-[13px] font-medium text-fg",
+          "inline-flex h-9 cursor-pointer select-none items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-[13px] font-medium text-fg",
           "transition-[color,border-color,background-color] duration-200 hover:border-line-strong hover:bg-surface-2 hover:text-accent",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           (open || isPending) && "border-line-strong bg-surface-2 text-accent",
@@ -131,8 +107,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         )}
       >
         <Translator size={15} className="shrink-0" />
-        <span className="hidden sm:inline max-w-[5.5rem] truncate">{current.name}</span>
-        <span className="sm:hidden text-[11px] uppercase font-semibold">{current.code}</span>
+        <span className="max-w-[5.5rem] truncate">{current.name}</span>
         <ChevronDown
           size={13}
           className={cn("shrink-0 text-fg-subtle transition-transform duration-200", open && "rotate-180")}
@@ -143,7 +118,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         {open && (
           <motion.ul
             role="listbox"
-            aria-label="Languages"
+            aria-label={t("langLabel")}
             initial={{ opacity: 0, y: -4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: 0.12 } }}
@@ -152,7 +127,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             className="absolute right-0 top-full z-50 mt-2 max-h-[min(21rem,60vh)] w-44 origin-top-right overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-xl"
           >
             {LANGUAGES.map((lang) => {
-              const isActive = lang.code === selectedLocale;
+              const isActive = lang.code === locale;
               return (
                 <li key={lang.code} role="option" aria-selected={isActive}>
                   <button

@@ -21,6 +21,7 @@ import {
 import { commodityImageSrc } from "@/lib/image-source";
 import { loadMarketIndex, marketSubtitle, searchMarket, type MarketProduct } from "@/lib/market-index";
 import type { RecommendRequest } from "@/lib/api";
+import { useTranslations } from "next-intl";
 import { Check, Sprout, Thermometer, Layers, Gauge } from "@/components/ui/icon";
 
 /* ---------------------------------------------------------------------------
@@ -79,19 +80,12 @@ const INITIAL_DATA: WizardData = {
   allowPerforation: true,
 };
 
-const STEPS: WizardStep[] = [
-  { id: "commodity", label: "Commodity", icon: Sprout },
-  { id: "storage", label: "Storage", icon: Thermometer },
-  { id: "package", label: "Package", icon: Layers },
-  { id: "preferences", label: "Preferences", icon: Gauge },
+const STEPS: Pick<WizardStep, "id" | "icon">[] = [
+  { id: "commodity", icon: Sprout },
+  { id: "storage", icon: Thermometer },
+  { id: "package", icon: Layers },
+  { id: "preferences", icon: Gauge },
 ];
-
-const STEP_HINTS: Record<string, string> = {
-  commodity: "Search any food by English or Hindi name. Composition values come from the seeded IFCT 2017 catalogue and are editable if you have better numbers.",
-  storage: "How long, and where? These drive the requirement: shelf life, temperature, humidity and transport duration.",
-  package: "The pack geometry the barriers act through, in the units the engine expects.",
-  preferences: "What matters most to you? Everything here has a default.",
-};
 
 /* ------------------------------------------------------------------------- */
 /* Commodity combobox — search with thumbnails, keyboard navigation           */
@@ -128,6 +122,7 @@ function CommodityCombobox({
   value: string;
   onChange: (id: string) => void;
 }) {
+  const t = useTranslations("Dashboard.commodity");
   const [query, setQuery] = React.useState("");
   const [open, setOpen] = React.useState(false);
   const [highlight, setHighlight] = React.useState(0);
@@ -196,9 +191,9 @@ function CommodityCombobox({
   return (
     <div ref={boxRef} className="relative flex flex-col gap-2">
       <label htmlFor="commodity-search" className="text-[13px] font-semibold text-fg">
-        Commodity
+        {t("label")}
         <span className="mt-0.5 block text-[11px] font-normal text-fg-subtle">
-          English or Hindi — try &ldquo;kela&rdquo; or &ldquo;biscuit&rdquo;
+          {t("searchHint")}
         </span>
       </label>
       <div className="relative">
@@ -230,7 +225,7 @@ function CommodityCombobox({
               onClick={() => onChange("")}
               className="rounded-md px-2 py-1 text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg"
             >
-              Change
+              {t("change")}
             </button>
           </div>
         ) : (
@@ -241,7 +236,7 @@ function CommodityCombobox({
             aria-expanded={open}
             aria-controls="commodity-listbox"
             autoComplete="off"
-            placeholder="Search a food…"
+            placeholder={t("searchPlaceholder")}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -279,7 +274,7 @@ function CommodityCombobox({
               {flatResults.length === 0 && (
                 <li className="px-3 py-4 text-center text-[12px] text-fg-subtle">
                   {marketIndex
-                    ? "No match in the catalogue or the market — try a brand like “Parle” or a food like “biscuit”"
+                    ? t("noMatch")
                     : marketFailed
                       ? "The market catalogue did not load. The 44-row catalogue above still works."
                       : "Loading the market catalogue…"}
@@ -307,12 +302,14 @@ function CommodityCombobox({
                       </span>
                       <span className="block truncate text-[11px] text-fg-subtle">
                         {commoditySubtitle(row)}
-                        {row.completeness === "FULL" ? " · validated" : " · moisture & fat on file"}
+                        {row.completeness === "FULL"
+                          ? ` · ${t("validated")}`
+                          : ` · ${t("onFile")}`}
                       </span>
                     </span>
                     {row.respires && (
                       <span className="shrink-0 rounded-full border border-line bg-surface-2 px-2 py-0.5 text-[10px] font-medium text-fg-muted">
-                        respiring
+                        {t("respiring")}
                       </span>
                     )}
                   </button>
@@ -577,6 +574,11 @@ function buildRequest(data: WizardData, market: MarketProduct[] | null): Recomme
 
 export function RecommendationWizard() {
   const reduced = useReducedMotion();
+  const t = useTranslations("Dashboard");
+  const steps: WizardStep[] = STEPS.map((step) => ({
+    ...step,
+    label: t(`steps.${step.id}`),
+  }));
   const [current, setCurrent] = React.useState(0);
   const [data, setData] = React.useState<WizardData>(INITIAL_DATA);
   const [restored, setRestored] = React.useState(false);
@@ -600,7 +602,7 @@ export function RecommendationWizard() {
       if (raw) {
         const saved = JSON.parse(raw) as { current?: number; data?: Partial<WizardData> };
         if (typeof saved.current === "number") {
-          setCurrent(Math.max(0, Math.min(STEPS.length - 1, saved.current)));
+          setCurrent(Math.max(0, Math.min(steps.length - 1, saved.current)));
         }
         if (saved.data) setData({ ...INITIAL_DATA, ...saved.data });
         setRestored(true);
@@ -671,7 +673,7 @@ export function RecommendationWizard() {
   };
 
   const error = stepError(current, data);
-  const atEnd = current === STEPS.length - 1;
+  const atEnd = current === steps.length - 1;
   const submitted = atEnd && error === null && data.commodityId !== "";
   const step = STEPS[current];
   const request = React.useMemo(
@@ -681,12 +683,12 @@ export function RecommendationWizard() {
 
   const goNext = () => {
     if (error) return;
-    setCurrent((c) => Math.min(STEPS.length - 1, c + 1));
+    setCurrent((c) => Math.min(steps.length - 1, c + 1));
   };
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <WizardStepper steps={STEPS} current={current} onStepClick={setCurrent} />
+      <WizardStepper steps={steps} current={current} onStepClick={setCurrent} />
 
       {/* The step content is deliberately not wrapped in a panel. A rounded,
           overflow-hidden card clipped the commodity dropdown the moment the
@@ -704,7 +706,7 @@ export function RecommendationWizard() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-20 flex flex-col gap-5"
             >
-              <p className="text-[13px] leading-relaxed text-fg-muted">{STEP_HINTS[step.id]}</p>
+              <p className="text-[13px] leading-relaxed text-fg-muted">{t(`hints.${step.id}`)}</p>
 
               {current === 0 && (
                 <>
@@ -713,7 +715,7 @@ export function RecommendationWizard() {
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                       <TextField
                         id="rec-moisture"
-                        label="Moisture"
+                        label={t("fields.moisture")}
                         plain="from the catalogue, editable"
                         unit="%"
                         value={data.moisturePct}
@@ -723,7 +725,7 @@ export function RecommendationWizard() {
                       />
                       <TextField
                         id="rec-fat"
-                        label="Fat / oil"
+                        label={t("fields.fat")}
                         plain="from the catalogue, editable"
                         unit="%"
                         value={data.fatPct}
@@ -733,7 +735,7 @@ export function RecommendationWizard() {
                       />
                       <TextField
                         id="rec-respiration"
-                        label="Respiration rate"
+                        label={t("fields.respiration")}
                         plain="fresh produce only"
                         unit="cm³/kg·h"
                         value={data.respirationRate}
@@ -750,7 +752,7 @@ export function RecommendationWizard() {
                   {data.commodityId && Number(data.moisturePct) > 20 && (
                     <TextField
                       id="rec-critical-moisture"
-                      label="Critical moisture"
+                      label={t("fields.criticalMoisture")}
                       plain="moist foods need this — where quality is lost (staling, spoilage)"
                       unit="%"
                       value={data.criticalMoisturePct}
@@ -773,7 +775,7 @@ export function RecommendationWizard() {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <TextField
                       id="rec-shelf-life"
-                      label="Shelf life"
+                      label={t("fields.shelfLife")}
                       plain="How long it must last"
                       unit="day"
                       value={data.shelfLifeDays}
@@ -783,7 +785,7 @@ export function RecommendationWizard() {
                     />
                     <TextField
                       id="rec-temp"
-                      label="Storage temperature"
+                      label={t("fields.storageTemp")}
                       plain="Cold chain or ambient"
                       unit="°C"
                       value={data.storageTempC}
@@ -794,7 +796,7 @@ export function RecommendationWizard() {
                     />
                     <TextField
                       id="rec-rh"
-                      label="Relative humidity"
+                      label={t("fields.relativeHumidity")}
                       plain="Where it will sit"
                       unit="%"
                       value={data.relativeHumidityPct}
@@ -806,7 +808,7 @@ export function RecommendationWizard() {
                   </div>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <Segmented
-                      legend="Storage type"
+                      legend={t("fields.storageType")}
                       value={data.storageType}
                       onChange={(v) => set("storageType", v)}
                       options={[
@@ -817,7 +819,7 @@ export function RecommendationWizard() {
                     />
                     <TextField
                       id="rec-transport"
-                      label="Transport duration"
+                      label={t("fields.transport")}
                       plain="Total hours in transit"
                       unit="h"
                       value={data.transportHours}
@@ -833,7 +835,7 @@ export function RecommendationWizard() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <TextField
                     id="rec-fill"
-                    label="Fill weight"
+                    label={t("fields.fillWeight")}
                     plain="Product mass inside the pack"
                     unit="g"
                     value={data.fillWeightG}
@@ -843,7 +845,7 @@ export function RecommendationWizard() {
                   />
                   <TextField
                     id="rec-area"
-                    label="Permeable area"
+                    label={t("fields.permeableArea")}
                     plain="Film area the product breathes through"
                     unit="m²"
                     value={data.permeableAreaM2}
@@ -853,7 +855,7 @@ export function RecommendationWizard() {
                   />
                   <TextField
                     id="rec-volume"
-                    label="Free volume"
+                    label={t("fields.freeVolume")}
                     plain="Headspace gas volume"
                     unit="cm³"
                     value={data.freeVolumeCm3}
@@ -867,7 +869,7 @@ export function RecommendationWizard() {
               {current === 3 && (
                 <>
                   <Segmented
-                    legend="Prioritise"
+                    legend={t("fields.prioritise")}
                     value={data.prioritise}
                     onChange={(v) => set("prioritise", v)}
                     options={[
@@ -878,7 +880,7 @@ export function RecommendationWizard() {
                   />
                   <div className="flex flex-col gap-2">
                     <span className="text-[13px] font-semibold text-fg">
-                      Micro-perforation allowed
+                      {t("fields.perforation")}
                       <span className="mt-0.5 block text-[11px] font-normal text-fg-subtle">
                         Defaults on for fresh produce
                       </span>
@@ -902,12 +904,12 @@ export function RecommendationWizard() {
                 disabled={current === 0}
                 className="rounded-lg border border-line bg-surface-2 px-4 py-2 text-xs font-semibold text-fg-muted transition-colors hover:text-fg disabled:pointer-events-none disabled:opacity-45"
               >
-                Back
+                {t("nav.back")}
               </button>
               {error ? (
                 <span className="text-[11px] font-semibold text-refuse">{error}</span>
               ) : (
-                <span className="text-[11px] font-medium text-fg-subtle">saved as you type</span>
+                <span className="text-[11px] font-medium text-fg-subtle">{t("nav.savedAsYouType")}</span>
               )}
               <button
                 type="button"
@@ -915,7 +917,7 @@ export function RecommendationWizard() {
                 disabled={Boolean(error)}
                 className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-accent-fg transition-colors hover:bg-accent-deep disabled:pointer-events-none disabled:opacity-45"
               >
-                {atEnd ? "Review request" : "Continue"}
+                {atEnd ? t("nav.review") : t("nav.continue")}
                 <Check size={14} strokeWidth={2} />
               </button>
             </div>

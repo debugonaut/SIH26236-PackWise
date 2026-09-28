@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
 import { Counter } from "@/components/ui/counter";
@@ -16,20 +17,20 @@ import {
   Ruler,
   Scroll,
 } from "@/components/ui/icon";
-import { coverage } from "@/lib/content";
+import { useContent } from "@/lib/use-content";
 
 const icons = [Database, BookOpen, Scroll, ListChecks, Layers, FileText, Ruler, Gauge];
 
 export function Coverage() {
+  const t = useTranslations("Coverage");
+  const { coverage } = useContent();
   return (
     <Section id="evidence" className="overflow-hidden">
-      {/* The one place a grid appears: this section is about the data, so a faint
-          technical texture belongs here and nowhere else. */}
       <GridBackdrop size={44} />
 
       <div className="relative flex flex-col">
       <SectionHeading
-        eyebrow="09 · The evidence base"
+        eyebrow={t("eyebrow")}
         title={coverage.heading}
         lede={coverage.lede}
       />
@@ -62,23 +63,18 @@ export function Coverage() {
       <div className="mt-8 grid gap-5 lg:grid-cols-2">
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-            How correctness is shown
+            {t("correctnessLabel")}
           </p>
           <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">
-            There is no accuracy percentage anywhere in this project, because the problem statement
-            specifies no metric and there is no classifier here. Correctness is demonstrated by
-            reproducing nine published results, each with an expected value and a stated tolerance.
+            {t("correctnessBody")}
           </p>
         </div>
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-            What is deliberately not here
+            {t("notHereLabel")}
           </p>
           <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">
-            No synthetic property values. No interpolated numbers presented as measured.            No accuracy
-            figure for a system that has not been built. Machine learning appears only where it
-            estimates a missing value, and it is always labelled as an estimate with its model and
-            interval attached.
+            {t("notHereBody")}
           </p>
         </div>
       </div>

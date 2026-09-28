@@ -6,15 +6,18 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { Badge } from "@/components/ui/badge";
 import { FileText, Hash, ListChecks, Scroll, ShieldCheck } from "@/components/ui/icon";
-import { provenance } from "@/lib/content";
+import { useTranslations } from "next-intl";
+import { useContent } from "@/lib/use-content";
 
 const levelIcons = [Hash, FileText, ListChecks, ShieldCheck, Scroll];
 
 export function Provenance() {
+  const t = useTranslations("Provenance");
+  const { provenance } = useContent();
   return (
     <Section id="provenance">
       <SectionHeading
-        eyebrow="05 · Where the numbers come from"
+        eyebrow={t("eyebrow")}
         title={provenance.heading}
         lede={provenance.lede}
       />
@@ -43,11 +46,11 @@ export function Provenance() {
                   <div className="rounded-2xl border border-line bg-surface p-4 transition-colors duration-300 hover:border-line-strong sm:p-5">
                     <div className="flex items-center gap-2">
                       <span className="num text-[10px] tracking-[0.16em] text-fg-subtle uppercase">
-                        Level {index + 1}
+                      Level {index + 1}
                       </span>
                       {index === 0 ? (
                         <Badge tone="accent" className="px-2 py-0.5 text-[10px]">
-                          what you see
+                          {t("whatYouSee")}
                         </Badge>
                       ) : null}
                     </div>
@@ -72,7 +75,7 @@ export function Provenance() {
           <Reveal delay={0.16}>
             <div>
               <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-                How each input is labelled
+                {t("howLabelled")}
               </p>
               <ul className="mt-4 flex flex-col divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
                 {provenance.badges.map((badge) => (
@@ -90,8 +93,7 @@ export function Provenance() {
                 ))}
               </ul>
               <p className="mt-3 text-[12px] leading-relaxed text-fg-subtle">
-                A measurement and an estimate never look alike in an answer. That distinction is the
-                whole reason the labelling exists.
+                {t("labelsNote")}
               </p>
             </div>
           </Reveal>

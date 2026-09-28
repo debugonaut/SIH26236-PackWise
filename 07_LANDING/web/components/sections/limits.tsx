@@ -4,13 +4,16 @@ import * as React from "react";
 import { motion } from "motion/react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
+import { useTranslations } from "next-intl";
 import { CircleCheck, Info, XCircle } from "@/components/ui/icon";
-import { limits } from "@/lib/content";
+import { useContent } from "@/lib/use-content";
 
 export function Limits() {
+  const t = useTranslations("Limits");
+  const { limits } = useContent();
   return (
     <Section id="limits" className="border-t border-line">
-      <SectionHeading eyebrow="10 · Limits" title={limits.heading} lede={limits.lede} />
+      <SectionHeading eyebrow={t("eyebrow")} title={limits.heading} lede={limits.lede} />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">
         <Reveal>
@@ -20,7 +23,7 @@ export function Limits() {
                 <CircleCheck size={13} />
               </span>
               <span className="num text-[11px] tracking-[0.14em] text-ok uppercase">
-                What we claim
+                {t("whatWeClaim")}
               </span>
             </div>
             <ul className="mt-5 flex flex-col gap-3.5">
@@ -41,7 +44,7 @@ export function Limits() {
                 <XCircle size={13} />
               </span>
               <span className="num text-[11px] tracking-[0.14em] text-fg-muted uppercase">
-                What we do not claim
+                {t("whatWeDoNotClaim")}
               </span>
             </div>
             <ul className="mt-5 flex flex-col gap-3.5">
@@ -60,10 +63,10 @@ export function Limits() {
         <Reveal>
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
-              The nine limits, itemised
+              {t("nineLimits")}
             </p>
             <p className="text-[12px] text-fg-subtle">
-              Every one of these is stated in the output, at the point of use.
+              {t("nineLimitsNote")}
             </p>
           </div>
         </Reveal>
@@ -98,8 +101,7 @@ export function Limits() {
           <div>
             <p className="text-sm leading-relaxed font-medium text-fg">{limits.disclaimer}</p>
             <p className="mt-2 text-[12.5px] leading-relaxed text-fg-subtle">
-              A demonstration that refuses correctly on an unsupported commodity is more convincing
-              than one that answers everywhere.
+              {t("disclaimerFooter")}
             </p>
           </div>
         </div>

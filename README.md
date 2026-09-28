@@ -16,7 +16,7 @@ illustrative. Nothing is estimated and presented as measured. SIH.
 ## 1. Provenance of the problem statement!
 
 The problem-statement text this folder is built against was **supplied by the team on 2026-09-25**.
-No portal URL, retrieval timestamp or content hash was provided with it.
+No portal URL, retrieval timestamp or content hash was provided with it. SIH new.
 
 Consequences, recorded rather than hidden:
 

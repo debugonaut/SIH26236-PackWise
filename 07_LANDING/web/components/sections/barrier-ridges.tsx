@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
 import { ArrowDown } from "@/components/ui/icon";
+import { useTranslations } from "next-intl";
 import { arithmetic } from "@/lib/content";
 
 /* ---------------------------------------------------------------------------
@@ -162,6 +163,7 @@ function RidgeLayer({
 }
 
 export function BarrierRidges() {
+  const t = useTranslations("BarrierRidges");
   const frameRef = React.useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: frameRef, offset: ["start end", "end start"] });
@@ -181,15 +183,13 @@ export function BarrierRidges() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
           <div>
-            <Tag tone="fg">Three measured films</Tag>
+            <Tag tone="fg">{t("tag")}</Tag>
             <h2 className="mt-4 max-w-xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              One line they all miss
+              {t("title")}
             </h2>
           </div>
           <p className="max-w-sm text-[13px] leading-relaxed text-fg-muted">
-            Each ridge is a film measured at 38 °C and 90 % relative humidity. Height is the measured
-            rate from the requirement to the worst film, so taller means more permeable. The dashed
-            line is what the biscuit pack actually needs.
+            {t("description")}
           </p>
         </div>
 
@@ -210,14 +210,14 @@ export function BarrierRidges() {
           {/* Overlay chrome, as in the reference. */}
           <div className="absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-4 p-5 sm:p-7">
             <div className="flex flex-col gap-2">
-              <span className="tag text-fg-muted">Barrier spectrum</span>
-              <span className="tag text-fg-subtle">Food packaging · measured values</span>
+              <span className="tag text-fg-muted">{t("barrierSpectrum")}</span>
+              <span className="tag text-fg-subtle">{t("foodPackaging")}</span>
             </div>
             <motion.div
               style={reduced ? undefined : { x: lineX }}
               className="flex items-center gap-2 rounded-md border border-line bg-surface/95 px-2.5 py-1.5"
             >
-              <span className="num text-[11px] text-fg-muted">Requirement</span>
+              <span className="num text-[11px] text-fg-muted">{t("requirement")}</span>
               <span className="num text-[12px] font-semibold text-accent">
                 ≤ {arithmetic.verdict.required}
               </span>
@@ -251,7 +251,7 @@ export function BarrierRidges() {
               className="h-px origin-left border-t border-dashed border-accent"
             />
             <span className="num absolute -top-5 left-5 rounded-sm bg-bg/90 px-1.5 py-0.5 text-[10px] tracking-wide text-accent">
-              every film here is above this line
+              {t("everyFilmAbove")}
             </span>
           </div>
 
@@ -263,15 +263,14 @@ export function BarrierRidges() {
             <div className="flex flex-wrap items-center justify-between gap-5">
               <div className="max-w-xl">
                 <p className="text-base leading-snug font-semibold tracking-tight text-fg sm:text-lg">
-                  Everything on this shelf is above the line.
+                  {t("panelTitle")}
                 </p>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">
-                  A plain PET film is six to ten times too permeable for that biscuit pack. No lookup
-                  table produces this fact. Only the arithmetic does.
+                  {t("panelDescription")}
                 </p>
               </div>
               <Button href="#example" variant="secondary" hover="draw" showArrow>
-                See the calculation
+                {t("seeCalculation")}
               </Button>
             </div>
           </motion.div>
@@ -284,7 +283,7 @@ export function BarrierRidges() {
               className="flex items-center gap-2 rounded-md border border-line bg-surface/90 px-2.5 py-1.5 text-fg-subtle backdrop-blur-sm"
             >
               <ArrowDown size={13} />
-              <span className="tag">Scroll to compare</span>
+              <span className="tag">{t("scrollToCompare")}</span>
             </motion.span>
           </div>
         </div>
