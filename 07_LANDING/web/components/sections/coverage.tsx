@@ -65,7 +65,7 @@ export function Coverage() {
           <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
             {t("correctnessLabel")}
           </p>
-          <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">
+          <p className="mt-3 text-[13px] leading-snug text-fg-muted">
             {t("correctnessBody")}
           </p>
         </div>
@@ -73,7 +73,7 @@ export function Coverage() {
           <p className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
             {t("notHereLabel")}
           </p>
-          <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">
+          <p className="mt-3 text-[13px] leading-snug text-fg-muted">
             {t("notHereBody")}
           </p>
         </div>

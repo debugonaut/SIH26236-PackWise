@@ -116,7 +116,7 @@ export function Navbar() {
 
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <ThemeToggle className="hidden sm:inline-flex" />
-              <Button href="#example" size="sm" className="hidden md:inline-flex">
+              <Button href="#calculator" size="sm" className="hidden md:inline-flex">
                 Try an example
               </Button>
               <button
@@ -200,7 +200,7 @@ export function Navbar() {
                 className="mt-8 flex flex-col gap-4"
               >
                 <ThemeToggle className="self-start" />
-                <Button href="#example" size="lg" full showArrow onClick={() => setOpen(false)}>
+                <Button href="#calculator" size="lg" full showArrow onClick={() => setOpen(false)}>
                   Try an example
                 </Button>
               </motion.div>

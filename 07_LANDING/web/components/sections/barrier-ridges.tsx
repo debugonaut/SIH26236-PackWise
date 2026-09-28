@@ -269,7 +269,7 @@ export function BarrierRidges() {
                   {t("panelDescription")}
                 </p>
               </div>
-              <Button href="#example" variant="secondary" hover="draw" showArrow>
+              <Button href="#calculator" variant="secondary" hover="draw" showArrow>
                 {t("seeCalculation")}
               </Button>
             </div>

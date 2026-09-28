@@ -387,9 +387,9 @@ function Slider({ id, label, plain, value, min, max, step, unit, decimals = 0, o
           {label}
           <span className="mt-0.5 block text-[11px] font-normal text-fg-subtle">{plain}</span>
         </label>
-        <span className="num shrink-0 rounded-full border border-line bg-surface-2 px-2 py-0.5 text-xs text-fg">
+        <span className="num shrink-0 rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-[13px] font-medium text-fg">
           {value.toFixed(decimals)}
-          <span className="ml-1 text-fg-subtle">{unit}</span>
+          <span className="ml-1 font-normal text-fg-subtle">{unit}</span>
         </span>
       </div>
       <div className="relative">
@@ -407,7 +407,7 @@ function Slider({ id, label, plain, value, min, max, step, unit, decimals = 0, o
           step={step}
           value={value}
           onChange={(event) => onChange(Number(event.target.value))}
-          className="relative h-5 w-full cursor-grab appearance-none bg-transparent accent-accent active:cursor-grabbing [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-bg [&::-moz-range-thumb]:bg-accent [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-bg [&::-webkit-slider-thumb]:bg-accent [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-200 hover:[&::-webkit-slider-thumb]:scale-115"
+          className="relative h-5 w-full cursor-grab appearance-none bg-transparent accent-accent active:cursor-grabbing [&::-moz-range-thumb]:size-[18px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-bg [&::-moz-range-thumb]:bg-accent [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-bg [&::-webkit-slider-thumb]:bg-accent [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-200 hover:[&::-webkit-slider-thumb]:scale-110"
         />
       </div>
     </div>
@@ -566,13 +566,13 @@ export function RequirementCalculator() {
       <div className="grid gap-0 lg:grid-cols-[1fr_1fr]">
         {/* Left Column: Direct Food Property Inputs */}
         <div className="flex flex-col gap-5 border-b border-line p-5 sm:p-6 lg:border-r lg:border-b-0">
-          <p className="text-[13px] leading-relaxed text-fg-muted">
+          <p className="text-[13px] text-fg-muted">
             {commodity === "strawberries" &&
-              "Move the temperature and pack sliders. Fresh strawberries continue respiring in the pack; the target OTR is calculated to maintain aerobic equilibrium without suffocation."}
+              "Set the pack conditions — OTR updates instantly."}
             {commodity === "biscuits" &&
-              "Move the moisture sliders. Nothing here is a lookup table; the required WVTR is computed from these values to keep the biscuit crisp."}
+              "Set the pack conditions — WVTR updates instantly."}
             {commodity === "recommender" &&
-              "Supply food properties directly. The system dynamically matches the 10 packaging materials from the database against fat%, moisture, storage temp, and shelf-life constraints."}
+              "Set the food properties — materials ranked live."}
           </p>
 
           {commodity === "strawberries" && (
@@ -580,7 +580,7 @@ export function RequirementCalculator() {
               <Slider
                 id="calc-sb-mass"
                 label="Pack fruit weight"
-                plain="Total weight of fresh strawberries in punnet"
+                plain="Fresh strawberries per punnet"
                 value={sbMass}
                 min={100}
                 max={1000}
@@ -591,7 +591,7 @@ export function RequirementCalculator() {
               <Slider
                 id="calc-sb-temp"
                 label="Storage temperature"
-                plain="4°C cold chain vs. 15-20°C ambient retail display"
+                plain="Cold chain vs. ambient retail"
                 value={sbTemp}
                 min={1}
                 max={25}
@@ -602,7 +602,7 @@ export function RequirementCalculator() {
               <Slider
                 id="calc-sb-area"
                 label="Lidding / pouch surface area"
-                plain="Effective breathing surface of the packaging"
+                plain="Breathing surface of the pack"
                 value={sbArea}
                 min={150}
                 max={1200}
@@ -613,7 +613,7 @@ export function RequirementCalculator() {
               <Slider
                 id="calc-sb-days"
                 label="Target shelf life"
-                plain="Desired days until commercial sale"
+                plain="Days until commercial sale"
                 value={sbDays}
                 min={2}
                 max={14}
@@ -628,8 +628,8 @@ export function RequirementCalculator() {
             <>
               <Slider
                 id="calc-mass"
-                label="How much does one pack weigh?"
-                plain="Total product weight inside the pack"
+                label="Pack weight"
+                plain="Product weight per pack"
                 value={mass}
                 min={30}
                 max={1000}
@@ -640,7 +640,7 @@ export function RequirementCalculator() {
               <Slider
                 id="calc-initial"
                 label="Moisture when packed"
-                plain="The product's moisture content at the time of packing"
+                plain="At time of packing"
                 value={initial}
                 min={0.5}
                 max={12}
@@ -651,8 +651,8 @@ export function RequirementCalculator() {
               />
               <Slider
                 id="calc-critical"
-                label="Moisture when it goes stale"
-                plain="Where crispness fails. Critical moisture threshold"
+                label="Moisture when stale"
+                plain="Crispness fails here"
                 value={critical}
                 min={1}
                 max={20}
@@ -663,8 +663,8 @@ export function RequirementCalculator() {
               />
               <Slider
                 id="calc-area"
-                label="Surface area of the film"
-                plain="The area of packaging that moisture can pass through"
+                label="Film surface area"
+                plain="Area moisture passes through"
                 value={area}
                 min={100}
                 max={2000}
@@ -674,8 +674,8 @@ export function RequirementCalculator() {
               />
               <Slider
                 id="calc-days"
-                label="Shelf life you need"
-                plain="How long the biscuit must stay crisp"
+                label="Target shelf life"
+                plain="How long it must stay crisp"
                 value={days}
                 min={15}
                 max={540}
@@ -690,8 +690,8 @@ export function RequirementCalculator() {
             <>
               <Slider
                 id="rec-fat"
-                label="Fat / Oil Content"
-                plain="High lipid foods (>10%) demand high grease and oxidation barrier"
+                label="Fat / Oil content"
+                plain="High fat demands grease barrier"
                 value={foodFat}
                 min={0}
                 max={60}
@@ -701,8 +701,8 @@ export function RequirementCalculator() {
               />
               <Slider
                 id="rec-moisture"
-                label="Food Moisture %"
-                plain="Initial moisture percentage of the food product"
+                label="Food moisture"
+                plain="Initial moisture of the food"
                 value={foodMoisture}
                 min={1}
                 max={85}
@@ -712,8 +712,8 @@ export function RequirementCalculator() {
               />
               <Slider
                 id="rec-shelflife"
-                label="Desired Shelf Life"
-                plain="Commercial storage lifespan needed"
+                label="Target shelf life"
+                plain="Commercial lifespan needed"
                 value={foodShelfLife}
                 min={15}
                 max={365}
@@ -723,8 +723,8 @@ export function RequirementCalculator() {
               />
               <Slider
                 id="rec-temp"
-                label="Storage Temperature"
-                plain="Cold chain (-18°C) vs. ambient (25°C) or tropical (40°C)"
+                label="Storage temperature"
+                plain="Cold chain vs. ambient vs. tropical"
                 value={foodTemp}
                 min={-18}
                 max={45}
@@ -776,10 +776,10 @@ export function RequirementCalculator() {
                   {commodity === "strawberries" ? "cm³/m²/day" : "g/m²/day"}
                 </span>
               </div>
-              <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">
+              <p className="mt-2.5 text-[13px] leading-snug text-fg-muted">
                 {commodity === "strawberries"
-                  ? "The film must transmit at least this much oxygen to prevent suffocation and rotting."
-                  : "The film must transmit no more than this moisture ceiling to keep biscuits crisp."}
+                  ? "Minimum oxygen the film must transmit."
+                  : "Maximum moisture the film may let through."}
               </p>
             </div>
           ) : (
@@ -793,10 +793,10 @@ export function RequirementCalculator() {
                 </span>
                 <span className="text-xs text-fg-subtle">({foodStorageType})</span>
               </div>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-fg-muted">
+              <p className="mt-1.5 text-[12.5px] leading-snug text-fg-muted">
                 {foodFat >= 10
-                  ? "Fat content ≥ 10%: Polyolefins (LDPE/HDPE/BOPP) downgraded due to oil swell. Polar and metallized barriers prioritized."
-                  : "Ranked from the 10 real packaging materials based on moisture vapor barrier and mechanical suitability."}
+                  ? "Fat ≥ 10%: grease-proof barriers prioritized."
+                  : "Ranked from 10 real database materials."}
               </p>
             </div>
           )}
@@ -807,7 +807,7 @@ export function RequirementCalculator() {
               <span className="num text-[11px] tracking-[0.16em] text-fg-subtle uppercase">
                 {commodity === "recommender" ? "Material Shortlist (Ranked)" : "Tested Packaging Materials"}
               </span>
-              <span className="text-[11px] text-fg-subtle">Click details to expand specs</span>
+              <span className="text-[11px] text-fg-subtle">Expand for specs</span>
             </div>
 
             <ul className="flex flex-col gap-2.5 max-h-[560px] overflow-y-auto pr-1">
@@ -915,13 +915,13 @@ export function RequirementCalculator() {
             </ul>
           </div>
 
-          <p className="text-[11px] leading-relaxed text-fg-subtle">
+          <p className="text-[11px] leading-snug text-fg-subtle">
             {commodity === "strawberries" &&
-              "Calculated using Michaelis-Menten respiration kinetics and Arrhenius temperature coefficients."}
+              "Respiration kinetics · Arrhenius correction"}
             {commodity === "biscuits" &&
-              "Calculated using Labuza moisture sorption isotherms and ASTM F1249 water vapour transmission values."}
+              "Moisture sorption isotherms · ASTM F1249"}
             {commodity === "recommender" &&
-              "Ground-truth property ranges sourced from P02_Mangaraj_2014 Table 3, Robertson (2012), and S-13 multi-family dataset."}
+              "Property ranges: Mangaraj 2014 · Robertson 2012"}
           </p>
         </div>
       </div>

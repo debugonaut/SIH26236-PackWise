@@ -29,9 +29,7 @@ export const project = {
 export const sectionsList = [
   { id: "problem", label: "Problem" },
   { id: "how", label: "How it works" },
-  { id: "example", label: "Example" },
   { id: "evidence", label: "Evidence" },
-  { id: "limits", label: "Limits" },
   { id: "questions", label: "Questions" },
 ] as const;
 
@@ -130,7 +128,7 @@ export const hero = {
   subheading:
     "Tell us your food product and how it will be stored. We work out how much moisture and oxygen the packaging must keep out, then show you which films can do it — and which cannot, and by how much.",
   primaryCta: "Work out my requirement",
-  secondaryCta: "See a worked example",
+  secondaryCta: "See how it works",
   proof: [
     { value: "9", label: "published results reproduced", detail: "Each with an expected value" },
     { value: "0.51", unit: "g/m²/day", label: "required for a 200 g biscuit pack" },
@@ -178,37 +176,108 @@ export const problem = {
 
 export const chain = {
   heading: "What the system does, in four steps",
-  lede: "Nothing here is a lookup table. Each step is computed from the one before it, and the arithmetic is shown to you.",
+  lede: "Each step is computed from the one before it.",
   steps: [
     {
       n: "01",
-      title: "Your product and your storage",
-      plain: "You tell us the food, the target shelf life, and the temperature and humidity it will be kept at.",
+      title: "Your product and storage",
+      plain: "Food, shelf life, storage temperature.",
     },
     {
       n: "02",
-      title: "The required specification",
-      plain:
-        "We calculate the maximum amount of moisture and oxygen the packaging may let through. This is the real answer — it works with any supplier.",
-      mono: "WVTR · OTR · CTR · transmission ratio",
+      title: "The required spec",
+      plain: "The moisture and oxygen the packaging may let through.",
+      mono: "WVTR · OTR · CTR",
     },
     {
       n: "03",
-      title: "Which materials can deliver it",
-      plain:
-        "Every material in the database is tested against that ceiling. Ones that cannot do it are removed and told why, with the size of the gap.",
+      title: "Which materials qualify",
+      plain: "Materials that fail the ceiling drop out, and why.",
       mono: "constraint filter",
     },
     {
       n: "04",
-      title: "A ranked shortlist and a structure",
-      plain:
-        "The survivors are ranked by four documented methods. Then a layer structure and thickness is assembled, and we name which layer does the work.",
+      title: "A ranked shortlist",
+      plain: "Survivors ranked; a layer structure assembled.",
       mono: "WSM · WPM · WASPAS · TOPSIS",
     },
   ],
   gapNote:
-    "Today these two halves live in separate literatures. The physics papers work out what a film must do, assuming you already chose it. The selection papers rank materials, assuming you already know the requirement. The step in the middle — going from your product to the requirement — is the part that was missing.",
+    "Turning your product into a requirement is the step that was missing.",
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* The engine simulator                                                        */
+/*                                                                             */
+/* A fourteen-second animation of the same four steps, played in the browser.   */
+/* The chapter times ARE the state machine: the timeline, the stage each node   */
+/* lights up on and the ticker all read from this one list, so they cannot fall */
+/* out of step with each other. Card headings and plain lines come from         */
+/* `chain.steps`; only what the player adds lives here.                         */
+/* -------------------------------------------------------------------------- */
+
+export const simulator = {
+  live: "Live simulator",
+  title: "Strawberry pack · worked live",
+  resolution: "1080p 60FPS",
+  speed: "1.0x",
+  /** Seconds, not frames: the clock is real time. */
+  duration: 14,
+  chapters: [
+    { n: "01", label: "Product", title: "Product & Storage", start: 0 },
+    { n: "02", label: "Compute", title: "Physico-Chemical Computation", start: 3.5 },
+    { n: "03", label: "Filter", title: "Indian Commercial Film Screening", start: 7.5 },
+    { n: "04", label: "Rank", title: "Decision Ranking & Structure Assembly", start: 11.5 },
+  ],
+  /** One jargon word per stage, in plain English, on the ticker below the stage. */
+  ticker: [
+    { term: "Shelf life", plain: "How long the food stays good before quality drops." },
+    {
+      term: "WVTR",
+      plain: "Water vapour transmission rate — the most moisture the packaging may let through.",
+    },
+    { term: "Barrier", plain: "How well a film blocks moisture, air and oxygen." },
+    { term: "Structure", plain: "Layers bonded into one sheet, each doing one job." },
+  ],
+  product: {
+    name: "Fresh strawberry punnet",
+    mass: "200 g",
+    target: "180 days shelf life",
+    storage: "38 °C · 90 % RH",
+    startMoisture: "2 %",
+    criticalMoisture: "4 %",
+  },
+  /** 200 g × (4 % − 2 %) — the water the pack may take in over its shelf life. */
+  gain: "4.0 g",
+  formula: "WVTR = Mass × ΔM ÷ (Area × Days)",
+  inputs: [
+    { label: "Mass", value: "200 g" },
+    { label: "ΔM", value: "4 % − 2 %" },
+    { label: "Area", value: "437 cm²" },
+    { label: "Days", value: "180" },
+  ],
+  requirement: 0.51,
+  /**
+   * Screened against the requirement. Three published plain films miss it by
+   * 9.6× to 68×; MET-PET is the one database film that can meet it, and only at
+   * the best end of its commercial range, which the note below the bars says.
+   */
+  screening: [
+    { film: "PVC", wvtr: 34.8, margin: "68× FAIL", fits: false },
+    { film: "LDPE", wvtr: 11.67, margin: "23× FAIL", fits: false },
+    { film: "BOPP", wvtr: 4.91, margin: "9.6× FAIL", fits: false },
+    { film: "MET-PET", wvtr: 0.5, margin: "PASS", fits: true },
+  ],
+  screeningNote: "MET-PET at the best end of its 0.5–1.2 g/m²/day range.",
+  ranking: ["TOPSIS", "WASPAS"],
+  laminate: [
+    { n: "1", film: "PET", job: "print & strength" },
+    { n: "2", film: "MET-PET", job: "high barrier" },
+    { n: "3", film: "LDPE", job: "heat seal" },
+  ],
+  /** The final frame of the video: the winner, in plain words. */
+  verdict: "Best packaging for this pack: MET-PET laminate",
+  verdictNote: "The only screened film that keeps 200 g strawberries good for 180 days at 38 °C.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -228,7 +297,7 @@ export type FilmVerdict = {
 
 export const arithmetic = {
   heading: "The whole calculation, on one screen",
-  lede: "This is the moisture example from the documentation. You can check it with a calculator.",
+  lede: "The moisture example, checkable by hand.",
   product: "200 g biscuit pack · 2 % to 4 % moisture · 180 days · 437 cm² of film",
   formula: "required WVTR = product mass × (critical moisture − initial moisture) ÷ (film area × shelf life)",
   steps: [
@@ -238,7 +307,7 @@ export const arithmetic = {
     { label: "Required WVTR", value: "0.51", unit: "g/m²/day", work: "4.0 ÷ (0.0437 × 180)", emphasis: true },
   ],
   verdict: {
-    heading: "Now test ordinary Indian packaging films against it",
+    heading: "Now test ordinary Indian films against it",
     required: 0.51,
     rows: [
       // WVTR values are published measurements at 38 °C / 90 % RH, except PET,
@@ -254,11 +323,11 @@ export const arithmetic = {
         margin: "6–10× too permeable",
         conditions: "vendor range 3–5",
         range: true,
-        note: "Commercial range. No single measured value.",
+        note: "Commercial range, not a measurement.",
       },
     ] as FilmVerdict[],
     punchline:
-      "A plain PET film is six to ten times too permeable for that biscuit pack. No lookup table produces this fact. Only the arithmetic does.",
+      "No lookup table produces this. Only the arithmetic does.",
   },
 } as const;
 
@@ -268,7 +337,7 @@ export const arithmetic = {
 
 export const conditions = {
   heading: "Why we ask for the temperature and humidity",
-  lede: "Two credible, published values for the same polymer at the same thickness disagree by more than a factor of four. Here is why that happens and why it matters to you.",
+  lede: "Two published values for the same polymer, 4.2× apart. Here is why.",
   pair: {
     label: "LDPE film, 40 µm thick",
     a: { value: 11.67, source: "Measured to ASTM E96", condition: "38 °C, 90 % relative humidity" },
@@ -276,11 +345,11 @@ export const conditions = {
     ratio: "4.2×",
   },
   causes: [
-    { label: "Different driving force", value: "≈1.9×", plain: "The water vapour pressure pushing through the film was different in the two tests." },
-    { label: "Different temperature", value: "≈2.2×", plain: "Warmer film lets more through. Thirteen degrees changes the answer substantially." },
+    { label: "Different driving force", value: "≈1.9×", plain: "Different vapour pressure in each test." },
+    { label: "Different temperature", value: "≈2.2×", plain: "13 °C warmer film lets more through." },
   ],
   conclusion:
-    "So every value in the database carries its temperature, its humidity and its driving force as required fields. Not because it is tidy — because without them the system is wrong by a factor of four on the most common polymer.",
+    "So every value carries its temperature, humidity and driving force as required fields — without them the answer is wrong by 4× on the most common polymer.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -289,7 +358,7 @@ export const conditions = {
 
 export const provenance = {
   heading: "Every number can be traced back",
-  lede: "Click any value in this system and it opens up. Here is the chain for one real requirement.",
+  lede: "Every value opens up. Here is the chain for one requirement.",
   chain: [
     { level: "The value you see", detail: "0.51 g/m²/day · required ceiling · 2 significant figures", kind: "value" },
     { level: "The formula that produced it", detail: "PHYSICS_SPEC §2.2 — moisture mass balance", kind: "formula" },
@@ -297,12 +366,12 @@ export const provenance = {
     { level: "Where each input came from", detail: "request · user supplied · literature (source R03) · request · request", kind: "basis" },
     { level: "The source record behind it", detail: "citation · table or equation · grade A/B/C · file checksum", kind: "source" },
   ],
-  rule: "The point of the tool is that you can recompute the answer. Showing you 0.51 without showing you the inputs throws away the reason to trust it.",
+  rule: "Showing 0.51 without the inputs throws away the reason to trust it.",
   badges: [
-    { label: "Measured", plain: "Taken from a laboratory measurement", tone: "ok" },
-    { label: "Estimated", plain: "Produced by a model, shown with its uncertainty", tone: "refuse" },
-    { label: "Your input", plain: "You supplied this value", tone: "neutral" },
-    { label: "Literature", plain: "Published value for this commodity", tone: "neutral" },
+    { label: "Measured", plain: "Laboratory measurement", tone: "ok" },
+    { label: "Estimated", plain: "Model output, with uncertainty", tone: "refuse" },
+    { label: "Your input", plain: "You supplied this", tone: "neutral" },
+    { label: "Literature", plain: "Published for this commodity", tone: "neutral" },
   ],
 } as const;
 
@@ -354,7 +423,7 @@ export const sensitivity = {
 
 export const refusal = {
   heading: "When we cannot answer, we say so",
-  lede: "The people this tool is built for are the people least likely to know their product's critical moisture content. So the interesting case is the one where the system cannot compute an answer.",
+  lede: "Our users often cannot supply every number. So refusals matter most.",
   claim: "We refuse, and we name the measurement that would unblock it.",
   bad: { code: `{ "error": "insufficient data" }`, note: "This teaches the user nothing." },
   good: {
@@ -363,22 +432,20 @@ export const refusal = {
       { key: "What is missing", value: "The moisture level at which the product fails" },
       {
         key: "Why it is needed",
-        value:
-          "For a dry, low fat product the shelf life is limited by moisture gain. How much moisture the product can absorb before quality fails sets the ceiling on the film.",
+        value: "Shelf life is limited by moisture gain. How much it can absorb sets the film ceiling.",
       },
       {
         key: "How to supply it",
-        value:
-          "A moisture sorption isotherm test at the storage temperature gives it directly. A published value for the same commodity also works.",
+        value: "A sorption isotherm test at storage temperature, or a published value for the commodity.",
       },
-      { key: "What it would unblock", value: "The moisture limited shelf life calculation" },
+      { key: "What it would unblock", value: "Moisture-limited shelf life" },
       {
         key: "What was not assumed",
-        value: "No default moisture value was substituted. No property was estimated.",
+        value: "No default substituted. Nothing estimated.",
       },
       {
         key: "What can still be computed",
-        value: "The oxygen limited shelf life can be worked out if you supply an oxygen tolerance.",
+        value: "Oxygen-limited shelf life, if you supply an oxygen tolerance.",
       },
     ],
   },
@@ -394,8 +461,8 @@ export const refusal = {
     { code: "R-09", label: "A formula would be used outside its tested range", kind: "error" },
   ],
   why: [
-    "A made up default here is a confident, specific, wrong number handed to somebody who cannot detect it.",
-    "Counting refusals tells us which measurement to go and find next. It turns our data gaps into a to do list instead of a hidden weakness.",
+    "A made-up default is a confident wrong number the user cannot detect.",
+    "Counting refusals turns our data gaps into a to-do list.",
   ],
 } as const;
 
@@ -405,31 +472,31 @@ export const refusal = {
 
 export const personas = {
   heading: "Built for four kinds of user",
-  lede: "These groups can supply different amounts of information. The system is designed to be useful at every level, including when you can supply very little.",
+  lede: "These groups supply different amounts of information. The system stays useful at every level.",
   items: [
     {
       who: "Small food business or startup",
       can: "The product, the shelf life you want, the storage temperature",
       gap: "You may not know the moisture level at which your product fails",
-      help: "You get told exactly which measurement is missing, why it matters, and what it would unlock. You are not given a guess.",
+      help: "You are told which measurement is missing and what it would unlock — never a guess.",
     },
     {
       who: "Farmer or producer group",
       can: "The crop, the storage temperature",
       gap: "Respiration rate is usually unknown",
-      help: "Where a published source defines a class for that crop, a class value is offered — and clearly labelled as a class value, never as your measurement.",
+      help: "A published class value for that crop, labelled as a class — never as your measurement.",
     },
     {
       who: "Researcher",
       can: "Everything, including overrides",
       gap: "None",
-      help: "The full derivation is returned: the formula, every input, where each came from, and the result before rounding.",
+      help: "Full derivation: formula, inputs, sources, unrounded result.",
     },
     {
       who: "Packaging converter or supplier",
       can: "Film data, thickness options",
       gap: "Property rows may not exist at the required condition",
-      help: "Values without a stated test method and test conditions are rejected. You are told which rows to supply and at what conditions.",
+      help: "Values without a test method and conditions are rejected; you are told which rows to supply.",
     },
   ],
 } as const;
@@ -440,7 +507,7 @@ export const personas = {
 
 export const coverage = {
   heading: "What is behind the answers",
-  lede: "These are measured facts about the evidence base, not performance claims.",
+  lede: "Measured facts about the evidence base, not performance claims.",
   stats: [
     { value: 151, suffix: "", label: "food components", detail: "Indian Food Composition Tables, archived" },
     { value: 528, suffix: "", label: "foods covered", detail: "Same source" },
@@ -448,7 +515,7 @@ export const coverage = {
     { value: 9, suffix: "", label: "results reproduced", detail: "Each with an expected value and tolerance" },
     { value: 7, suffix: "", label: "material families", detail: "All named in the problem statement" },
     { value: 34, suffix: "", label: "numbered requirements", detail: "20 functional, 14 non functional" },
-    { value: 9, suffix: "", label: "documented limits", detail: "Stated on this page, not hidden" },
+    { value: 9, suffix: "", label: "documented limits", detail: "Stated in the output, at the point of use" },
     { value: 4, suffix: "", label: "selection methods", detail: "Aggregated by degree of membership" },
   ],
 } as const;
@@ -459,9 +526,9 @@ export const coverage = {
 
 export const limits = {
   heading: "What this cannot do",
-  lede: "A tool that hides its limits cannot be checked. These are ours, and they are on the front page rather than in a footnote.",
+  lede: "A tool that hides its limits cannot be checked. These are on the front page, not a footnote.",
   claimed: [
-    "The required WVTR and OTR are computed from your product, and the arithmetic reproduces a published correlation.",
+    "WVTR and OTR are computed from your product, reproducing a published correlation.",
     "A ranked shortlist across all seven material families the problem statement names.",
     "A fresh produce equilibrium prediction that is checked against a measured value.",
     "A rank sensitivity figure, and the name of the binding constraint.",
@@ -476,20 +543,17 @@ export const limits = {
     {
       id: "L-1",
       title: "Detailed property data covers three polymers",
-      plain:
-        "LDPE is fully covered. Six of the seven families the problem statement names are partial, and each one carries a completeness flag you will see on screen.",
+      plain: "LDPE is fully covered. The other six families are partial, each flagged on screen.",
     },
     {
       id: "L-2",
       title: "Values exist at a few temperatures, not as a curve",
-      plain:
-        "Results between the two measured temperatures are reasonable. Beyond them we say we are extrapolating. Humidity dependence is not modelled at all, and we say that rather than guess it.",
+      plain: "Sound between measured temperatures; beyond them we flag extrapolation. Humidity dependence is not modelled.",
     },
     {
       id: "L-3",
       title: "Product properties exist for a handful of foods",
-      plain:
-        "This is our largest limit, and it is exactly why the refusal screens exist. We would rather ask than invent.",
+      plain: "Our largest limit — and the reason the refusal screens exist.",
     },
     {
       id: "L-4",
@@ -499,35 +563,31 @@ export const limits = {
     {
       id: "L-5",
       title: "Tiny holes and defects are not modelled",
-      plain:
-        "A single pinhole can let through more than a good film blocks. For high barrier recommendations, treat the prediction as an upper bound.",
+      plain: "One pinhole can leak more than a good film blocks. Treat high-barrier predictions as an upper bound.",
     },
     {
       id: "L-6",
       title: "Cost data is not in the sources we hold",
-      plain:
-        "Cost is entered by hand with a date and a named source. We will not tell you what something costs.",
+      plain: "Cost is entered by hand with a date and a source. We will not quote prices.",
     },
     {
       id: "L-7",
       title: "Sustainability is a family level rating",
-      plain:
-        "A published five point grading scale, with its basis stated. On a biobased film it is a five. That is a rating, not an environmental assessment.",
+      plain: "A published five-point grade with its basis. A rating, not an environmental assessment.",
     },
     {
       id: "L-8",
       title: "Validation is arithmetic, not physical testing",
-      plain: "No film was measured and no package was stored during this project. We state that plainly.",
+      plain: "No film was measured and no package stored in this project.",
     },
     {
       id: "L-9",
       title: "No food contact clearance",
-      plain:
-        "Food contact approval depends on the grade, the migration testing and your jurisdiction. We flag the constraint and name the regime. We do not clear a material.",
+      plain: "Approval depends on grade, migration testing and jurisdiction. We flag it; we do not clear a material.",
     },
   ],
   disclaimer:
-    "Values shown are published figures at the stated test conditions. They are not measurements of your actual film.",
+    "Published figures at the stated test conditions — not measurements of your film.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -580,7 +640,7 @@ export const closing = {
   heading: "Try it with your own product",
   lede: "Bring whatever you know. We will tell you the requirement, and if we need one more measurement from you, we will say which one and why.",
   primary: "Work out my requirement",
-  secondary: "Read the refusal examples",
+  secondary: "Open the simulator",
   footerNote:
     "Documentation set built against a problem statement supplied by the team. Sponsoring organisation, theme and evaluation criteria were not part of the supplied text and are not claimed here.",
 } as const;
