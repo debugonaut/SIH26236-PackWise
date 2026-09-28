@@ -14,8 +14,10 @@
  * Forwarding through the Next server instead means the browser only ever talks
  * to its own origin, and where the engine lives becomes a server-side setting.
  *
- *   ENGINE_URL   where to forward. Defaults to the local dev engine; set it in
- *                the deployment environment to point at a hosted one.
+ *   ENGINE_URL   where to forward. Optional: when it is unset the proxy falls
+ *                back to a committed default (see `engineBase`), so a clone
+ *                and a deployment both work with no environment setup at all.
+ *                Set it to point the app at a different engine.
  *
  * Failures are re-labelled on the way back so the client can tell "no answer"
  * from "bad reply" without guessing: `502 engine_unreachable` and
@@ -30,24 +32,51 @@ export const runtime = "nodejs";
 /** Never cached — every request is a computation, not a resource. */
 export const dynamic = "force-dynamic";
 
+/** The hosted engine. `GET /health` on it answers `{"status":"ok"}`. */
+const PUBLIC_ENGINE_URL = "https://sih-26236.vercel.app";
+
+/** The engine started by `uvicorn` on a developer's machine. */
+const LOCAL_ENGINE_URL = "http://127.0.0.1:8000";
+
 /**
- * Read per request, not at module scope: a module-level constant can be
+ * Resolves where to forward, in order of precedence:
+ *
+ *   1. `ENGINE_URL`, when set and non-blank — the deliberate switch.
+ *   2. The hosted engine in a production build, the local one otherwise.
+ *
+ * Step 2 is what stops a deployment from quietly failing. A production build
+ * with no configuration used to dial `127.0.0.1:8000` *inside its own sandbox*,
+ * where nothing listens, so every recommendation came back as a blank
+ * "could not reach the calculation engine". A working default means the app is
+ * correct without anyone remembering to set an environment variable, and
+ * `ENGINE_URL` stays available for pointing it somewhere else.
+ *
+ * Resolved per request, not at module scope: a module-level constant can be
  * inlined when the route is built, which would freeze the engine address into
  * the bundle and make an environment change a no-op until the next deploy.
  * Trailing slashes are stripped so path joins are predictable.
  */
 function engineBase(): string {
-  return (process.env.ENGINE_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
+  const configured = process.env.ENGINE_URL?.trim();
+  const fallback = process.env.NODE_ENV === "production" ? PUBLIC_ENGINE_URL : LOCAL_ENGINE_URL;
+  return (configured || fallback).replace(/\/+$/, "");
 }
 
 /** Long enough for a cold Python start, short enough to fail visibly. */
 const ENGINE_TIMEOUT_MS = 25_000;
 
 /**
+ * Every answer names the engine it came from. The address is public, and when a
+ * deployment ever does fail this one header turns "could not reach the engine"
+ * into "it was dialling the wrong host" without needing the server logs.
+ */
+const ENGINE_TARGET_HEADER = "x-engine-target";
+
+/**
  * Joins the catch-all segments onto the engine base, refusing anything that
  * could climb out of the endpoint space it is allowed to reach.
  */
-function targetFor(segments: readonly string[]): string | null {
+function targetFor(base: string, segments: readonly string[]): string | null {
   const named = segments.filter((segment) => segment.length > 0);
   if (named.length === 0) return null;
   for (const segment of named) {
@@ -55,15 +84,16 @@ function targetFor(segments: readonly string[]): string | null {
       return null;
     }
   }
-  return `${engineBase()}/${named.join("/")}`;
+  return `${base}/${named.join("/")}`;
 }
 
 async function forward(request: Request, segments: readonly string[]): Promise<Response> {
-  const target = targetFor(segments);
+  const base = engineBase();
+  const target = targetFor(base, segments);
   if (target === null) {
     return NextResponse.json(
       { error: "unknown_engine_path", detail: "The proxy only forwards named engine paths." },
-      { status: 404 },
+      { status: 404, headers: { [ENGINE_TARGET_HEADER]: base } },
     );
   }
 
@@ -88,10 +118,10 @@ async function forward(request: Request, segments: readonly string[]): Promise<R
     return NextResponse.json(
       {
         error: timedOut ? "engine_timeout" : "engine_unreachable",
-        engine: engineBase(),
+        engine: base,
         detail: error instanceof Error ? error.message : String(error),
       },
-      { status: timedOut ? 504 : 502 },
+      { status: timedOut ? 504 : 502, headers: { [ENGINE_TARGET_HEADER]: base } },
     );
   }
 
@@ -104,6 +134,7 @@ async function forward(request: Request, segments: readonly string[]): Promise<R
     headers: {
       "content-type": upstream.headers.get("content-type") ?? "application/json; charset=utf-8",
       "cache-control": "no-store",
+      [ENGINE_TARGET_HEADER]: base,
     },
   });
 }
