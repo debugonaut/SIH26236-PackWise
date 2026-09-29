@@ -151,8 +151,13 @@
     "everyOutcome": "Every possible outcome",
     "refusalNote": "A refusal is a successful response — six refusals, three input errors, handled differently on purpose."
   },
+  "FoodCatalogue": {
+    "eyebrow": "03 · Food Catalogue",
+    "title": "Physical Models Across 8,500+ Indian Retail Foods",
+    "lede": "Explore the six major food categories covered by PackWise. Each category couples verified biological properties — respiration kinetics, GAB sorption isotherms, and lipid oxidation thresholds — with optimal barrier polymers."
+  },
   "Personas": {
-    "eyebrow": "03 · Who it is for",
+    "eyebrow": "04 · Who it is for",
     "canTellUs": "What you can tell us",
     "mightBeMissing": "What might be missing",
     "getAnyway": "What you get anyway",
@@ -163,7 +168,7 @@
     "tag4": "Packaging supply"
   },
   "Coverage": {
-    "eyebrow": "04 · The evidence base",
+    "eyebrow": "05 · The evidence base",
     "correctnessLabel": "How correctness is shown",
     "correctnessBody": "No accuracy percentage: there is no classifier and no specified metric. Correctness is shown by reproducing nine published results, each with an expected value and tolerance.",
     "notHereLabel": "What is deliberately not here",
