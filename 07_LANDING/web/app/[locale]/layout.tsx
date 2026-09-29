@@ -3,7 +3,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import "../globals.css";
 
-import { ThemeProvider, themeScript } from "@/components/theme/theme-provider";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { NoiseOverlay } from "@/components/effects/backdrop";
 import { SiteLayout } from "@/components/layout/site-layout";
@@ -95,13 +95,10 @@ export default async function RootLayout({
       <head>
         {/*
          * Runs before paint so the page never flashes the wrong theme. It goes
-         * through `next/script` rather than a bare <script>: React 19 only runs
-         * a bare tag on the server, so every client render logged a console
-         * error about scripts inside components never executing.
+         * through a static asset so React does not treat inline script contents
+         * as a client-rendered component.
          */}
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeScript}
-        </Script>
+        <Script id="theme-init" src="/theme-init.js" strategy="beforeInteractive" />
       </head>
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
