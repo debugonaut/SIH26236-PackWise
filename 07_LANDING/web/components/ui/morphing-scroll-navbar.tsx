@@ -39,9 +39,7 @@ export function MorphingScrollNavbar({
   const links: ScrollNavLink[] = [
     { label: t("problem"), href: "#problem" },
     { label: t("howItWorks"), href: "#how" },
-    { label: t("example"), href: "#example" },
     { label: t("evidence"), href: "#evidence" },
-    { label: t("limits"), href: "#limits" },
     { label: t("questions"), href: "#questions" },
   ];
 

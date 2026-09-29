@@ -138,7 +138,7 @@ export function Closing() {
               <ul className="mt-4 space-y-2.5 text-xs">
                 <li>
                   <a
-                    href="#conditions"
+                    href="#personas"
                     className="group inline-flex items-center gap-1.5 text-fg-muted hover:text-accent transition-colors"
                   >
                     <span className="h-px w-0 bg-accent transition-all duration-200 group-hover:w-2.5" />

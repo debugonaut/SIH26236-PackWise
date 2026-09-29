@@ -2,12 +2,17 @@
 
 import * as React from "react";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { Stagger, StaggerItem } from "@/components/ui/reveal";
+import { Carousel, Card, type CarouselCard } from "@/components/ui/apple-cards-carousel";
 import { useTranslations } from "next-intl";
-import { Factory, Layers, Microscope, Tractor } from "@/components/ui/icon";
 import { useContent } from "@/lib/use-content";
 
-const icons = [Factory, Tractor, Microscope, Layers];
+/** One local photo per persona; verified in the repo's public/images. */
+const images = [
+  "/images/pexels-polina-packaging.jpg", // hands holding a packed strawberry tray
+  "/images/commodities/tomato.jpg", // fresh produce on the vine
+  "/images/preservation-after.jpg", // lab bench with sample bag and microscope
+  "/images/packaging-pantry-pexels.jpg", // stacks of wrapped food trays
+];
 
 const rows = [
   { key: "canTellUs" as const, field: "can" as const },
@@ -18,42 +23,46 @@ const rows = [
 export function Personas() {
   const t = useTranslations("Personas");
   const { personas } = useContent();
+
+  const tags = [t("tag1"), t("tag2"), t("tag3"), t("tag4")];
+
+  const cards: CarouselCard[] = personas.items.map((persona, index) => ({
+    src: images[index % images.length],
+    title: persona.who,
+    category: tags[index % tags.length],
+    content: (
+      <div className="flex flex-col gap-6">
+        <div className="relative h-52 w-full overflow-hidden rounded-2xl sm:h-64">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={images[index % images.length]}
+            alt={persona.who}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <dl className="grid gap-5 sm:grid-cols-3 sm:gap-6">
+          {rows.map((row) => (
+            <div key={row.key}>
+              <dt className="num text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                {t(row.key)}
+              </dt>
+              <dd className="mt-2 text-sm leading-relaxed text-fg-muted">
+                {persona[row.field]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ),
+  }));
+
   return (
     <Section id="personas" tone="accent-tint">
       <SectionHeading eyebrow={t("eyebrow")} title={personas.heading} lede={personas.lede} />
 
-      <Stagger className="mt-12 grid gap-5 sm:grid-cols-2" step={0.09}>
-        {personas.items.map((persona, index) => {
-          const Icon = icons[index % icons.length];
-          return (
-            <StaggerItem key={persona.who}>
-              <div className="group/p flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors duration-300 hover:border-line-strong sm:p-6">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-fg-muted transition-[color,transform] duration-400 ease-fluid group-hover/p:scale-105 group-hover/p:text-accent">
-                    <Icon size={15} />
-                  </span>
-                  <h3 className="text-base font-semibold tracking-tight text-fg">{persona.who}</h3>
-                </div>
+      <Carousel items={cards.map((card, index) => <Card key={card.title} card={card} index={index} />)} />
 
-                <dl className="mt-5 flex flex-col divide-y divide-line">
-                  {rows.map((row) => (
-                    <div key={row.key} className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-3">
-                      <dt className="text-[11px] leading-snug tracking-wide text-fg-subtle uppercase">
-                        {t(row.key)}
-                      </dt>
-                      <dd className="text-[13px] leading-relaxed text-fg-muted">
-                        {persona[row.field]}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </StaggerItem>
-          );
-        })}
-      </Stagger>
-
-      <p className="mt-6 text-[13px] leading-relaxed text-fg-subtle">
+      <p className="mt-2 text-[13px] leading-relaxed text-fg-subtle">
         {t("footerNote")}
       </p>
     </Section>
