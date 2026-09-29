@@ -9,7 +9,7 @@ interface between the two halves is `02_ENGINEERING/API_CONTRACT.md`.
 
 **Status:** complete draft, built 2026-09-25. Every number in this folder is either (a) reproduced from
 an archived source PDF, (b) computed from a formula in an archived source, or (c) explicitly marked as
-illustrative. Nothing is estimated and presented as measured. SIH. SIH.
+illustrative. Nothing is estimated and presented as measured. Update Readme
 
 ---
 
