@@ -4,8 +4,6 @@ import { Problem } from "@/components/sections/problem";
 import { Chain } from "@/components/sections/chain";
 import { CalculatorSection } from "@/components/sections/calculator-section";
 import { BarrierRidges } from "@/components/sections/barrier-ridges";
-import { Conditions } from "@/components/sections/conditions";
-import { Provenance } from "@/components/sections/provenance";
 import { Personas } from "@/components/sections/personas";
 import { Coverage } from "@/components/sections/coverage";
 import { Questions } from "@/components/sections/questions";
@@ -31,8 +29,6 @@ export default function Page() {
 
       {/* 6. Deep Technical Evidence & Proofs */}
       <BarrierRidges />
-      <Conditions />
-      <Provenance />
       <Personas />
       <Coverage />
       <Questions />

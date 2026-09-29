@@ -3,11 +3,18 @@
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
-import { ChevronDown } from "@/components/ui/icon";
-import { ENTER, FLUID } from "@/components/ui/reveal";
+import { Plus } from "@/components/ui/icon";
+import { FLUID } from "@/components/ui/reveal";
 
 type Item = { id?: string; q: React.ReactNode; a: React.ReactNode };
 
+/*
+ * FAQ accordion in the ScrollX-UI "frequently asked questions" style: bare
+ * rows separated by hairlines (no card around them), a plus that becomes a
+ * close mark when a row opens, the open question underlined, and the answer
+ * set apart in a soft red-tinted panel so the opened state reads at a glance.
+ * A hover leans red too, matching the page's accent story.
+ */
 export function Accordion({
   items,
   className,
@@ -23,7 +30,7 @@ export function Accordion({
   const reduced = useReducedMotion();
 
   return (
-    <div className={cn("divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface", className)}>
+    <div className={cn("divide-y divide-line", className)}>
       {items.map((item, index) => {
         const isOpen = open === index;
         return (
@@ -33,26 +40,29 @@ export function Accordion({
               onClick={() => setOpen(isOpen ? -1 : index)}
               aria-expanded={isOpen}
               className={cn(
-                "group/acc flex w-full items-start justify-between gap-6 text-left transition-colors duration-200 hover:bg-fg/[0.03]",
-                size === "md" ? "px-5 py-5 sm:px-6" : "px-5 py-4",
+                "group/acc flex w-full items-center justify-between gap-6 text-left transition-colors duration-200",
+                size === "md" ? "py-5" : "py-4",
+                isOpen ? "text-fg" : "text-fg-muted hover:text-error",
               )}
             >
               <span
                 className={cn(
-                  "font-medium",
+                  "font-medium tracking-tight",
                   size === "md" ? "text-base sm:text-lg" : "text-sm sm:text-base",
-                  isOpen ? "text-fg" : "text-fg-muted group-hover/acc:text-fg",
+                  isOpen &&
+                    "underline decoration-line-strong decoration-[1.5px] underline-offset-[6px]",
                 )}
               >
                 {item.q}
               </span>
               <span
+                aria-hidden
                 className={cn(
-                  "mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-line text-fg-muted transition-[transform,color,border-color] duration-300 ease-enter group-hover/acc:border-line-strong group-hover/acc:text-fg",
-                  isOpen && "rotate-180 border-line-strong text-fg",
+                  "grid size-7 shrink-0 place-items-center rounded-full text-fg-subtle transition-[transform,color] duration-300 ease-enter group-hover/acc:text-error",
+                  isOpen && "rotate-45 text-fg",
                 )}
               >
-                <ChevronDown />
+                <Plus size={15} />
               </span>
             </button>
             <AnimatePresence initial={false}>
@@ -67,8 +77,8 @@ export function Accordion({
                 >
                   <div
                     className={cn(
-                      "text-sm leading-relaxed text-fg-muted sm:text-base",
-                      size === "md" ? "px-5 pb-6 sm:px-6" : "px-5 pb-5",
+                      "rounded-xl border border-error/15 bg-error-soft/60 px-4 text-sm leading-relaxed text-fg-muted sm:text-[15px]",
+                      size === "md" ? "mb-5 py-4" : "mb-4 py-3.5",
                     )}
                   >
                     {item.a}

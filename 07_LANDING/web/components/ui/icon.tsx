@@ -38,6 +38,7 @@ import {
   Package as PackageIcon,
   Pause as PauseIcon,
   Play as PlayIcon,
+  Plus as PlusIcon,
   RefreshCw as RefreshCwIcon,
   Ruler as RulerIcon,
   Scale as ScaleIcon,
@@ -118,6 +119,7 @@ export const Moon = pin(MoonIcon, "Moon");
 export const Package = pin(PackageIcon, "Package");
 export const Pause = pin(PauseIcon, "Pause");
 export const Play = pin(PlayIcon, "Play");
+export const Plus = pin(PlusIcon, "Plus");
 export const RefreshCw = pin(RefreshCwIcon, "RefreshCw");
 export const Ruler = pin(RulerIcon, "Ruler");
 export const Scale = pin(ScaleIcon, "Scale");

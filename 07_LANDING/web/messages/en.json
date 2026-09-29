@@ -152,14 +152,18 @@
     "refusalNote": "A refusal is a successful response — six refusals, three input errors, handled differently on purpose."
   },
   "Personas": {
-    "eyebrow": "05 · Who it is for",
+    "eyebrow": "03 · Who it is for",
     "canTellUs": "What you can tell us",
     "mightBeMissing": "What might be missing",
     "getAnyway": "What you get anyway",
-    "footerNote": "Nobody reaches a dead end without being told what to do next."
+    "footerNote": "Nobody reaches a dead end without being told what to do next.",
+    "tag1": "Food business",
+    "tag2": "Farm & producer",
+    "tag3": "Research",
+    "tag4": "Packaging supply"
   },
   "Coverage": {
-    "eyebrow": "06 · The evidence base",
+    "eyebrow": "04 · The evidence base",
     "correctnessLabel": "How correctness is shown",
     "correctnessBody": "No accuracy percentage: there is no classifier and no specified metric. Correctness is shown by reproducing nine published results, each with an expected value and tolerance.",
     "notHereLabel": "What is deliberately not here",
@@ -174,7 +178,7 @@
     "disclaimerFooter": "Refusing correctly is more convincing than answering everywhere."
   },
   "Questions": {
-    "eyebrow": "07 · Questions",
+    "eyebrow": "05 · Questions",
     "faqLede": "The eight we expect most often, answered in the same words we would use on a stand.",
     "glossaryLabel": "Plain words for the jargon"
   },
