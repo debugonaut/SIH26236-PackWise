@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { RecommendationWizard } from "@/components/dashboard/recommendation-wizard";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
+import { Link } from "@/i18n/routing";
 
 /* ---------------------------------------------------------------------------
    /dashboard/lab — auth-free harness for the full wizard + engine loop.
@@ -10,9 +13,14 @@ import { RecommendationWizard } from "@/components/dashboard/recommendation-wiza
    without Firebase credentials. Same component the real dashboard renders;
    only the shell and the auth gate differ. Remove before submission or keep
    as the team's test bench.
+
+   It renders outside the (shell) frame, so it carries its own language picker
+   — the one control that must never be missing from a page.
 --------------------------------------------------------------------------- */
 
 export default function WizardLabPage() {
+  const t = useTranslations("Dashboard.lab");
+
   // Force dark for review; restore the stored theme on unmount.
   React.useEffect(() => {
     const stored = localStorage.getItem("sih26236-theme");
@@ -29,21 +37,22 @@ export default function WizardLabPage() {
   return (
     <div className="flex min-h-screen flex-col bg-field text-fg">
       <header className="border-b border-line px-5 py-4 sm:px-8">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between">
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-              Wizard lab · engine loop test · no auth
+              {t("eyebrow")}
             </p>
-            <h1 className="mt-1 text-lg font-semibold tracking-tight">
-              Recommendation wizard — full flow
-            </h1>
+            <h1 className="mt-1 text-lg font-semibold tracking-tight">{t("title")}</h1>
           </div>
-          <a
-            href="/dashboard"
-            className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
-          >
-            Real dashboard →
-          </a>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <Link
+              href="/dashboard"
+              className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
+            >
+              {t("backToDashboard")}
+            </Link>
+          </div>
         </div>
       </header>
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-8">

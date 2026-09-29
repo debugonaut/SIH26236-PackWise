@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { dashboardI18n } from "./dashboard-i18n.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const messagesDir = join(__dirname, "..", "messages");
@@ -577,7 +578,7 @@ function baseFor(locale) {
 }
 
 // Generate Hindi
-const hiResult = deepMerge(baseFor("hi"), translations.hi);
+const hiResult = deepMerge(deepMerge(baseFor("hi"), translations.hi), dashboardI18n.hi);
 writeFileSync(join(messagesDir, "hi.json"), JSON.stringify(hiResult, null, 2) + "\n");
 console.log("✅ hi.json written");
 
@@ -589,6 +590,10 @@ for (const [lang, meta] of Object.entries(langMeta)) {
   // Override UI sections
   if (uiTranslations[lang]) {
     deepMerge(result, uiTranslations[lang]);
+  }
+  // The signed-in workspace and the auth view's error strings (scripts/dashboard-i18n.mjs)
+  if (dashboardI18n[lang]) {
+    deepMerge(result, dashboardI18n[lang]);
   }
   writeFileSync(join(messagesDir, `${lang}.json`), JSON.stringify(result, null, 2) + "\n");
   console.log(`✅ ${lang}.json written`);

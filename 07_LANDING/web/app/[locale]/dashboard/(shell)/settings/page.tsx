@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "@/components/theme/theme-provider";
 import { Switch } from "@/components/theme/theme-toggle";
 import { API_BASE, RECOMMEND_PATH, USING_ENGINE_PROXY } from "@/lib/api";
@@ -46,6 +47,7 @@ function Panel({
 }
 
 export default function SettingsPage() {
+  const t = useTranslations("Dashboard.settings");
   const { theme, setTheme } = useTheme();
   const [probe, setProbe] = React.useState<Probe>({ phase: "idle" });
 
@@ -70,57 +72,57 @@ export default function SettingsPage() {
         materials: typeof body.materials_count === "number" ? body.materials_count : null,
       });
     } catch (error) {
-      setProbe({ phase: "down", reason: error instanceof Error ? error.message : "request failed" });
+      setProbe({ phase: "down", reason: error instanceof Error ? error.message : t("requestFailed") });
     }
-  }, []);
+  }, [t]);
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-6 sm:px-6">
       <header className="flex flex-col gap-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">Settings</p>
-        <h1 className="text-xl font-semibold tracking-tight text-fg">
-          Appearance, and the state of the engine
-        </h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+          {t("eyebrow")}
+        </p>
+        <h1 className="text-xl font-semibold tracking-tight text-fg">{t("title")}</h1>
       </header>
 
-      <Panel title="Theme" eyebrow={<><Gauge size={13} strokeWidth={1.8} /> Appearance</>}>
+      <Panel
+        title={t("themePanel")}
+        eyebrow={
+          <>
+            <Gauge size={13} strokeWidth={1.8} /> {t("appearance")}
+          </>
+        }
+      >
         <Switch
           id="dark-theme"
           checked={theme === "dark"}
           onChange={(next) => setTheme(next ? "dark" : "light")}
-          label="Dark theme"
+          label={t("darkTheme")}
         />
         {/* Disclosed rather than hidden: someone flipping this switch while
             looking at the workspace would otherwise think it was broken. */}
-        <p className="text-[11.5px] leading-relaxed text-fg-subtle">
-          Applies to the public site and the login page. This workspace is dark by design and does
-          not follow the choice.
-        </p>
+        <p className="text-[11.5px] leading-relaxed text-fg-subtle">{t("themeNote")}</p>
       </Panel>
 
       <Panel
-        title="Calculation engine"
+        title={t("enginePanel")}
         eyebrow={
           <>
-            <Database size={13} strokeWidth={1.8} /> Service
+            <Database size={13} strokeWidth={1.8} /> {t("service")}
           </>
         }
       >
         <dl className="flex flex-col gap-1.5 text-[12px]">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line/60 pb-1.5">
-            <dt className="text-fg-subtle">Requests go to</dt>
+            <dt className="text-fg-subtle">{t("requestsGoTo")}</dt>
             <dd className="select-all tabular-nums text-fg">
               POST {API_BASE}
               {RECOMMEND_PATH}
             </dd>
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <dt className="text-fg-subtle">Route</dt>
-            <dd className="text-fg">
-              {USING_ENGINE_PROXY
-                ? "relayed by this app, same origin"
-                : "direct from the browser to the engine origin"}
-            </dd>
+            <dt className="text-fg-subtle">{t("route")}</dt>
+            <dd className="text-fg">{USING_ENGINE_PROXY ? t("relayed") : t("direct")}</dd>
           </div>
         </dl>
 
@@ -136,21 +138,23 @@ export default function SettingsPage() {
               strokeWidth={2}
               className={probe.phase === "checking" ? "animate-spin" : undefined}
             />
-            {probe.phase === "checking" ? "Checking…" : "Check engine"}
+            {probe.phase === "checking" ? t("checking") : t("checkEngine")}
           </button>
 
           {probe.phase === "ok" ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-ok/40 bg-ok-soft px-2.5 py-1 text-[11.5px] font-semibold text-ok">
               <CircleCheck size={12} strokeWidth={2.2} />
-              answering
-              {probe.materials !== null ? ` · ${probe.materials} materials loaded` : ""}
+              {t("answering")}
+              {probe.materials !== null
+                ? ` · ${t("materialsLoaded", { count: probe.materials })}`
+                : ""}
             </span>
           ) : null}
 
           {probe.phase === "down" ? (
             <span className="inline-flex flex-wrap items-center gap-1.5 text-[11.5px] text-refuse">
               <XCircle size={13} strokeWidth={2} />
-              not answering
+              {t("notAnswering")}
               <span className="text-fg-subtle">({probe.reason})</span>
             </span>
           ) : null}
@@ -160,40 +164,39 @@ export default function SettingsPage() {
           <p className="flex items-start gap-2 rounded-xl border border-refuse/40 bg-refuse-soft p-3 text-[11.5px] leading-relaxed text-fg-muted">
             <TriangleAlert size={14} strokeWidth={1.8} className="mt-0.5 shrink-0 text-refuse" />
             <span>
-              The engine is a separate process from this app. In development, run{" "}
+              {t("engineNoteBefore")}{" "}
               <code className="rounded border border-line bg-surface px-1 py-0.5">npm run backend</code>{" "}
-              from the repository root and leave it running, then check again.
+              {t("engineNoteAfter")}
             </span>
           </p>
         ) : null}
       </Panel>
 
       <Panel
-        title="Data sources"
+        title={t("dataSources")}
         eyebrow={
           <>
-            <Database size={13} strokeWidth={1.8} /> Provenance
+            <Database size={13} strokeWidth={1.8} /> {t("provenance")}
           </>
         }
       >
         <ul className="flex flex-col gap-2 text-[12px] leading-relaxed text-fg-muted">
           <li>
-            <span className="font-semibold text-fg">IFCT 2017</span> — the seeded commodity
-            catalogue the wizard autofills from. Composition values are editable where you have
-            better numbers.
+            <span className="font-semibold text-fg">IFCT 2017</span> {t("ifctNote")}
           </li>
           <li>
-            <span className="font-semibold text-fg">Open Food Facts</span> — the market baseline.
-            Database under{" "}
+            <span className="font-semibold text-fg">Open Food Facts</span> {t("offNote")}{" "}
+            {/* The licence name is its own complete message rather than a
+                substring glued into a sentence: word order differs by language,
+                and a link that lands mid-clause in one of them reads as a bug. */}
             <a
               href="https://opendatacommons.org/licenses/odbl/1-0/"
               target="_blank"
               rel="noreferrer"
               className="underline decoration-line underline-offset-2 hover:text-fg"
             >
-              ODbL 1.0
+              {t("offLicense")}
             </a>
-            , contents under DbCL, photographs CC-BY-SA. Derived files inherit the same terms.
           </li>
         </ul>
       </Panel>

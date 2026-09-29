@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Thumb } from "@/components/dashboard/thumb";
 import { IMAGE_MANIFEST_URL, resolverUrl } from "@/lib/image-source";
 
@@ -43,13 +44,14 @@ function Section({
   note: string;
   rows: [string, Entry][];
 }) {
+  const t = useTranslations("Dashboard.images");
   if (rows.length === 0) return null;
   return (
     <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-semibold tracking-tight text-fg">{title}</h2>
         <p className="text-[11px] text-fg-subtle">
-          {rows.length} items · {note}
+          {t("items", { count: rows.length })} · {note}
         </p>
       </div>
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
@@ -72,7 +74,7 @@ function Section({
                 {entry.article ?? "—"}
               </span>
               <span className="block truncate text-[10px] text-fg-subtle/80">
-                {entry.license ?? "licence not recorded"}
+                {entry.license ?? t("licenceNotRecorded")}
               </span>
             </span>
           </li>
@@ -93,6 +95,7 @@ type Resolution = {
 };
 
 export default function ImageBenchPage() {
+  const t = useTranslations("Dashboard.images");
   const [manifest, setManifest] = React.useState<Manifest | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [probe, setProbe] = React.useState("makhana fox nuts");
@@ -122,37 +125,46 @@ export default function ImageBenchPage() {
         response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)),
       )
       .then(setManifest)
-      .catch((reason: Error) =>
-        setError(
-          `No manifest yet (${reason.message}). Generate it with: node scripts/resolve-images.mjs`,
-        ),
-      );
-  }, []);
+      .catch((reason: Error) => setError(t("loadError", { reason: reason.message })));
+  }, [t]);
 
   const rows = React.useMemo(() => Object.entries(manifest?.entries ?? {}), [manifest]);
   const commodities = rows.filter(([key]) => key.startsWith("commodity:"));
   const materials = rows.filter(([key]) => key.startsWith("material:"));
 
+  const matchNote = resolution?.resolved
+    ? t("matched", {
+        source: resolution.from === "manifest" ? t("matchedManifest") : t("matchedSearch"),
+        matched: resolution.matched ?? "",
+        license: resolution.license ? ` · ${resolution.license}` : "",
+        px: resolution.px ? ` · ${resolution.px}px` : "",
+      })
+    : resolution
+      ? t("noMatch")
+      : t("asking");
+
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-7 px-4 py-6 sm:px-6">
       <header className="flex flex-col gap-2">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-          Image bench · resolver API
+          {t("eyebrow")}
         </p>
         <h1 className="text-xl font-semibold tracking-tight">
-          {manifest ? `${manifest.count} products, 0 image files` : "Loading the manifest…"}
+          {manifest ? t("titleCount", { count: manifest.count }) : t("loading")}
         </h1>
         <p className="max-w-2xl text-[12.5px] leading-relaxed text-fg-muted">
-          Every tile below is a photograph the app does not store. Names are resolved to
-          image URLs in batches by <span className="font-medium">scripts/resolve-images.mjs</span>{" "}
-          and served by <span className="font-medium">/api/image</span>, which also searches
-          Wikipedia for names nobody has resolved yet. Add a line to{" "}
-          <span className="font-medium">scripts/image-queries.json</span>, re-run the
-          resolver, and the new food appears here — no download, no commit of bytes.
+          {t("lede1")}{" "}
+          <span className="font-medium">scripts/resolve-images.mjs</span> {t("lede2")}{" "}
+          <span className="font-medium">/api/image</span>
+          {t("lede3")} <span className="font-medium">scripts/image-queries.json</span>
+          {t("lede4")}
         </p>
         {manifest && (
           <p className="text-[11px] text-fg-subtle">
-            generated {new Date(manifest.generated).toLocaleString()} · {manifest.source}
+            {t("generated", {
+              date: new Date(manifest.generated).toLocaleString(),
+              source: manifest.source,
+            })}
           </p>
         )}
         {error && (
@@ -163,10 +175,8 @@ export default function ImageBenchPage() {
       </header>
 
       <section className="rounded-2xl border border-line bg-surface p-4">
-        <h2 className="text-sm font-semibold tracking-tight">Resolve a name that is on no list</h2>
-        <p className="mt-1 text-[11.5px] text-fg-subtle">
-          This calls the same endpoint the dashboard uses. A miss keeps the letter tile.
-        </p>
+        <h2 className="text-sm font-semibold tracking-tight">{t("resolveTitle")}</h2>
+        <p className="mt-1 text-[11.5px] text-fg-subtle">{t("resolveNote")}</p>
         <form
           className="mt-3 flex flex-wrap items-center gap-2"
           onSubmit={(event) => {
@@ -177,14 +187,14 @@ export default function ImageBenchPage() {
           <input
             value={probe}
             onChange={(event) => setProbe(event.target.value)}
-            placeholder="e.g. ragi, makhana, retort pouch"
+            placeholder={t("resolvePlaceholder")}
             className="h-10 w-64 rounded-lg border border-line bg-surface-2 px-3 text-sm text-fg placeholder:text-fg-subtle/60 focus:border-accent/60 focus:outline-none"
           />
           <button
             type="submit"
             className="h-10 rounded-lg border border-line bg-surface-2 px-3 text-xs font-semibold text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
           >
-            Resolve
+            {t("resolve")}
           </button>
         </form>
         {asked && (
@@ -197,13 +207,7 @@ export default function ImageBenchPage() {
             />
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-medium text-fg">{asked}</span>
-              <span className="block text-[11px] text-fg-muted">
-                {resolution?.resolved
-                  ? `matched on ${resolution.from === "manifest" ? "the manifest" : "a live search"}: ${resolution.matched}${resolution.license ? ` · ${resolution.license}` : ""}${resolution.px ? ` · ${resolution.px}px` : ""}`
-                  : resolution
-                    ? "nothing matched — the tile stays a letter, and the fix is a line in scripts/image-queries.json"
-                    : "asking…"}
-              </span>
+              <span className="block text-[11px] text-fg-muted">{matchNote}</span>
               <code className="num block truncate text-[10.5px] text-fg-subtle">
                 /api/image?q={encodeURIComponent(asked)}&amp;w=224
               </code>
@@ -212,23 +216,13 @@ export default function ImageBenchPage() {
         )}
       </section>
 
-      <Section
-        title="Food products"
-        note="resolved from Wikipedia article lead photos"
-        rows={commodities}
-      />
-      <Section
-        title="Packaging materials and structures"
-        note="photos where a photo means something; structures are drawn as layer stacks"
-        rows={materials}
-      />
+      <Section title={t("sectionFoods")} note={t("sectionFoodsNote")} rows={commodities} />
+      <Section title={t("sectionMaterials")} note={t("sectionMaterialsNote")} rows={materials} />
 
       <footer className="border-t border-line pt-4 text-[11px] leading-relaxed text-fg-subtle">
-        Photos stay on Wikimedia's servers: the app links to them and records the licence of
-        each file in <span className="font-medium">public/data/IMAGE-CREDITS.md</span>. Materials
-        whose names describe a laminate rather than an object are drawn by{" "}
-        <span className="font-medium">MaterialStack</span> from their layers instead of being
-        given a stand-in photograph.
+        {t("footer1")}{" "}
+        <span className="font-medium">public/data/IMAGE-CREDITS.md</span>
+        {t("footer2")} <span className="font-medium">MaterialStack</span> {t("footer3")}
       </footer>
     </div>
   );

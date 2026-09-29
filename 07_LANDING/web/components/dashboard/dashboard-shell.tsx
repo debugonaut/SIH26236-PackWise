@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   IconArrowLeft,
   IconBrandTabler,
@@ -12,7 +11,9 @@ import {
   IconUserBolt,
 } from "@tabler/icons-react";
 import { BrandLockup } from "@/components/brand/brand-lockup";
-import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "@/components/ui/sidebar";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
+import { Sidebar, SidebarBody, SidebarLink, useSidebar, type Links } from "@/components/ui/sidebar";
+import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
 
@@ -26,19 +27,26 @@ import { useAuth } from "@/components/providers/auth-provider";
 
    Routes that opt out — /dashboard/lab and /dashboard/stepper-demo — sit
    outside the (shell) route group and keep their full-bleed, no-auth look.
+
+   Everything here travels through next-intl's Link/router, and every visible
+   string through the `Dashboard.shell` namespace, so the workspace follows the
+   language chosen on the landing page instead of snapping back to /en.
 --------------------------------------------------------------------------- */
 
 const NAV = [
-  { label: "Dashboard", href: "/dashboard", Icon: IconBrandTabler },
-  { label: "Market", href: "/dashboard/market", Icon: IconShoppingBag },
-  { label: "Image bench", href: "/dashboard/images", Icon: IconPhoto },
-  { label: "Profile", href: "/dashboard/profile", Icon: IconUserBolt },
-  { label: "Settings", href: "/dashboard/settings", Icon: IconSettings },
+  { key: "dashboard", href: "/dashboard", Icon: IconBrandTabler },
+  { key: "market", href: "/dashboard/market", Icon: IconShoppingBag },
+  { key: "imageBench", href: "/dashboard/images", Icon: IconPhoto },
+  { key: "profile", href: "/dashboard/profile", Icon: IconUserBolt },
+  { key: "settings", href: "/dashboard/settings", Icon: IconSettings },
 ] as const;
 
 /**
  * The root route matches exactly, everything else also claims its children, so
  * a nested page marks its own row rather than the dashboard one.
+ *
+ * `usePathname` here is next-intl's, which strips the locale prefix: the paths
+ * to compare are the ones written in NAV, not /hi/dashboard/market.
  */
 function isCurrent(pathname: string, href: string) {
   if (href === "/dashboard") return pathname === href;
@@ -49,6 +57,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const t = useTranslations("Dashboard.shell");
   const [open, setOpen] = useState(false);
 
   /* The gate lives here rather than in the wizard page, so every route inside
@@ -63,7 +72,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen h-screen w-full bg-[#0a0a0a] flex flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center gap-3">
           <div className="size-8 rounded-full border-2 border-accent border-t-transparent animate-spin" />
-          <p className="text-xs text-neutral-400 font-mono tracking-wide">Loading session…</p>
+          <p className="text-xs text-neutral-400 font-mono tracking-wide">{t("loadingSession")}</p>
         </div>
       </div>
     );
@@ -78,24 +87,24 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   /* Every row is a destination. Logout is the one exception and is deliberately
      the only entry that is not a link — it performs an action, it does not
      navigate anywhere you could come back to. */
-  const links = [
-    ...NAV.map(({ label, href, Icon }) => ({
-      label,
+  const links: Links[] = [
+    ...NAV.map(({ key, href, Icon }) => ({
+      label: t(key),
       href,
-      active: isCurrent(pathname, href),
       icon: <Icon className="h-5 w-5 shrink-0" />,
     })),
     {
-      label: "Logout",
+      label: t("logout"),
       href: "#logout",
-      active: false,
       onClick: handleLogout,
       icon: <IconArrowLeft className="h-5 w-5 shrink-0" />,
     },
   ];
 
+  const activeHref = NAV.find(({ href }) => isCurrent(pathname, href))?.href;
+
   const userAvatar = user.photoURL || "https://assets.aceternity.com/manu.png";
-  const userDisplayName = user.displayName || user.email?.split("@")[0] || "Evaluator";
+  const userDisplayName = user.displayName || user.email?.split("@")[0] || t("evaluator");
 
   return (
     <div className="min-h-screen h-screen w-full bg-[#0a0a0a] flex items-center justify-center p-2 sm:p-4 overflow-hidden select-none">
@@ -110,29 +119,27 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               <BrandLogo />
               <div className="mt-8 flex flex-col gap-1.5">
                 {links.map((link) => (
-                  <SidebarLink key={link.label} link={link} active={link.active} />
+                  <SidebarLink key={link.href} link={link} active={link.href === activeHref} />
                 ))}
               </div>
             </div>
-            <div>
-              <SidebarLink
-                link={{
-                  label: userDisplayName,
-                  href: "/dashboard/profile",
-                  icon: (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={userAvatar}
-                      className="h-7 w-7 shrink-0 rounded-full object-cover border border-neutral-700/60"
-                      width={50}
-                      height={50}
-                      alt="Avatar"
-                    />
-                  ),
-                }}
-                active={pathname === "/dashboard/profile"}
-              />
-            </div>
+            <RailFooter
+              link={{
+                label: userDisplayName,
+                href: "/dashboard/profile",
+                icon: (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={userAvatar}
+                    className="h-7 w-7 shrink-0 rounded-full object-cover border border-neutral-700/60"
+                    width={50}
+                    height={50}
+                    alt=""
+                  />
+                ),
+              }}
+              active={pathname === "/dashboard/profile"}
+            />
           </SidebarBody>
         </Sidebar>
 
@@ -154,13 +161,38 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * The foot of the rail: the language picker, then who you are signed in as.
+ *
+ * The picker is in the rail rather than in each page's header so that changing
+ * language is possible from anywhere in the workspace — including the pages
+ * that have no header of their own. It collapses to the icon alone when the
+ * rail is at its 68px resting width, and its list opens upward and to the right
+ * because the foot of the rail sits hard against the bottom-left corner of the
+ * frame.
+ */
+function RailFooter({ link, active }: { link: Links; active: boolean }) {
+  const { open, animate } = useSidebar();
+  const expanded = animate ? open : true;
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className={cn("flex", expanded ? "justify-start" : "justify-center")}>
+        <LanguageSwitcher variant="dark" compact={!expanded} placement="up" align="start" />
+      </div>
+      <SidebarLink link={link} active={active} />
+    </div>
+  );
+}
+
 const BrandLogo = () => {
   const { open, animate } = useSidebar();
+  const t = useTranslations("Nav");
   return (
     <Link
       href="/"
       className="relative z-20 flex items-center py-1 group focus-visible:outline-none"
-      aria-label="PackWise Home"
+      aria-label={t("homeAriaLabel")}
     >
       <BrandLockup textVisible={animate ? open : true} animateText={animate} textClassName="text-white" />
     </Link>
