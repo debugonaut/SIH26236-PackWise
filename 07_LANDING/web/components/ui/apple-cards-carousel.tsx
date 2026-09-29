@@ -10,6 +10,7 @@ import {
   IconArrowNarrowLeft,
   IconArrowNarrowRight,
   IconX,
+  IconChevronRight,
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
@@ -26,6 +27,9 @@ export type CarouselCard = {
   src: string;
   title: string;
   category: string;
+  description?: string;
+  tags?: string[];
+  productCount?: string;
   content: React.ReactNode;
 };
 
@@ -97,24 +101,27 @@ export const Carousel = ({ items, initialScroll = 0 }: CarouselProps) => {
           ref={carouselRef}
           onScroll={checkScrollability}
         >
-          <div className={cn("flex flex-row justify-start gap-4 pl-4 pr-4")}>
+          <div className={cn("group/track flex flex-row items-stretch justify-start gap-4 pl-4 pr-4")}>
             {items.map((item, index) => (
               <motion.div
                 initial={{
                   opacity: 0,
-                  y: 20,
+                  y: 28,
+                  scale: 0.98,
                 }}
-                animate={{
+                whileInView={{
                   opacity: 1,
                   y: 0,
-                  transition: {
-                    duration: 0.5,
-                    delay: 0.2 * index,
-                    ease: FLUID,
-                  },
+                  scale: 1,
+                }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.08 * index,
+                  ease: FLUID,
                 }}
                 key={"card" + index}
-                className="rounded-3xl"
+                className="rounded-3xl shrink-0"
               >
                 {item}
               </motion.div>
@@ -123,20 +130,20 @@ export const Carousel = ({ items, initialScroll = 0 }: CarouselProps) => {
         </div>
         <div className="mr-10 flex justify-end gap-2">
           <button
-            className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface transition-colors duration-300 hover:border-line-strong disabled:opacity-50"
+            className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             onClick={scrollLeft}
             aria-label="Scroll left"
             disabled={!canScrollLeft}
           >
-            <IconArrowNarrowLeft className="h-6 w-6 text-fg-muted" />
+            <IconArrowNarrowLeft className="h-6 w-6 text-[#ff0000]" />
           </button>
           <button
-            className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface transition-colors duration-300 hover:border-line-strong disabled:opacity-50"
+            className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             onClick={scrollRight}
             aria-label="Scroll right"
             disabled={!canScrollRight}
           >
-            <IconArrowNarrowRight className="h-6 w-6 text-fg-muted" />
+            <IconArrowNarrowRight className="h-6 w-6 text-[#ff0000]" />
           </button>
         </div>
       </div>
@@ -148,10 +155,12 @@ export const Card = ({
   card,
   index,
   layout = false,
+  revealTextOnHover = false,
 }: {
   card: CarouselCard;
   index: number;
   layout?: boolean;
+  revealTextOnHover?: boolean;
 }) => {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -233,23 +242,76 @@ export const Card = ({
         layoutId={layout ? `card-${card.title}` : undefined}
         onClick={handleOpen}
         aria-label={card.title}
-        className="relative z-10 flex h-80 w-56 flex-col items-start justify-start overflow-hidden rounded-3xl bg-surface-2 text-left md:h-[34rem] md:w-80"
+        className={cn(
+          "group/card relative z-10 flex h-80 w-60 flex-col items-start justify-between overflow-hidden rounded-3xl bg-surface-2 text-left",
+          "md:h-[32rem] md:w-72 md:hover:w-[460px] md:group-hover/track:not-[&:hover]:w-[220px]",
+          "transition-[width,transform,box-shadow] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-[width] shadow-md hover:shadow-2xl cursor-pointer",
+          "after:absolute after:inset-0 after:bg-black/40 after:opacity-0 md:group-hover/track:not-[&:hover]:after:opacity-100 after:transition-opacity after:duration-500 after:pointer-events-none",
+          "border border-line/60"
+        )}
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-2/3 bg-gradient-to-b from-black/60 via-black/20 to-transparent" />
-        <div className="relative z-40 p-6 md:p-7">
-          <motion.p
-            layoutId={layout ? `category-${card.category}` : undefined}
-            className="text-left font-sans text-xs font-semibold tracking-wide text-white/90 md:text-sm"
-          >
-            {card.category}
-          </motion.p>
-          <motion.p
-            layoutId={layout ? `title-${card.title}` : undefined}
-            className="mt-2 max-w-[16rem] text-left font-sans text-xl font-semibold [text-wrap:balance] text-white md:text-2xl"
-          >
+        {/* Top Header Scrim & Pills (only shown if not in revealTextOnHover mode) */}
+        {!revealTextOnHover && (
+          <>
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-1/3 bg-gradient-to-b from-black/80 via-black/25 to-transparent transition-opacity duration-400 ease-out" />
+            <div className="relative z-40 p-5 md:p-6 w-full flex items-center justify-between">
+              <span className="inline-flex text-left font-sans text-xs font-semibold tracking-wide text-white/95 uppercase px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/20">
+                {card.category}
+              </span>
+              {card.productCount && (
+                <span className="text-[11px] font-medium text-white/80 px-2 py-0.5 rounded-full bg-white/10 backdrop-blur-xs">
+                  {card.productCount}
+                </span>
+              )}
+            </div>
+          </>
+        )}
+
+        {/* Bottom Content Scrim & Labels */}
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 z-30 transition-all duration-300 ease-out",
+            revealTextOnHover
+              ? "h-1/3 bg-gradient-to-t from-black/85 via-black/35 to-transparent group-hover/card:h-2/5 group-hover/card:from-black/90 group-hover/card:via-black/50"
+              : "h-3/4 bg-gradient-to-t from-black/95 via-black/60 to-transparent"
+          )}
+        />
+        <div className="relative z-40 p-5 md:p-6 w-full text-white flex flex-col justify-end mt-auto">
+          {/* Line 1: Product Category Name */}
+          <h3 className="text-left font-sans text-xl md:text-2xl font-bold tracking-tight text-white drop-shadow-md">
             {card.title}
-          </motion.p>
+          </h3>
+
+          {/* Line 2: Revealed exclusively on hover */}
+          {revealTextOnHover ? (
+            <div className="mt-2 flex items-center gap-1.5 text-xs md:text-sm font-semibold text-accent-light opacity-0 group-hover/card:opacity-100 translate-y-2 group-hover/card:translate-y-0 transition-all duration-300 ease-out">
+              <span>Inspect physical model and items</span>
+              <IconChevronRight className="w-4 h-4 transition-transform group-hover/card:translate-x-1" />
+            </div>
+          ) : (
+            // Default card layout
+            <>
+              {card.description && (
+                <p className="mt-1.5 text-xs md:text-sm font-medium text-white/85 line-clamp-2">
+                  {card.description}
+                </p>
+              )}
+              {card.tags && card.tags.length > 0 && (
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {card.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/20 backdrop-blur-md text-white border border-white/20"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
         </div>
+
         <BlurImage
           src={card.src}
           alt={card.title}
