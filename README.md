@@ -44,11 +44,9 @@ SIH26236/
 ├── 04_RESEARCH/                    Source library, property data, open questions
 ├── 05_REFERENCES/                  Archived papers and manifest
 ├── 06_DECK/                        Presentation content and images
-├── scripts/                        Market data, image and PDF scripts
+├── scripts/                        Market data and image fetch pipeline
 ├── assets/                         Deck and landing visual assets
 ├── fonts/                          Local font files
-├── PackWise_Project_Overview.pdf   Product, problem, approach and folder guide
-├── PackWise_Viva_Preparation.pdf   Viva guide and full 60-question bank answers
 ├── package.json                    Root dev/build/backend commands
 └── render.yaml                     Render deployment blueprint
 ```
@@ -158,8 +156,6 @@ that section and re-check `01_PRODUCT/REQUIREMENTS_TRACEABILITY.md`.
 5. `03_QUALITY/VALIDATION_PLAN.md` — reproduction targets and expected values.
 6. `04_RESEARCH/SOURCE_LIBRARY.md` — the graded evidence behind every value.
 7. `06_DECK/TECHNICAL_DECK_CONTENT.md` — presentation content.
-8. `PackWise_Project_Overview.pdf` — product, problem, approach, folder guide.
-9. `PackWise_Viva_Preparation.pdf` — viva questions, syllabus mapping and full question bank.
 
 ---
 
