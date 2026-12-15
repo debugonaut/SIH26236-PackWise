@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Carousel, Card, type CarouselCard } from "@/components/ui/apple-cards-carousel";
 import { IconChevronRight, IconScale, IconLayersSubtract, IconSparkles } from "@tabler/icons-react";
@@ -221,6 +222,7 @@ const CATEGORIES: CategoryDetail[] = [
 ];
 
 export function FoodCatalogue() {
+  const t = useTranslations("FoodCatalogue");
   const cards: CarouselCard[] = CATEGORIES.map((cat) => ({
     src: cat.src,
     title: cat.title,
@@ -368,9 +370,9 @@ export function FoodCatalogue() {
   return (
     <Section id="food-catalogue" tone="surface">
       <SectionHeading
-        eyebrow="03 · Food Catalogue"
-        title="Physical Models Across 8,500+ Indian Retail Foods"
-        lede="Explore the food categories covered by PackWise. Each category couples verified biological properties — respiration kinetics, GAB sorption isotherms, and lipid oxidation thresholds — with optimal barrier polymers."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        lede={t("lede")}
       />
 
       <Carousel items={cards.map((card, index) => <Card key={card.title} card={card} index={index} revealTextOnHover={true} />)} />

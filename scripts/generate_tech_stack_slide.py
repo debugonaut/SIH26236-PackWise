@@ -4,9 +4,9 @@ from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
 # Output file path
-OUTPUT_PATH = "PackWise_Tech_Stack_Slide_Reference.png"
+OUTPUT_PATH = "assets/deck/PackWise_Tech_Stack_Slide_Reference.png"
 DECK_PATH = "06_DECK/PackWise_Tech_Stack_Slide_Reference.png"
-PANEL_PATH = "PackWise_Tech_Stack_Left_Panel.png"
+PANEL_PATH = "assets/deck/PackWise_Tech_Stack_Left_Panel.png"
 PANEL_DECK_PATH = "06_DECK/PackWise_Tech_Stack_Left_Panel.png"
 
 TEMPLATE_PATH = "/Users/aadeshkhande/.gemini/antigravity-ide/brain/f148851b-8cc6-4190-8303-71fab36a6662/.user_uploaded/media_1790682902918.png"

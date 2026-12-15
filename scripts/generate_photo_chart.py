@@ -10,7 +10,7 @@ from matplotlib import font_manager
 import shutil
 import os
 
-OUTPUT = 'PackWise_Photo_Chart.png'
+OUTPUT = 'assets/deck/PackWise_Photo_Chart.png'
 
 # 1. COLOR PALETTE (Matching slide blush theme, with high-contrast text)
 BG = '#FFF8F6'

@@ -55,7 +55,7 @@ export default function WizardLabPage() {
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-8">
         <RecommendationWizard />
       </main>
     </div>

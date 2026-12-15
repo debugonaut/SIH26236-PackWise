@@ -4,7 +4,12 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
-import { Compare } from "@/components/ui/compare";
+import {
+  CompareSlider,
+  CompareSliderAfter,
+  CompareSliderBefore,
+  CompareSliderHandle,
+} from "@/components/ui/compare-slider";
 
 export function Problem() {
   const t = useTranslations("Problem");
@@ -59,20 +64,29 @@ export function Problem() {
               </span>
             </div>
 
-            <div className="relative h-full w-full overflow-hidden rounded-xl sm:rounded-2xl">
-              <Compare
-                firstImage="/images/spoilage-before.jpg"
-                secondImage="/images/preservation-after.jpg"
-                firstImageAlt={t("beforeAlt")}
-                secondImageAlt={t("afterAlt")}
-                firstImageClassName="object-cover object-center w-full h-full"
-                secondImageClassname="object-cover object-center w-full h-full"
-                className="h-full w-full aspect-square"
-                slideMode="drag"
-                autoplay={false}
-                initialSliderPercentage={50}
-              />
-            </div>
+            <CompareSlider
+              defaultValue={50}
+              aria-label={`${t("standardLabel")} ${t("ldpeDay4")} — ${t("engineeredLabel")} ${t("bioBarrierDay28")}`}
+              className="h-full w-full rounded-xl sm:rounded-2xl"
+            >
+              <CompareSliderBefore>
+                <img
+                  src="/images/spoilage-before.jpg"
+                  alt={t("beforeAlt")}
+                  draggable={false}
+                  className="size-full object-cover object-center"
+                />
+              </CompareSliderBefore>
+              <CompareSliderAfter>
+                <img
+                  src="/images/preservation-after.jpg"
+                  alt={t("afterAlt")}
+                  draggable={false}
+                  className="size-full object-cover object-center"
+                />
+              </CompareSliderAfter>
+              <CompareSliderHandle />
+            </CompareSlider>
           </div>
         </Reveal>
       </div>

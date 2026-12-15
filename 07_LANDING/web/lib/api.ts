@@ -70,6 +70,8 @@ export type RecommendRequest = {
   package_mass_g: number;
   package_area_m2: number;
   package_volume_cm3: number;
+  prioritise?: "barrier" | "cost" | "sustainability";
+  allow_perforation?: boolean;
 };
 
 /* -------------------------------------------------------------------------- */

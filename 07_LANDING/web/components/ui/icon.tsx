@@ -46,11 +46,13 @@ import {
   Search as SearchIcon,
   ShieldAlert as ShieldAlertIcon,
   ShieldCheck as ShieldCheckIcon,
+  Snowflake as SnowflakeIcon,
   Sprout as SproutIcon,
   Sun as SunIcon,
   Thermometer as ThermometerIcon,
   Tractor as TractorIcon,
   TriangleAlert as TriangleAlertIcon,
+  Truck as TruckIcon,
   Users as UsersIcon,
   Wheat as WheatIcon,
   Wind as WindIcon,
@@ -127,11 +129,13 @@ export const Scroll = pin(ScrollIcon, "Scroll");
 export const Search = pin(SearchIcon, "Search");
 export const ShieldAlert = pin(ShieldAlertIcon, "ShieldAlert");
 export const ShieldCheck = pin(ShieldCheckIcon, "ShieldCheck");
+export const Snowflake = pin(SnowflakeIcon, "Snowflake");
 export const Sprout = pin(SproutIcon, "Sprout");
 export const Sun = pin(SunIcon, "Sun");
 export const Thermometer = pin(ThermometerIcon, "Thermometer");
 export const Tractor = pin(TractorIcon, "Tractor");
 export const TriangleAlert = pin(TriangleAlertIcon, "TriangleAlert");
+export const Truck = pin(TruckIcon, "Truck");
 export const Users = pin(UsersIcon, "Users");
 export const Wheat = pin(WheatIcon, "Wheat");
 export const Wind = pin(WindIcon, "Wind");

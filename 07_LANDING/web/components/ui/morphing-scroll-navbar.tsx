@@ -16,11 +16,14 @@ export type MorphingScrollNavbarProps = {
   actionSlot?: ReactNode;
 };
 
-const DEFAULT_LINKS: ScrollNavLink[] = [
-  { label: "Problem", href: "#problem" },
-  { label: "How it works", href: "#how" },
-  { label: "Evidence", href: "#evidence" },
-  { label: "Questions", href: "#questions" },
+const SECTION_LINKS: Array<{
+  key: "problem" | "howItWorks" | "evidence" | "questions";
+  href: string;
+}> = [
+  { key: "problem", href: "#problem" },
+  { key: "howItWorks", href: "#how" },
+  { key: "evidence", href: "#evidence" },
+  { key: "questions", href: "#questions" },
 ];
 
 export function MorphingScrollNavbar({
@@ -36,17 +39,15 @@ export function MorphingScrollNavbar({
   const { user } = useAuth();
   const t = useTranslations("Nav");
   
-  const links: ScrollNavLink[] = [
-    { label: t("problem"), href: "#problem" },
-    { label: t("howItWorks"), href: "#how" },
-    { label: t("evidence"), href: "#evidence" },
-    { label: t("questions"), href: "#questions" },
-  ];
+  const links: ScrollNavLink[] = SECTION_LINKS.map(({ key, href }) => ({
+    label: t(key),
+    href,
+  }));
 
   const [atTop, setAtTop] = useState(true);
   const [direction, setDirection] = useState<"up" | "down">("up");
   const [progress, setProgress] = useState(0);
-  const [activeHref, setActiveHref] = useState(links[0]?.href ?? "");
+  const [activeHref, setActiveHref] = useState<string>(SECTION_LINKS[0].href);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -64,11 +65,11 @@ export function MorphingScrollNavbar({
       setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
 
       const marker = y + window.innerHeight * 0.34;
-      let next = links[0]?.href ?? "";
-      for (const link of links) {
-        if (!link.href.startsWith("#")) continue;
-        const section = document.getElementById(link.href.slice(1));
-        if (section && section.offsetTop <= marker) next = link.href;
+      let next: string = SECTION_LINKS[0].href;
+      for (const { href } of SECTION_LINKS) {
+        if (!href.startsWith("#")) continue;
+        const section = document.getElementById(href.slice(1));
+        if (section && section.offsetTop <= marker) next = href;
       }
       setActiveHref(next);
       lastY = y;
@@ -85,7 +86,7 @@ export function MorphingScrollNavbar({
       window.removeEventListener("scroll", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [links]);
+  }, []);
 
   const pathname = useLocalePathname();
   /**

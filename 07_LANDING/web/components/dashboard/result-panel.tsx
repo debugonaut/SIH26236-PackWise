@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import {
   requestRecommendation,
@@ -18,6 +18,15 @@ import { Thumb } from "@/components/dashboard/thumb";
 import { MaterialStack } from "@/components/dashboard/material-stack";
 import { PackagePreview } from "@/components/dashboard/package-preview";
 import { Check, CircleCheck, Eye, TriangleAlert } from "@/components/ui/icon";
+import { Counter } from "@/components/ui/counter";
+import { ConfettiBurst } from "@/components/dashboard/confetti-burst";
+import { ScoreRing } from "@/components/dashboard/score-ring";
+
+/*
+   The celebration is rare by design: once per page load, on the first answer
+   the engine actually returns (never on refusals, retries, or revisions).
+*/
+let celebratedThisSession = false;
 
 /* ---------------------------------------------------------------------------
    ResultPanel — the showcase for what the engine returns.
@@ -46,6 +55,7 @@ function MaterialCard({
   preview,
   previewed,
   onPreview,
+  hero,
 }: {
   item: MaterialItem;
   index: number;
@@ -55,6 +65,8 @@ function MaterialCard({
   previewed?: boolean;
   /** Given to the alternatives: switches the preview over to this material. */
   onPreview?: () => void;
+  /** The top pick: carries the animated match-score ring instead of the pill. */
+  hero?: boolean;
 }) {
   return (
     <motion.li
@@ -79,13 +91,16 @@ function MaterialCard({
             <span className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[10.5px] font-medium text-fg-muted">
               {item.name}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-ok/40 bg-ok-soft px-2 py-0.5 text-[10.5px] font-semibold text-ok">
-              <CircleCheck size={11} strokeWidth={2.2} />
-              score {Math.round(item.match_score)}
-            </span>
+            {!hero && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-ok/40 bg-ok-soft px-2 py-0.5 text-[10.5px] font-semibold text-ok">
+                <CircleCheck size={11} strokeWidth={2.2} />
+                score {Math.round(item.match_score)}
+              </span>
+            )}
           </div>
           <p className="mt-0.5 text-[12px] text-fg-subtle">{item.example_products}</p>
         </div>
+        {hero && <ScoreRing score={item.match_score} />}
         {onPreview && (
           <button
             type="button"
@@ -179,6 +194,91 @@ function EliminatedList({ items }: { items: EliminatedItem[] }) {
   );
 }
 
+type RequirementSpec = NonNullable<RecommendResponse["requirement"]>;
+
+function decimalPlaces(value: number): number {
+  if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
+  const fixed = Math.abs(value).toFixed(6).replace(/0+$/, "");
+  const dot = fixed.indexOf(".");
+  if (dot === -1) return 0;
+  const places = fixed.length - dot - 1;
+  return Math.abs(value) >= 0.05 ? 2 : Math.min(6, places);
+}
+
+function RequirementSummary({ requirement }: { requirement: RequirementSpec }) {
+  const map = requirement.map_gas_composition ?? null;
+  return (
+    <div className="rounded-2xl border border-line bg-bg-subtle p-4">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+        Required barrier · binding constraint {requirement.binding_constraint}
+      </p>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-line bg-surface p-3">
+          <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">
+            WVTR ceiling
+          </span>
+          <span className="mt-0.5 block text-lg font-semibold tabular-nums text-fg">
+            <Counter
+              value={requirement.wvtr_required.value}
+              decimals={decimalPlaces(requirement.wvtr_required.value)}
+              duration={1.2}
+              className="text-lg font-semibold text-fg"
+            />{" "}
+            <span className="text-xs font-normal text-fg-subtle">
+              {prettyUnit(requirement.wvtr_required.unit)}
+            </span>
+          </span>
+        </div>
+        <div className="rounded-xl border border-line bg-surface p-3">
+          <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">
+            OTR requirement
+          </span>
+          <span className="mt-0.5 block text-lg font-semibold tabular-nums text-fg">
+            <Counter
+              value={requirement.otr_required.value}
+              decimals={decimalPlaces(requirement.otr_required.value)}
+              duration={1.2}
+              className="text-lg font-semibold text-fg"
+            />{" "}
+            <span className="text-xs font-normal text-fg-subtle">
+              {prettyUnit(requirement.otr_required.unit)}
+            </span>
+          </span>
+        </div>
+      </div>
+      {map && (
+        <p className="mt-3 text-[12px] tabular-nums text-fg-muted">
+          MAP gas composition:{" "}
+          {Object.entries(map)
+            .map(([gas, pct]) => `${gas} ${pct}%`)
+            .join(" · ")}
+        </p>
+      )}
+      <ul className="mt-3 flex flex-col gap-1 border-t border-line/60 pt-2.5">
+        {requirement.derivation_notes.map((note) => (
+          <li key={note} className="text-[11.5px] leading-relaxed text-fg-subtle">
+            · {note}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function WarningsBox({ warnings }: { warnings: string[] }) {
+  if (warnings.length === 0) return null;
+  return (
+    <ul className="flex flex-col gap-1.5 rounded-xl border border-refuse/30 bg-refuse-soft/60 p-3.5">
+      {warnings.map((warning) => (
+        <li key={warning} className="flex items-start gap-2 text-[12px] leading-relaxed text-fg-muted">
+          <TriangleAlert size={13} strokeWidth={2} className="mt-0.5 shrink-0 text-refuse" />
+          {warning}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ResultPanel({
   request,
   onRevise,
@@ -195,18 +295,22 @@ export function ResultPanel({
   >({ phase: "running" });
   /** Bumping this re-runs the request without asking the user to re-enter data. */
   const [attempt, setAttempt] = React.useState(0);
-  /** Which ranked material the picture above the list is showing. */
-  const [previewId, setPreviewId] = React.useState<number | null>(null);
-  const previewRef = React.useRef<HTMLDivElement>(null);
+  /** First successful answer only — ConfettiBurst clears it when done. */
+  const [celebrate, setCelebrate] = React.useState(false);
+  const celebrateDone = React.useCallback(() => setCelebrate(false), []);
 
   React.useEffect(() => {
     const controller = new AbortController();
     setState({ phase: "running" });
-    /* A new answer brings new ids, so an old selection points at nothing. */
-    setPreviewId(null);
     requestRecommendation(request, { signal: controller.signal }).then(
       (data) => {
-        if (!controller.signal.aborted) setState({ phase: "done", data });
+        if (!controller.signal.aborted) {
+          setState({ phase: "done", data });
+          if (data.recommendation && !celebratedThisSession) {
+            celebratedThisSession = true;
+            setCelebrate(true);
+          }
+        }
       },
       (error: unknown) => {
         if (controller.signal.aborted) return;
@@ -223,26 +327,41 @@ export function ResultPanel({
     return () => controller.abort();
   }, [request, attempt]);
 
+  /* Loading → answer → error share one AnimatePresence at the bottom of the
+     component, so the phase change is one continuous motion instead of a jump
+     cut: the spinner leaves up and away, the answer rises in after it. */
+  let content: React.ReactNode = null;
+
   if (state.phase === "running") {
-    return (
-      <div className="flex flex-col items-center gap-3 py-12">
+    content = (
+      <motion.div
+        key="running"
+        exit={reduced ? undefined : { opacity: 0, y: -8 }}
+        transition={{ duration: 0.15, ease: "easeIn" }}
+        className="flex flex-col items-center gap-3 py-12"
+      >
         <div className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
         <p className="text-xs font-medium text-fg-muted">
           Computing the barrier requirement, then scoring every material…
         </p>
-      </div>
+      </motion.div>
     );
-  }
-
-  if (state.phase === "error") {
+  } else if (state.phase === "error") {
     /* "We could not reach the engine" is almost always the engine being down,
        not a bad input, so offer a retry first and keep the shell incantation to
        development builds — a person judging the demo should not be told to run
        uvicorn. */
     /** No answer at all (down, refused, or too slow) — as opposed to a bad reply. */
     const unreachable = state.kind === "network" || state.kind === "timeout";
-    return (
-      <div className="flex flex-col gap-4 p-5 sm:p-6">
+    content = (
+      <motion.div
+        key="error"
+        initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, transition: { duration: 0.12 } }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-col gap-4 p-5 sm:p-6"
+      >
         <div className="flex items-start gap-2.5 rounded-xl border border-refuse/40 bg-refuse-soft p-3.5">
           <TriangleAlert size={16} strokeWidth={1.8} className="mt-0.5 shrink-0 text-refuse" />
           <div className="flex flex-col gap-1">
@@ -282,11 +401,48 @@ export function ResultPanel({
             Revise inputs
           </button>
         </div>
-      </div>
+      </motion.div>
+    );
+  } else if (state.phase === "done") {
+    content = (
+      <DonePanel
+        key="done"
+        data={state.data}
+        celebrate={celebrate}
+        onCelebrateDone={celebrateDone}
+        onRevise={onRevise}
+      />
     );
   }
 
-  const { data } = state;
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      {content}
+    </AnimatePresence>
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   DonePanel — the engine answered. It mounts inside ResultPanel's shared
+   AnimatePresence, so loading → answer is one continuous motion instead of a
+   jump cut; remounting per answer also resets the pack-preview selection.
+--------------------------------------------------------------------------- */
+
+function DonePanel({
+  data,
+  celebrate,
+  onCelebrateDone,
+  onRevise,
+}: {
+  data: RecommendResponse;
+  celebrate: boolean;
+  onCelebrateDone: () => void;
+  onRevise: (step: number) => void;
+}) {
+  const reduced = useReducedMotion();
+  /** Which ranked material the picture above the list is showing. */
+  const [previewId, setPreviewId] = React.useState<number | null>(null);
+  const previewRef = React.useRef<HTMLDivElement>(null);
 
   /* ----------------------------------------------------------- Pack preview
 
@@ -314,8 +470,10 @@ export function ResultPanel({
   if (isRefusal(data) && data.refusal) {
     return (
       <motion.div
+        key="refusal"
         initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, transition: { duration: 0.12 } }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className="flex flex-col gap-4 p-5 sm:p-6"
       >
@@ -326,19 +484,23 @@ export function ResultPanel({
           <p className="mt-1.5 text-[13px] leading-relaxed text-fg">{data.refusal.reason}</p>
         </div>
 
-        <ul className="flex flex-col gap-2">
-          {data.refusal.missing.map((item) => (
-            <li key={item.parameter} className="rounded-xl border border-line bg-surface-2 p-3.5">
-              <p className="text-[13px] font-semibold text-fg">{item.parameter}</p>
-              <p className="mt-0.5 text-[12.5px] leading-relaxed text-fg-muted">
-                {item.why_needed}
-              </p>
-              <p className="mt-1 text-[12px] leading-relaxed text-fg-subtle">
-                How to supply: {item.how_to_supply}
-              </p>
-            </li>
-          ))}
-        </ul>
+        {data.refusal.missing.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {data.refusal.missing.map((item) => (
+              <li key={item.parameter} className="rounded-xl border border-line bg-surface-2 p-3.5">
+                <p className="text-[13px] font-semibold text-fg">{item.parameter}</p>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-fg-muted">
+                  {item.why_needed}
+                </p>
+                <p className="mt-1 text-[12px] leading-relaxed text-fg-subtle">
+                  How to supply: {item.how_to_supply}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {data.requirement && <RequirementSummary requirement={data.requirement} />}
 
         {data.refusal.nearest_candidate && (
           <div className="rounded-xl border border-line bg-surface-2 p-3.5">
@@ -355,6 +517,12 @@ export function ResultPanel({
           </div>
         )}
 
+        {data.eliminated_materials.length > 0 && (
+          <EliminatedList items={data.eliminated_materials} />
+        )}
+
+        <WarningsBox warnings={data.warnings} />
+
         <p className="text-[12.5px] font-medium text-fg-muted">
           Next best action: {data.refusal.next_best_action}
         </p>
@@ -364,7 +532,7 @@ export function ResultPanel({
           onClick={() => onRevise(0)}
           className="self-start rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-accent-fg transition-colors hover:bg-accent-deep"
         >
-          Supply the missing input
+          {data.refusal.missing.length > 0 ? "Supply the missing input" : "Revise inputs"}
         </button>
       </motion.div>
     );
@@ -372,15 +540,17 @@ export function ResultPanel({
 
   /* --------------------------------------------------------------- Answer */
   const requirement = data.requirement;
-  const map = requirement?.map_gas_composition ?? null;
 
   return (
     <motion.div
+      key="answer"
       initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, transition: { duration: 0.12 } }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col gap-4 p-5 sm:p-6"
+      className="relative flex flex-col gap-4 p-5 sm:p-6"
     >
+      {celebrate && <ConfettiBurst onDone={onCelebrateDone} />}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
@@ -400,52 +570,7 @@ export function ResultPanel({
       </div>
 
       {/* The computed requirement — the durable, transferable output. */}
-      {requirement && (
-        <div className="rounded-2xl border border-line bg-bg-subtle p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-            Required barrier · binding constraint {requirement.binding_constraint}
-          </p>
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-line bg-surface p-3">
-              <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">
-                WVTR ceiling
-              </span>
-              <span className="mt-0.5 block text-lg font-semibold tabular-nums text-fg">
-                {requirement.wvtr_required.value}{" "}
-                <span className="text-xs font-normal text-fg-subtle">
-                  {prettyUnit(requirement.wvtr_required.unit)}
-                </span>
-              </span>
-            </div>
-            <div className="rounded-xl border border-line bg-surface p-3">
-              <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">
-                OTR requirement
-              </span>
-              <span className="mt-0.5 block text-lg font-semibold tabular-nums text-fg">
-                {requirement.otr_required.value}{" "}
-                <span className="text-xs font-normal text-fg-subtle">
-                  {prettyUnit(requirement.otr_required.unit)}
-                </span>
-              </span>
-            </div>
-          </div>
-          {map && (
-            <p className="mt-3 text-[12px] tabular-nums text-fg-muted">
-              MAP gas composition:{" "}
-              {Object.entries(map)
-                .map(([gas, pct]) => `${gas} ${pct}%`)
-                .join(" · ")}
-            </p>
-          )}
-          <ul className="mt-3 flex flex-col gap-1 border-t border-line/60 pt-2.5">
-            {requirement.derivation_notes.map((note) => (
-              <li key={note} className="text-[11.5px] leading-relaxed text-fg-subtle">
-                · {note}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {requirement && <RequirementSummary requirement={requirement} />}
 
       {/* The recommendation and its alternatives. */}
       {data.recommendation && (
@@ -457,6 +582,7 @@ export function ResultPanel({
             <MaterialCard
               item={data.recommendation}
               index={0}
+              hero
               preview={
                 shown && (
                   <div ref={previewRef} className="flex flex-col gap-2">
@@ -501,16 +627,7 @@ export function ResultPanel({
         <EliminatedList items={data.eliminated_materials} />
       )}
 
-      {data.warnings.length > 0 && (
-        <ul className="flex flex-col gap-1.5 rounded-xl border border-refuse/30 bg-refuse-soft/60 p-3.5">
-          {data.warnings.map((warning) => (
-            <li key={warning} className="flex items-start gap-2 text-[12px] leading-relaxed text-fg-muted">
-              <TriangleAlert size={13} strokeWidth={2} className="mt-0.5 shrink-0 text-refuse" />
-              {warning}
-            </li>
-          ))}
-        </ul>
-      )}
+      <WarningsBox warnings={data.warnings} />
 
       <p className="text-[11px] leading-relaxed text-fg-subtle">
         Values are published figures at stated test conditions with per-row citations — not
