@@ -33,7 +33,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /** The hosted engine. `GET /health` on it answers `{"status":"ok"}`. */
-const PUBLIC_ENGINE_URL = "https://sih-26236.vercel.app";
+const PUBLIC_ENGINE_URL = "https://sih26236-packwise-engine.vercel.app";
 
 /** The engine started by `uvicorn` on a developer's machine. */
 const LOCAL_ENGINE_URL = "http://127.0.0.1:8000";
