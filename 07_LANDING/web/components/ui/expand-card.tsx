@@ -169,24 +169,23 @@ export function ExpandCardPanel({
   });
 
   React.useEffect(() => {
+    if (!openId) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (initialFocusRef?.current) {
+      initialFocusRef.current.focus();
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" && openId) {
+      if (event.key === "Escape") {
         close();
       }
     }
 
-    if (openId) {
-      document.body.style.overflow = "hidden";
-      if (initialFocusRef?.current) {
-        initialFocusRef.current.focus();
-      }
-    } else {
-      document.body.style.overflow = "auto";
-    }
-
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [openId, close, initialFocusRef]);
@@ -195,7 +194,10 @@ export function ExpandCardPanel({
     <AnimatePresence>
       {openId && (
         <CurrentCardIdContext.Provider value={openId}>
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          <div
+            data-lenis-prevent
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          >
             {/* Scrim Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -215,6 +217,7 @@ export function ExpandCardPanel({
               aria-labelledby={labelledBy ? labelledBy(openId) : undefined}
               aria-describedby={describedBy ? describedBy(openId) : undefined}
               layoutId={`expand-card-surface-${openId}`}
+              data-lenis-prevent
               className={cn(
                 "relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-line bg-surface p-6 sm:p-8 shadow-2xl font-sans",
                 className

@@ -192,6 +192,7 @@ export function LanguageSwitcher({
             }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onKeyDown={onMenuKeyDown}
+            data-lenis-prevent
             className={cn(
               "absolute z-50 max-h-[min(21rem,60vh)] w-44 overflow-y-auto rounded-xl border p-1",
               tone.menu,

@@ -142,6 +142,7 @@ export function FoodCombobox({
         <ul
           id={listId}
           role="listbox"
+          data-lenis-prevent
           className="absolute z-40 mt-1.5 max-h-64 w-full overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-lg shadow-black/5"
         >
           {results.map((row, index) => (

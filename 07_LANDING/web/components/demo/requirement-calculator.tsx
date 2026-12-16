@@ -810,7 +810,7 @@ export function RequirementCalculator() {
               <span className="text-[11px] text-fg-subtle">Expand for specs</span>
             </div>
 
-            <ul className="flex flex-col gap-2.5 max-h-[560px] overflow-y-auto pr-1">
+            <ul data-lenis-prevent className="flex flex-col gap-2.5 max-h-[560px] overflow-y-auto pr-1">
               {(commodity === "recommender" ? recommenderRankedFilms : activeFilms).map((film) => {
                 const passes =
                   "passes" in film

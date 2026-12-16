@@ -21,6 +21,7 @@ import { Check, CircleCheck, Eye, TriangleAlert } from "@/components/ui/icon";
 import { Counter } from "@/components/ui/counter";
 import { ConfettiBurst } from "@/components/dashboard/confetti-burst";
 import { ScoreRing } from "@/components/dashboard/score-ring";
+import { Podium } from "@/components/dashboard/podium";
 
 /*
    The celebration is rare by design: once per page load, on the first answer
@@ -205,14 +206,56 @@ function decimalPlaces(value: number): number {
   return Math.abs(value) >= 0.05 ? 2 : Math.min(6, places);
 }
 
-function RequirementSummary({ requirement }: { requirement: RequirementSpec }) {
+const BINDING_LABELS: Record<string, string> = {
+  MOISTURE_GAIN: "Moisture protection",
+  OXYGEN_UPTAKE: "Oxygen protection",
+  OXIDATION: "Oxidation protection",
+  FAT_OXIDATION: "Fat oxidation",
+  RESPIRATION_EQUILIBRIUM: "Respiration balance",
+};
+
+function bindingLabel(code: string): string {
+  if (!code) return "";
+  if (BINDING_LABELS[code]) return BINDING_LABELS[code];
+  return code
+    .toLowerCase()
+    .split("_")
+    .filter(Boolean)
+    .map((word, index) => (index === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word))
+    .join(" ");
+}
+
+function gasLabel(key: string): string {
+  const labels: Record<string, string> = { o2_pct: "O\u2082", co2_pct: "CO\u2082", n2_pct: "N\u2082" };
+  return labels[key] ?? key.replace(/_pct$/i, "").toUpperCase();
+}
+
+function RequirementSummary({
+  requirement,
+  summary,
+}: {
+  requirement: RequirementSpec;
+  /** Human-readable answer summary; kept collapsed with the working notes. */
+  summary?: string;
+}) {
   const map = requirement.map_gas_composition ?? null;
+  const notes = requirement.derivation_notes ?? [];
+  const binding = bindingLabel(requirement.binding_constraint);
+  const hasDetails = Boolean(summary) || notes.length > 0;
+
   return (
-    <div className="rounded-2xl border border-line bg-bg-subtle p-4">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-        Required barrier · binding constraint {requirement.binding_constraint}
-      </p>
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="rounded-2xl border border-line bg-bg-subtle/70 p-3.5 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+          Required barrier
+        </p>
+        {binding && (
+          <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[10.5px] font-medium text-fg-muted">
+            Binding constraint · {binding}
+          </span>
+        )}
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         <div className="rounded-xl border border-line bg-surface p-3">
           <span className="block text-[10px] uppercase tracking-wider text-fg-subtle">
             WVTR ceiling
@@ -247,20 +290,43 @@ function RequirementSummary({ requirement }: { requirement: RequirementSpec }) {
         </div>
       </div>
       {map && (
-        <p className="mt-3 text-[12px] tabular-nums text-fg-muted">
-          MAP gas composition:{" "}
-          {Object.entries(map)
-            .map(([gas, pct]) => `${gas} ${pct}%`)
-            .join(" · ")}
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">
+            MAP gas
+          </span>
+          {Object.entries(map).map(([gas, pct]) => (
+            <span
+              key={gas}
+              className="num rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] text-fg-muted"
+            >
+              <span className="font-semibold text-fg">{gasLabel(gas)}</span> {pct}%
+            </span>
+          ))}
+        </div>
       )}
-      <ul className="mt-3 flex flex-col gap-1 border-t border-line/60 pt-2.5">
-        {requirement.derivation_notes.map((note) => (
-          <li key={note} className="text-[11.5px] leading-relaxed text-fg-subtle">
-            · {note}
-          </li>
-        ))}
-      </ul>
+      {hasDetails && (
+        <details className="group mt-3 border-t border-line/60 pt-2.5">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg">
+            <span className="flex items-center gap-1.5">
+              <span className="text-[9px] transition-transform group-open:rotate-90">▶</span>
+              How this was worked out
+            </span>
+            <span className="text-[10px] font-normal uppercase tracking-wider text-fg-subtle">
+              expand
+            </span>
+          </summary>
+          <div className="mt-2 flex flex-col gap-1.5">
+            {summary && (
+              <p className="text-[11.5px] leading-relaxed text-fg-muted">{summary}</p>
+            )}
+            {notes.map((note) => (
+              <p key={note} className="text-[11px] leading-relaxed text-fg-subtle">
+                · {note}
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
     </div>
   );
 }
@@ -551,15 +617,10 @@ function DonePanel({
       className="relative flex flex-col gap-4 p-5 sm:p-6"
     >
       {celebrate && <ConfettiBurst onDone={onCelebrateDone} />}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-            {data.commodity} · {data.total_survived} of {data.total_evaluated} materials qualify
-          </p>
-          <p className="mt-1.5 max-w-prose text-[13px] leading-relaxed text-fg-muted">
-            {data.summary_reasoning}
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+          {data.commodity} · {data.total_survived} of {data.total_evaluated} materials qualify
+        </p>
         <button
           type="button"
           onClick={() => onRevise(0)}
@@ -570,46 +631,60 @@ function DonePanel({
       </div>
 
       {/* The computed requirement — the durable, transferable output. */}
-      {requirement && <RequirementSummary requirement={requirement} />}
+      {requirement && (
+        <RequirementSummary requirement={requirement} summary={data.summary_reasoning} />
+      )}
 
-      {/* The recommendation and its alternatives. */}
+      {/* The top three candidates as an awards podium. */}
       {data.recommendation && (
-        <>
+        <section className="flex flex-col gap-2.5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
             Recommended
           </p>
-          <ol className="flex flex-col gap-2.5">
-            <MaterialCard
-              item={data.recommendation}
-              index={0}
-              hero
-              preview={
-                shown && (
-                  <div ref={previewRef} className="flex flex-col gap-2">
-                    <PackagePreview material={shown.name} commonName={shown.common_name} />
-                    {showingAlternative && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2">
-                        <span className="text-[11.5px] leading-relaxed text-fg-muted">
-                          Showing the pack for alternative #{shown.rank}, {shown.common_name}. The
-                          top pick is{" "}
-                          <strong className="font-semibold text-fg">
-                            {data.recommendation?.common_name}
-                          </strong>
-                          .
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setPreviewId(null)}
-                          className="rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg"
-                        >
-                          Back to top pick
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )
-              }
-            />
+          <Podium items={ranked.slice(0, 3)} selectedId={shown?.id} onSelect={showInPreview} />
+        </section>
+      )}
+
+      {/* One shared pack stage; clicking a podium step switches the material. */}
+      {shown && (
+        <div ref={previewRef} className="flex flex-col gap-2">
+          <PackagePreview material={shown.name} commonName={shown.common_name} />
+          {showingAlternative && data.recommendation && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2">
+              <span className="text-[11.5px] leading-relaxed text-fg-muted">
+                Showing the pack for alternative #{shown.rank}, {shown.common_name}. The top pick
+                is{" "}
+                <strong className="font-semibold text-fg">
+                  {data.recommendation.common_name}
+                </strong>
+                .
+              </span>
+              <button
+                type="button"
+                onClick={() => setPreviewId(null)}
+                className="rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-[11px] font-semibold text-fg-muted transition-colors hover:text-fg"
+              >
+                Back to top pick
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Full fields and reasoning stay available, collapsed by default. */}
+      {data.recommendation && (
+        <details className="group rounded-2xl border border-line/60 bg-surface/40 p-4">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold text-fg-muted transition-colors hover:text-fg">
+            <span className="flex items-center gap-1.5">
+              <span className="text-[10px] transition-transform group-open:rotate-90">▶</span>
+              Compare full specifications and reasoning
+            </span>
+            <span className="text-[10px] font-normal uppercase tracking-wider text-fg-subtle">
+              expand
+            </span>
+          </summary>
+          <ol className="mt-3 flex flex-col gap-2.5">
+            <MaterialCard item={data.recommendation} index={0} hero />
             {data.alternatives.map((item, index) => (
               <MaterialCard
                 key={item.id}
@@ -620,7 +695,7 @@ function DonePanel({
               />
             ))}
           </ol>
-        </>
+        </details>
       )}
 
       {data.eliminated_materials.length > 0 && (

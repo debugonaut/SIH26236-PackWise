@@ -261,6 +261,7 @@ function CommodityCombobox({
             <motion.ul
               id="commodity-listbox"
               role="listbox"
+              data-lenis-prevent
               initial={false}
               exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
               className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-80 overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-xl"

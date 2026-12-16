@@ -167,20 +167,22 @@ export const Card = ({
   const { onCardClose, currentIndex } = useContext(CarouselContext);
 
   useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         handleClose();
       }
     }
 
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
   useOutsideClick(containerRef, () => handleClose());
@@ -198,7 +200,7 @@ export const Card = ({
     <>
       <AnimatePresence>
         {open && (
-          <div className="fixed inset-0 z-50 h-screen overflow-auto">
+          <div data-lenis-prevent className="fixed inset-0 z-50 h-screen overflow-auto">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -211,6 +213,8 @@ export const Card = ({
               exit={{ opacity: 0, y: 24 }}
               transition={{ duration: 0.35, ease: ENTER }}
               ref={containerRef}
+              role="dialog"
+              aria-modal="true"
               layoutId={layout ? `card-${card.title}` : undefined}
               className="relative z-[60] mx-auto my-10 h-fit max-w-5xl rounded-3xl border border-line bg-surface p-4 font-sans shadow-2xl md:p-10"
             >

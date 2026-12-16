@@ -151,6 +151,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             column, the catalogue a 6xl grid — so this element supplies only the
             scroll pane. */}
         <main
+          data-lenis-prevent
           className="dark min-w-0 flex-1 h-full overflow-y-auto overflow-x-hidden bg-bg text-fg"
           style={{ colorScheme: "dark" }}
         >
